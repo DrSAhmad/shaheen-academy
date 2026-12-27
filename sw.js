@@ -11,14 +11,18 @@
    sends SKIP_WAITING here, the worker activates, claims clients,
    and the page reloads exactly once.
    ============================================================ */
-var CACHE = 'shaheen-v7';
+var CACHE_VERSION = '2026-12-27.1'; // bump on every release
+var CACHE = 'shaheen-' + CACHE_VERSION;
 
 var PRECACHE = [
+'./js/mock-test.js',
+'./js/pages.js',
+'./js/engine.js',
+'./js/features.js',
   './',
   './index.html',
   './styles.css',
-  './app.js',
-  './logo.png',
+    './logo.png',
   './icons/logo-192.png',
   './data/school.js',
   './data/school10.js',
