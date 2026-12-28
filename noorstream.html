@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoorStream — Free Official Live TV, Lectures, Recitation &amp; Learning</title>
+<meta name="description" content="NoorStream is a free guide to official viewing only: official live TV sources, credited Islamic recitation links, education and lectures, documentaries, kids learning, official news, sports highlights and business programmes. No pirated content, no payment, no card.">
+<meta name="keywords" content="free official streaming, free live TV official, official live streams, Islamic recitation, free lectures online, kids learning videos, official news live, sports highlights official, Shaheen Academy">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="NoorStream — Watch Official. Watch Free.">
+<meta property="og:description" content="A free, honest guide to official sources only. Search categories, save a watchlist, and continue where you left off — locally on your device.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07131c">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07131c;--bg2:#0b1e2b;--card:#102a3a;--card2:#14344a;--text:#f4f8f7;--muted:#a9c0c8;--gold:#f2c14e;--teal:#2dd4bf;--line:rgba(255,255,255,.13);--radius:18px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(45,212,191,.22),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(242,193,78,.18),transparent 55%),var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1220px,100% - 32px);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(7,19,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px;letter-spacing:-.5px;text-decoration:none}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--teal));display:grid;place-items:center;color:#07131c;font-size:22px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted);font-weight:650}
+.navlinks a:hover,.navlinks a:focus{color:#fff}
+.navlinks a.featured{color:#07131c;background:var(--gold);padding:8px 14px;border-radius:999px}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.pill:hover{border-color:var(--teal)}
+.avatar{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#155e75,#0f766e);display:grid;place-items:center;font-weight:900;cursor:pointer;color:#fff}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:22px 0 8px;border:1px solid var(--line);min-height:430px;display:flex;align-items:flex-end;background:#0b1e2b}
+.hero-art{position:absolute;inset:0;transition:opacity .5s}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,18,.92) 0%,rgba(4,12,18,.72) 48%,rgba(4,12,18,.08) 100%),linear-gradient(0deg,rgba(4,12,18,.85),transparent 55%)}
+.hero-copy{position:relative;padding:38px;max-width:680px}
+.eyebrow{color:var(--teal);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:10px 0 14px;letter-spacing:-1.5px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{color:#d7e6e8;font-size:18px;line-height:1.55;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:850;cursor:pointer;text-decoration:none;font-size:15px}
+.btn-gold{background:var(--gold);color:#07131c}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--line)}
+.btn-teal{background:var(--teal);color:#04201c}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-dots{position:absolute;right:22px;bottom:22px;display:flex;gap:8px;z-index:3}
+.dot{width:34px;height:6px;border-radius:99px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dot.active{background:var(--gold)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+.trust div{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:16px;padding:16px}
+.trust b{display:block;font-size:17px;margin-bottom:5px}
+.trust span{color:var(--muted);font-size:14px;line-height:1.45}
+section{padding:30px 0 6px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h2{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-.8px}
+.sub{color:var(--muted);margin:7px 0 0;line-height:1.5;max-width:760px}
+.controls{display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:16px}
+.search{display:flex;gap:10px;background:#fff;border-radius:999px;padding:6px;align-items:center}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:10px 14px;color:#102a3a;background:transparent}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.chip.active{background:var(--teal);color:#04201c;border-color:var(--teal)}
+.row-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 252px;scroll-snap-align:start;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.grid .card{flex:none}
+.poster{height:142px;position:relative}
+.poster svg{width:100%;height:100%;display:block}
+.badge{position:absolute;top:10px;left:10px;background:rgba(4,12,18,.82);color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.card-body{padding:16px}
+.card h3{margin:0 0 7px;font-size:18px;line-height:1.25}
+.meta{color:var(--teal);font-size:13px;font-weight:800;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px;min-height:42px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:9px 12px;font-weight:750;cursor:pointer;text-decoration:none;font-size:13px}
+.small-btn.primary{background:var(--gold);color:#07131c;border-color:var(--gold)}
+.small-btn.saved{background:var(--teal);color:#04201c;border-color:var(--teal)}
+.progress{height:7px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:99px}
+.progress-label{color:var(--muted);font-size:13px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.profile{background:rgba(255,255,255,.055);border:2px solid var(--line);border-radius:20px;padding:22px 14px;text-align:center;cursor:pointer;color:#fff}
+.profile.active{border-color:var(--gold);background:rgba(242,193,78,.1)}
+.profile .face{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#07131c}
+.profile b{display:block;font-size:17px}
+.profile span{color:var(--muted);font-size:13px}
+.plan{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;background:linear-gradient(135deg,rgba(242,193,78,.16),rgba(45,212,191,.12));border:1px solid var(--line);border-radius:26px;padding:30px}
+.plan ul{color:#d7e6e8;line-height:1.9;margin:14px 0 0;padding-left:20px}
+.price{font-size:54px;font-weight:950;letter-spacing:-2px}
+.price small{font-size:16px;color:var(--muted);letter-spacing:0}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.link-card{display:block;text-decoration:none;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:20px}
+.link-card:hover{border-color:var(--gold)}
+.link-card b{display:block;font-size:17px;margin-bottom:7px}
+.link-card span{color:var(--muted);font-size:14px;line-height:1.5}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}
+.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#fff;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,8,12,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px}
+.modal-poster{height:220px}
+.modal-poster svg{width:100%;height:100%;display:block}
+.modal-body{padding:26px}
+.modal-body p{color:var(--muted);line-height:1.65}
+.close{float:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#fff;color:#07131c;font-weight:800;padding:13px 18px;border-radius:999px;z-index:120;transition:transform .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:820px){
+ .trust{grid-template-columns:1fr 1fr}
+ .controls{grid-template-columns:1fr}
+ .plan{grid-template-columns:1fr;padding:24px}
+ .hero{min-height:500px}
+ .hero-copy{padding:26px 22px 54px}
+ .navlinks{order:3;width:100%}
+ .nav-right{margin-left:0}
+}
+@media(max-width:480px){
+ .trust{grid-template-columns:1fr}
+ .card{flex-basis:82vw}
+ .grid{grid-template-columns:1fr}
+ .hero-actions .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="NoorStream home"><span class="logo-mark" aria-hidden="true">✦</span>Noor<span>Stream</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#browse">Browse</a>
+      <a href="#continue">Continue</a>
+      <a href="#profiles">Profiles</a>
+      <a href="#plan">Free Plan</a>
+      <a class="featured" href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive ↗</a>
+    </nav>
+    <div class="nav-right">
+      <button class="pill" id="watchlistBtn" type="button">♥ Watchlist (<span id="watchCount">0</span>)</button>
+      <button class="avatar" id="profileAvatar" type="button" aria-label="Choose profile">L</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero" aria-roledescription="carousel" aria-label="Featured official viewing">
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <div class="eyebrow" id="heroEyebrow">Official &amp; free viewing</div>
+      <h1 id="heroTitle">Watch official.<br><em>Watch free.</em></h1>
+      <p class="lead" id="heroText">NoorStream gathers honest routes to official free sources — live TV hubs, credited recitation, lectures, documentaries and learning. No pirated content. No fake movie catalogue.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" id="heroLink" href="https://drsahmad.github.io/entertainmentlive.html">▶ Open official hub</a>
+        <button class="btn btn-ghost" id="heroSave" type="button">+ Add featured to watchlist</button>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots" aria-label="Choose featured slide"></div>
+  </div>
+
+  <div class="trust" aria-label="Our promise">
+    <div><b>Official only</b><span>Every route is labelled. External viewing opens the credited official source.</span></div>
+    <div><b>Free, no card</b><span>No payment, no card details, no trial that quietly charges you.</span></div>
+    <div><b>Honest catalogue</b><span>Original guide cards — we do not claim licensed films or shows.</span></div>
+    <div><b>Private by design</b><span>Watchlist and progress stay in this browser on your device.</span></div>
+  </div>
+
+  <section id="continue">
+    <div class="section-head">
+      <div><h2>Continue watching</h2><p class="sub">Demo progress saved locally. Resume a guide and its bar moves forward — nothing is uploaded.</p></div>
+      <button class="pill" id="resetProgress" type="button">Reset progress</button>
+    </div>
+    <div class="row-scroll" id="continueRow"></div>
+  </section>
+
+  <section id="browse">
+    <div class="section-head">
+      <div><h2>Browse official sources</h2><p class="sub">Search by title or category, then filter. “Official external link” means viewing happens at the credited source, not copied here.</p></div>
+    </div>
+    <div class="controls">
+      <label class="search"><span aria-hidden="true">🔍</span><span class="sr-only">Search NoorStream</span><input id="searchInput" type="search" placeholder="Search recitation, maths, news, kids, business…" autocomplete="off"></label>
+      <button class="pill" id="clearFilters" type="button">Clear search &amp; filters</button>
+    </div>
+    <div class="chips" id="categoryChips" role="group" aria-label="Category filter"></div>
+    <p class="sub" id="resultCount" aria-live="polite"></p>
+    <div class="grid" id="catalogueGrid" style="margin-top:16px"></div>
+    <div class="empty" id="emptyState" hidden>No matches yet. Try “maths”, “recitation” or clear the filters.</div>
+  </section>
+
+  <section aria-labelledby="rowsTitle">
+    <div class="section-head"><div><h2 id="rowsTitle">Rows for tonight</h2><p class="sub">Swipe or scroll sideways. Each card opens details before you leave NoorStream.</p></div></div>
+    <h3>Learning &amp; lectures</h3>
+    <div class="row-scroll" id="learningRow"></div>
+    <h3>Family, faith &amp; discovery</h3>
+    <div class="row-scroll" id="familyRow"></div>
+  </section>
+
+  <section id="profiles">
+    <div class="section-head"><div><h2>Who is watching?</h2><p class="sub">Pick a profile. Your choice is remembered on this device and shown in the top bar.</p></div></div>
+    <div class="profiles" id="profileGrid"></div>
+  </section>
+
+  <section id="plan">
+    <div class="plan">
+      <div>
+        <div class="eyebrow">Free plan</div>
+        <h2 style="margin-top:8px">Everything here is free.</h2>
+        <ul>
+          <li>Official-source guide with search and categories</li>
+          <li>Watchlist and continue-watching on your device</li>
+          <li>Profiles for family, students and guests</li>
+          <li>No payment, no card, no account required</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price">Rs 0 <small>/ forever</small></div>
+        <p class="sub">If an external official source ever asks for payment, that is their page — NoorStream itself never takes card details.</p>
+        <a class="btn btn-teal" href="#browse">Start browsing free</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="visitTitle">
+    <div class="section-head"><div><h2 id="visitTitle">Visit our official pages</h2><p class="sub">Learning, booking and viewing hubs connected to NoorStream.</p></div></div>
+    <div class="links-grid">
+      <a class="link-card" href="https://drsahmad.github.io/entertainmentlive.html"><b>EntertainmentLive ↗</b><span>Official and free entertainment routes, gathered in one hub.</span></a>
+      <a class="link-card" href="https://drsahmad.github.io/shaheen-academy/"><b>Shaheen Academy ↗</b><span>Maths, science and study support for serious students.</span></a>
+      <a class="link-card" href="https://drsahmad.github.io/shaheen-academy/maths-lab.html"><b>Maths Lab ↗</b><span>Practice, explore and build confidence step by step.</span></a>
+      <a class="link-card" href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes"><b>Free Maths Assessment ↗</b><span>Book a free 30-minute assessment and study-plan conversation.</span></a>
+      <a class="link-card" href="https://cal.com/saghir-ahmad-diokko"><b>Book a Lesson ↗</b><span>Choose a subject and time that suits your family.</span></a>
+      <a class="link-card" href="https://drsahmad.github.io/mindfuldesignes.html"><b>Mindful Designes ↗</b><span>Books, planners and thoughtful digital resources.</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">✦</span>Noor<span>Stream</span></a>
+      <p>Watch official. Watch free.<br>An original guide to official free sources only.</p>
+    </div>
+    <div>
+      <p><a href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a> · <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a> · <a href="#browse">Browse</a> · <a href="#plan">Free Plan</a></p>
+      <p>No pirated content. No unofficial streaming links. External programmes belong to their credited official sources. Programme cards on this page are original guides, not licensed titles.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-poster" id="modalPoster"></div>
+    <div class="modal-body">
+      <button class="pill close" id="closeModal" type="button">✕ Close</button>
+      <div class="eyebrow" id="modalCategory"></div>
+      <h2 id="modalTitle" style="margin-top:8px"></h2>
+      <p id="modalText"></p>
+      <p><strong>Source label:</strong> <span id="modalSource"></span></p>
+      <div class="card-actions">
+        <a class="btn btn-gold" id="modalLink" href="#" target="_blank" rel="noopener">Open official source ↗</a>
+        <button class="btn btn-ghost" id="modalSave" type="button">+ Watchlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const LINKS={
+  entertainment:"https://drsahmad.github.io/entertainmentlive.html",
+  shaheen:"https://drsahmad.github.io/shaheen-academy/",
+  mathsLab:"https://drsahmad.github.io/shaheen-academy/maths-lab.html",
+  assessment:"https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes",
+  booking:"https://cal.com/saghir-ahmad-diokko",
+  mindful:"https://drsahmad.github.io/mindfuldesignes.html",
+  islam:"https://drsahmad.github.io/islam/",
+  karobar:"https://drsahmad.github.io/karobar/"
+};
+const CATEGORIES=["All","Official Live TV","Islamic Recitation","Education & Lectures","Documentaries","Kids Learning","News","Sports Highlights","Business / Karobar"];
+const ITEMS=[
+ {id:"live-hub",title:"Official Live TV Hub",category:"Official Live TV",source:"Official external link",link:LINKS.entertainment,hue:190,icon:"◉",text:"Start with official free live routes gathered in one place. Availability belongs to each credited broadcaster."},
+ {id:"evening-live",title:"Evening Live Guide",category:"Official Live TV",source:"Original guide card",link:LINKS.entertainment,hue:215,icon:"☾",text:"A calm evening plan: check the official hub, choose a credited channel, and watch at the source."},
+ {id:"fajr-recitation",title:"Fajr Recitation Route",category:"Islamic Recitation",source:"External credited links only",link:LINKS.islam,hue:160,icon:"☪",text:"Credited recitation links only. Audio and video remain with their original official publishers; nothing is copied here."},
+ {id:"daily-verse",title:"Daily Verse & Reflection",category:"Islamic Recitation",source:"External credited links only",link:LINKS.islam,hue:145,icon:"✦",text:"A short daily reflection route with source credit shown before you open the external page."},
+ {id:"maths-mastery",title:"Maths Mastery Sessions",category:"Education & Lectures",source:"Official external link",link:LINKS.shaheen,hue:42,icon:"∑",text:"Structured maths learning for school and exam students, with a clear next step after every session."},
+ {id:"maths-lab",title:"Maths Lab Practice",category:"Education & Lectures",source:"Official external link",link:LINKS.mathsLab,hue:28,icon:"π",text:"Hands-on practice and exploration. Pause, try the question yourself, then check your method."},
+ {id:"free-assessment",title:"Free Maths Assessment",category:"Education & Lectures",source:"Official booking link",link:LINKS.assessment,hue:52,icon:"✓",text:"Book a free 30-minute assessment to find gaps and agree a practical study plan."},
+ {id:"science-lectures",title:"Science Lecture Shelf",category:"Education & Lectures",source:"Original guide card",link:LINKS.shaheen,hue:200,icon:"⚗",text:"An original shelf for physics, chemistry and biology study routes at Shaheen Academy."},
+ {id:"earth-docs",title:"Earth & Sky Documentaries",category:"Documentaries",source:"Official external link",link:LINKS.entertainment,hue:120,icon:"◎",text:"Find documentary viewing through official free hubs. Titles and availability are confirmed at the source."},
+ {id:"history-docs",title:"History Discovery Route",category:"Documentaries",source:"Original guide card",link:LINKS.entertainment,hue:32,icon:"⌛",text:"A family-friendly route into history documentaries from official sources only."},
+ {id:"kids-numbers",title:"Kids Number Adventures",category:"Kids Learning",source:"Official external link",link:LINKS.mathsLab,hue:330,icon:"123",text:"Friendly number practice for young learners, designed to be used with a parent or teacher nearby."},
+ {id:"kids-stories",title:"Kids Learning Corner",category:"Kids Learning",source:"Original guide card",link:LINKS.shaheen,hue:285,icon:"★",text:"Short learning stops for children: reading, numbers and curiosity — no autoplay traps here."},
+ {id:"news-official",title:"Official News Streams",category:"News",source:"Official external link",link:LINKS.entertainment,hue:355,icon:"●",text:"Go to credited official news sources directly. Check the publisher name and time on their page."},
+ {id:"news-briefing",title:"Morning News Briefing Guide",category:"News",source:"Original guide card",link:LINKS.entertainment,hue:10,icon:"☀",text:"A five-minute routine: headlines from an official source, then one deeper report you choose yourself."},
+ {id:"sports-highlights",title:"Official Sports Highlights",category:"Sports Highlights",source:"Official external link",link:LINKS.entertainment,hue:95,icon:"▶",text:"Highlights only through official rights-holder routes. No unofficial match streams are listed."},
+ {id:"sports-weekend",title:"Weekend Highlights Planner",category:"Sports Highlights",source:"Original guide card",link:LINKS.entertainment,hue:80,icon:"🏆",text:"Plan weekend highlights from official channels and save the route to your watchlist."},
+ {id:"karobar-stories",title:"Karobar Business Stories",category:"Business / Karobar",source:"Official external link",link:LINKS.karobar,hue:24,icon:"↗",text:"Pakistan business and property stories with figures presented as estimates, never as income promises."},
+ {id:"mindful-work",title:"Mindful Work & Planning",category:"Business / Karobar",source:"Official external link",link:LINKS.mindful,hue:260,icon:"✎",text:"Planners, books and calm productivity resources for students, teachers and small teams."}
+];
+const HEROES=[
+ {itemId:"live-hub",eyebrow:"Official & free viewing",title:"Watch official.<br><em>Watch free.</em>",text:"NoorStream gathers honest routes to official free sources — live TV hubs, credited recitation, lectures, documentaries and learning. No pirated content. No fake movie catalogue.",cta:"▶ Open official hub"},
+ {itemId:"maths-mastery",eyebrow:"Education & lectures",title:"Learn tonight.<br><em>Grow tomorrow.</em>",text:"Maths and science routes from Shaheen Academy, plus a free assessment when you want a personal study plan.",cta:"▶ Visit Shaheen Academy"},
+ {itemId:"fajr-recitation",eyebrow:"Islamic recitation · credited links",title:"Begin with<br><em>light & calm.</em>",text:"Recitation through external credited links only. The recording stays with its original official publisher.",cta:"▶ Open credited route"}
+];
+const PROFILES=[
+ {id:"leader",name:"Leader",note:"Family & business",initial:"L",color:"#f2c14e"},
+ {id:"student",name:"Student",note:"Maths & lectures",initial:"S",color:"#2dd4bf"},
+ {id:"kids",name:"Kids",note:"Safe learning",initial:"K",color:"#f9a8d4"},
+ {id:"guest",name:"Guest",note:"Browse freely",initial:"G",color:"#93c5fd"}
+];
+let activeCategory="All",query="",heroIndex=0,heroTimer=null,modalItem=null;
+const $=id=>document.getElementById(id);
+function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+let watchlist=new Set(load("noorstream-watchlist",[]));
+let progress=load("noorstream-progress",{"maths-mastery":65,"fajr-recitation":35,"live-hub":20,"kids-numbers":80});
+let profileId=load("noorstream-profile","leader");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function posterSVG(item,large){
+ const h=item.hue;
+ return `<svg viewBox="0 0 640 360" role="img" aria-label="Original artwork for ${esc(item.title)}" preserveAspectRatio="xMidYMid slice">
+ <defs><linearGradient id="g${item.id}${large?"L":""}" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="hsl(${h},72%,34%)"/><stop offset=".55" stop-color="hsl(${(h+45)%360},78%,22%)"/><stop offset="1" stop-color="#07131c"/></linearGradient></defs>
+ <rect width="640" height="360" fill="url(#g${item.id}${large?"L":""})"/>
+ <circle cx="520" cy="70" r="120" fill="rgba(255,255,255,.14)"/><circle cx="90" cy="310" r="150" fill="rgba(242,193,78,.18)"/>
+ <path d="M0 285 C150 220 260 330 420 260 C520 218 580 245 640 215 L640 360 L0 360 Z" fill="rgba(4,12,18,.42)"/>
+ <text x="42" y="150" font-family="system-ui,Arial" font-size="92" font-weight="900" fill="rgba(255,255,255,.92)">${esc(item.icon)}</text>
+ <text x="42" y="215" font-family="system-ui,Arial" font-size="30" font-weight="800" fill="#fff">${esc(item.category)}</text>
+ <text x="42" y="252" font-family="system-ui,Arial" font-size="19" fill="rgba(255,255,255,.78)">NoorStream original guide art</text></svg>`;
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2600)}
+function cardHTML(item,showProgress){
+ const saved=watchlist.has(item.id);
+ const pct=Math.max(0,Math.min(100,progress[item.id]||0));
+ return `<article class="card">
+  <div class="poster">${posterSVG(item,false)}<span class="badge">${esc(item.source)}</span></div>
+  <div class="card-body">
+   <div class="meta">${esc(item.category)}</div><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p>
+   ${showProgress?`<div class="progress" aria-label="${pct}% watched"><i style="width:${pct}%"></i></div><div class="progress-label">${pct}% watched · demo progress on this device</div>`:""}
+   <div class="card-actions" style="margin-top:12px">
+    <button class="small-btn primary" type="button" data-details="${item.id}">Details</button>
+    <button class="small-btn ${saved?"saved":""}" type="button" data-save="${item.id}" aria-pressed="${saved}">${saved?"♥ Saved":"+ Watchlist"}</button>
+    ${showProgress?`<button class="small-btn" type="button" data-resume="${item.id}">▶ Resume</button>`:""}
+   </div>
+  </div></article>`;
+}
+function bindCards(root){
+ root.querySelectorAll("[data-details]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.details)));
+ root.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSave(b.dataset.save)));
+ root.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",()=>{
+   const id=b.dataset.resume;progress[id]=Math.min(100,(progress[id]||0)+15);save("noorstream-progress",progress);renderAll(false);
+   const item=ITEMS.find(x=>x.id===id);toast(`Resumed “${item.title}” — now ${progress[id]}% (demo, local only)`);
+ }));
+}
+function renderCatalogue(){
+ const q=query.trim().toLowerCase();
+ const list=ITEMS.filter(i=>(activeCategory==="All"||i.category===activeCategory)&&(!q||(i.title+" "+i.category+" "+i.text).toLowerCase().includes(q)));
+ $("catalogueGrid").innerHTML=list.map(i=>cardHTML(i,false)).join("");
+ $("emptyState").hidden=list.length!==0;
+ $("resultCount").textContent=`Showing ${list.length} of ${ITEMS.length} original guide cards${activeCategory!=="All"?" in "+activeCategory:""}${q?' for “'+query+'”':""}.`;
+ bindCards($("catalogueGrid"));
+}
+function renderRows(){
+ const learning=ITEMS.filter(i=>["Education & Lectures","Kids Learning"].includes(i.category));
+ const family=ITEMS.filter(i=>["Islamic Recitation","Documentaries","Official Live TV","Business / Karobar"].includes(i.category));
+ $("learningRow").innerHTML=learning.map(i=>cardHTML(i,false)).join("");
+ $("familyRow").innerHTML=family.map(i=>cardHTML(i,false)).join("");
+ bindCards($("learningRow"));bindCards($("familyRow"));
+}
+function renderContinue(){
+ const ids=Object.keys(progress).filter(id=>progress[id]>0&&progress[id]<100);
+ const list=(ids.length?ids:["live-hub"]).map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
+ $("continueRow").innerHTML=list.map(i=>cardHTML(i,true)).join("");
+ bindCards($("continueRow"));
+}
+function renderChips(){
+ $("categoryChips").innerHTML=CATEGORIES.map(c=>`<button class="chip ${c===activeCategory?"active":""}" type="button" data-cat="${esc(c)}" aria-pressed="${c===activeCategory}">${esc(c)}</button>`).join("");
+ $("categoryChips").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.cat;renderChips();renderCatalogue()}));
+}
+function renderProfiles(){
+ $("profileGrid").innerHTML=PROFILES.map(p=>`<button class="profile ${p.id===profileId?"active":""}" type="button" data-profile="${p.id}" aria-pressed="${p.id===profileId}">
+  <span class="face" style="background:${p.color}">${p.initial}</span><b>${p.name}</b><span>${p.note}</span></button>`).join("");
+ $("profileGrid").querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>{
+   profileId=b.dataset.profile;save("noorstream-profile",profileId);renderProfiles();
+   const p=PROFILES.find(x=>x.id===profileId);$("profileAvatar").textContent=p.initial;toast(`Profile: ${p.name}`);
+ }));
+ const current=PROFILES.find(p=>p.id===profileId)||PROFILES[0];$("profileAvatar").textContent=current.initial;
+}
+function updateWatchCount(){$("watchCount").textContent=watchlist.size}
+function toggleSave(id){
+ const item=ITEMS.find(i=>i.id===id);
+ if(watchlist.has(id)){watchlist.delete(id);toast(`Removed “${item.title}” from watchlist`)}
+ else{watchlist.add(id);toast(`Saved “${item.title}” to watchlist`)}
+ save("noorstream-watchlist",[...watchlist]);updateWatchCount();renderAll(false);syncModalSave();
+}
+function openModal(id){
+ modalItem=ITEMS.find(i=>i.id===id);if(!modalItem)return;
+ $("modalPoster").innerHTML=posterSVG(modalItem,true);
+ $("modalCategory").textContent=modalItem.category;
+ $("modalTitle").textContent=modalItem.title;
+ $("modalText").textContent=modalItem.text+" This is an original NoorStream guide card. We do not host or copy the programme.";
+ $("modalSource").textContent=modalItem.source;
+ $("modalLink").href=modalItem.link;
+ syncModalSave();
+ $("detailModal").classList.add("open");$("closeModal").focus();
+}
+function syncModalSave(){
+ if(!modalItem)return;const saved=watchlist.has(modalItem.id);
+ $("modalSave").textContent=saved?"♥ Saved — tap to remove":"+ Add to watchlist";
+}
+function closeModal(){$("detailModal").classList.remove("open");modalItem=null}
+function renderHero(){
+ const hero=HEROES[heroIndex];const item=ITEMS.find(i=>i.id===hero.itemId);
+ $("heroArt").innerHTML=posterSVG(item,true);
+ $("heroEyebrow").textContent=hero.eyebrow;
+ $("heroTitle").innerHTML=hero.title;
+ $("heroText").textContent=hero.text;
+ $("heroLink").textContent=hero.cta;$("heroLink").href=item.link;
+ $("heroDots").innerHTML=HEROES.map((_,i)=>`<button class="dot ${i===heroIndex?"active":""}" type="button" data-hero="${i}" aria-label="Show featured slide ${i+1}"></button>`).join("");
+ $("heroDots").querySelectorAll("[data-hero]").forEach(b=>b.addEventListener("click",()=>{heroIndex=Number(b.dataset.hero);renderHero();restartHeroTimer()}));
+}
+function restartHeroTimer(){clearInterval(heroTimer);heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%HEROES.length;renderHero()},6500)}
+function renderAll(scroll){
+ renderCatalogue();renderRows();renderContinue();updateWatchCount();
+ if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+}
+$("searchInput").addEventListener("input",e=>{query=e.target.value;renderCatalogue()});
+$("clearFilters").addEventListener("click",()=>{query="";activeCategory="All";$("searchInput").value="";renderChips();renderCatalogue();toast("Filters cleared")});
+$("watchlistBtn").addEventListener("click",()=>{
+ if(!watchlist.size){toast("Watchlist is empty — tap + Watchlist on any card");return}
+ const titles=[...watchlist].map(id=>ITEMS.find(i=>i.id===id)?.title).filter(Boolean);
+ toast(`Watchlist (${titles.length}): ${titles.join(" · ")}`);
+ document.getElementById("browse").scrollIntoView({behavior:"smooth"});
+});
+$("profileAvatar").addEventListener("click",()=>document.getElementById("profiles").scrollIntoView({behavior:"smooth"}));
+$("heroSave").addEventListener("click",()=>toggleSave(HEROES[heroIndex].itemId));
+$("closeModal").addEventListener("click",closeModal);
+$("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("modalSave").addEventListener("click",()=>{if(modalItem)toggleSave(modalItem.id)});
+$("resetProgress").addEventListener("click",()=>{progress={"maths-mastery":65,"fajr-recitation":35,"live-hub":20,"kids-numbers":80};save("noorstream-progress",progress);renderContinue();toast("Demo progress reset")});
+renderChips();renderProfiles();renderHero();restartHeroTimer();renderAll(false);
+</script>
+</body>
+</html>
