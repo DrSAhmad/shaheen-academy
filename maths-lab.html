@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Shaheen Maths Lab — Shaheen Academy</title>
+<meta name="description" content="Friendly interactive maths: fractions, times tables, algebra balance, geometry playground and a 5-question quiz. By Dr Saghir Ahmad, Shaheen Academy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2fbf6; --bg2:#e6f7ec; --card:#ffffff; --ink:#0b2e22; --muted:#45665a;
+  --emerald:#059669; --emerald-d:#065f46; --emerald-l:#d1fae5; --gold:#f59e0b; --gold-l:#fef3c7;
+  --coral:#f43f5e; --sky:#0284c7; --violet:#7c3aed; --line:#cdeadd;
+  --shadow:0 10px 30px rgba(6,95,70,.12); --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#071a13;--bg2:#0a241a;--card:#0e2b1f;--ink:#ecfdf5;--muted:#a7c9bb;--emerald:#10b981;--emerald-d:#6ee7b7;--emerald-l:#123b2c;--gold:#fbbf24;--gold-l:#3a2d08;--line:#1d4a38;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#064e3b 0%,#059669 58%,#0d9488 100%);color:#fff;padding:34px 0 30px}
+.hero::before{content:"π  +  ×  ÷  √  =  ½  %  △  ∞  3²  θ";position:absolute;inset:auto -10px 6px auto;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(28px,7vw,64px);letter-spacing:.12em;color:rgba(255,255,255,.10);white-space:nowrap;pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-weight:800;font-size:.86rem}
+.eyebrow b{color:#fde68a}
+.hero h1{font-size:clamp(2.3rem,8vw,4.4rem);font-weight:800;margin:16px 0 10px;max-width:13ch}
+.hero h1 .gold{color:#fcd34d}
+.hero p.lead{font-size:clamp(1.02rem,2.6vw,1.25rem);font-weight:600;color:#d1fae5;max-width:56ch;margin:0 0 20px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 22px;min-height:50px;border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:#f59e0b;color:#451a03;box-shadow:0 8px 20px rgba(245,158,11,.4)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-emerald{background:var(--emerald);color:#fff}
+.btn-outline{background:var(--card);color:var(--emerald-d);border-color:var(--emerald)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 16px}
+.stat strong{display:block;font-family:"Baloo 2",sans-serif;font-size:1.25rem;line-height:1}
+.stat span{font-size:.82rem;color:#a7f3d0;font-weight:700}
+
+/* JUMP NAV */
+.jump{background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.jump{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}}
+.jump .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.jump a{flex:0 1 auto;text-decoration:none;font-weight:900;font-size:.92rem;padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--emerald-d)}
+.jump a:hover{border-color:var(--emerald)}
+
+section{padding:38px 0 6px}
+.sec-head{max-width:680px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800}
+.sec-head h2 .hl{color:var(--emerald)}
+.sec-head p{color:var(--muted);font-weight:600;margin:8px 0 0}
+.kicker{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+
+/* LEVEL CARDS */
+.levels{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.levels{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.levels{grid-template-columns:repeat(4,1fr)}}
+.level{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.level::after{content:attr(data-sym);position:absolute;right:8px;top:2px;font-family:"Baloo 2",sans-serif;font-size:3.2rem;font-weight:800;color:var(--emerald-l)}
+.level .tag{display:inline-block;font-size:.78rem;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--gold-l);color:#92400e;position:relative;z-index:1}
+@media(prefers-color-scheme:dark){.level .tag{color:var(--gold)}}
+.level h3{font-size:1.35rem;margin:10px 0 6px;position:relative;z-index:1}
+.level p{margin:0;color:var(--muted);font-weight:600;font-size:.95rem;position:relative;z-index:1}
+.level ul{margin:12px 0 0;padding:0;list-style:none;position:relative;z-index:1}
+.level li{font-weight:700;font-size:.92rem;padding:5px 0 5px 24px;position:relative}
+.level li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:900}
+
+/* TOOL CARDS */
+.tool{background:var(--card);border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px}
+@media(min-width:760px){.tool{padding:30px}}
+.tool-grid{display:grid;gap:24px}
+@media(min-width:860px){.tool-grid{grid-template-columns:1fr 1fr;align-items:start}}
+label.field{display:block;font-weight:900;margin-bottom:6px}
+.hint{color:var(--muted);font-weight:600;font-size:.92rem}
+input[type=range]{width:100%;height:44px;accent-color:var(--emerald);margin:0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:14px;border:2px solid var(--emerald);background:var(--emerald-l);color:var(--emerald-d);font-size:1.4rem;font-weight:900;line-height:1}
+.stepper .val{font-family:"Baloo 2",sans-serif;font-size:2rem;font-weight:800;min-width:56px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900;border-radius:999px;padding:9px 16px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.chip.gold[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#451a03}
+.result-box{background:var(--bg2);border:1.5px dashed var(--emerald);border-radius:18px;padding:16px;text-align:center}
+.result-box .big{font-family:"Baloo 2",sans-serif;font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;color:var(--emerald-d)}
+.feedback{min-height:28px;font-weight:900;margin-top:10px}
+.feedback.good{color:var(--emerald)}
+.feedback.bad{color:var(--coral)}
+
+/* Fraction */
+.frac-display{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.frac-num{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:3rem;line-height:1;text-align:center}
+.frac-num .bar-line{height:5px;background:var(--ink);border-radius:99px;margin:6px 0}
+.pie{width:150px;height:150px;border-radius:50%;border:4px solid var(--emerald-d);flex:0 0 auto}
+.frac-bar{display:flex;gap:4px;margin-top:18px}
+.frac-bar i{flex:1;height:44px;border-radius:10px;background:var(--bg2);border:2px solid var(--line)}
+.frac-bar i.on{background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#d97706}
+.frac-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.readout{background:var(--bg2);border-radius:14px;padding:12px 6px;text-align:center}
+.readout strong{display:block;font-family:"Baloo 2",sans-serif;font-size:1.3rem;color:var(--emerald-d)}
+.readout span{font-size:.8rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* Tables */
+.table-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(min-width:640px){.table-grid{grid-template-columns:repeat(10,1fr)}}
+.table-grid button{border:2px solid var(--line);background:var(--bg);border-radius:14px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem;min-height:50px;color:var(--ink)}
+.table-grid button[aria-pressed=true]{background:var(--gold);border-color:#d97706;color:#451a03}
+.rows{margin-top:18px;display:grid;gap:6px}
+@media(min-width:640px){.rows{grid-template-columns:1fr 1fr}}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border-radius:12px;padding:9px 16px;font-weight:800;font-size:1.05rem}
+.row b{font-family:"Baloo 2",sans-serif;color:var(--emerald-d);font-size:1.2rem}
+.row .hidden-ans{filter:blur(7px);user-select:none}
+.toggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+
+/* Algebra */
+.balance{text-align:center;padding:6px 0 2px}
+.balance svg{max-width:340px;width:100%;height:auto}
+.eq{font-family:"Baloo 2",sans-serif;font-size:clamp(2rem,8vw,3rem);font-weight:800;text-align:center;margin:8px 0}
+.eq .x{color:var(--gold)}
+.answer-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:stretch}
+.answer-row .prefix{display:flex;align-items:center;font-family:"Baloo 2",sans-serif;font-size:1.4rem;font-weight:800}
+.answer-row input{width:130px;font-size:1.4rem;font-weight:900;text-align:center;padding:10px;border:2.5px solid var(--emerald);border-radius:14px;background:var(--bg);color:var(--ink);min-height:54px}
+.steps{background:var(--gold-l);border-radius:16px;padding:14px 18px;margin-top:16px;font-weight:700;display:none}
+.steps.show{display:block}
+.steps ol{margin:6px 0 0;padding-left:22px}
+.score-pill{display:inline-block;background:var(--emerald-l);color:var(--emerald-d);font-weight:900;border-radius:999px;padding:6px 14px}
+
+/* Geometry */
+.shape-stage{background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));border:1.5px solid var(--line);border-radius:18px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:20px}
+.rect-shape{background:linear-gradient(145deg,#34d399,#059669);border:3px solid var(--emerald-d);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-family:"Baloo 2",sans-serif;transition:width .2s ease,height .2s ease;text-align:center;padding:6px}
+.geo-cards{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.geo-cards{grid-template-columns:1fr 1fr}}
+.geo-card{background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.geo-card h3{font-size:1.25rem}
+.formula{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;color:var(--emerald-d);background:var(--card);border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center}
+.circle-shape{width:110px;height:110px;border-radius:50%;background:linear-gradient(145deg,#fcd34d,#f59e0b);border:3px solid #d97706;margin:0 auto;transition:width .2s,height .2s}
+.tri-wrap{text-align:center}
+.tri-wrap svg{max-width:200px;width:100%;height:auto}
+
+/* Quiz */
+.progress{height:14px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),#34d399);border-radius:99px;transition:width .35s ease}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-weight:900;color:var(--muted);margin:12px 0 4px;flex-wrap:wrap}
+.q-text{font-family:"Baloo 2",sans-serif;font-size:clamp(1.5rem,5.5vw,2.1rem);font-weight:800;margin:6px 0 18px}
+.options{display:grid;gap:10px}
+@media(min-width:640px){.options{grid-template-columns:1fr 1fr}}
+.option{text-align:left;background:var(--bg);border:2.5px solid var(--line);border-radius:16px;padding:14px 18px;font-weight:900;font-size:1.08rem;color:var(--ink);min-height:56px}
+.option:hover{border-color:var(--emerald)}
+.option.correct{background:var(--emerald-l);border-color:var(--emerald);color:var(--emerald-d)}
+.option.wrong{background:#ffe4e6;border-color:var(--coral);color:#881337}
+@media(prefers-color-scheme:dark){.option.wrong{background:#3b0a18;color:#fda4af}}
+.option:disabled{cursor:default;opacity:.92}
+.quiz-end{text-align:center;padding:10px 0}
+.quiz-end .trophy{font-size:3.4rem;line-height:1}
+.stars{font-size:2rem;letter-spacing:.2em;color:var(--gold)}
+
+/* CTA + footer */
+.cta{margin:44px 0 0;background:linear-gradient(145deg,#064e3b,#059669);color:#fff;border-radius:28px;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800}
+.cta p{color:#d1fae5;font-weight:600;max-width:54ch;margin:10px auto 20px}
+footer{margin-top:44px;background:var(--bg2);border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-grid{display:grid;gap:24px}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr}}
+footer h3{font-size:1.15rem;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:4px 0}
+footer a{display:inline-flex;align-items:center;min-height:36px;font-weight:800;color:var(--emerald-d);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot-note{color:var(--muted);font-weight:600;font-size:.9rem;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">🦅 <b>Shaheen Academy</b> · Maths, made friendly</span>
+    <h1>Maths you can <span class="gold">touch, try</span> and master.</h1>
+    <p class="lead">Welcome to the Shaheen Maths Lab — slide, tap and play your way through fractions, times tables, algebra and shapes. Every tool below works right here, with instant answers.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes" target="_blank" rel="noopener">Book a free 30-min maths assessment →</a>
+      <a class="btn btn-ghost" href="#quiz">Try the 5-question quiz</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>Almost 30 years</strong><span>maths &amp; statistics teaching</span></div>
+      <div class="stat"><strong>Dr Saghir Ahmad</strong><span>your teacher at Shaheen Academy</span></div>
+      <div class="stat"><strong>5 live tools</strong><span>no sign-up, just start playing</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Jump to a tool">
+  <div class="wrap">
+    <a href="#levels">Levels</a>
+    <a href="#fractions">🍰 Fractions</a>
+    <a href="#tables">✖️ Times Tables</a>
+    <a href="#algebra">⚖️ Algebra Balance</a>
+    <a href="#geometry">📐 Geometry</a>
+    <a href="#quiz">🏆 Quiz</a>
+    <a href="#book">Book free assessment</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- LEVELS -->
+  <section id="levels">
+    <div class="sec-head">
+      <div class="kicker">Pick your path</div>
+      <h2>One lab, <span class="hl">every level</span></h2>
+      <p>From first counting to A Level calculus — find where you are, then play with the tools that match.</p>
+    </div>
+    <div class="levels">
+      <article class="level" data-sym="123">
+        <span class="tag">Classes 1–5</span>
+        <h3>Young Explorers</h3>
+        <p>Counting, adding and sharing — maths as a game, not a chore.</p>
+        <ul><li>Number bonds &amp; place value</li><li>Times tables with patterns</li><li>Halves, quarters &amp; shapes</li></ul>
+      </article>
+      <article class="level" data-sym="½">
+        <span class="tag">Classes 6–8</span>
+        <h3>Pattern Finders</h3>
+        <p>Fractions click, letters join the numbers, geometry grows up.</p>
+        <ul><li>Fractions, decimals &amp; %</li><li>First algebra &amp; equations</li><li>Area, perimeter &amp; angles</li></ul>
+      </article>
+      <article class="level" data-sym="x²">
+        <span class="tag">Matric 9–10</span>
+        <h3>Exam Builders</h3>
+        <p>Board-exam strength: algebra, geometry theorems and trig.</p>
+        <ul><li>Quadratics &amp; factorisation</li><li>Trigonometry &amp; circles</li><li>Past-paper practice</li></ul>
+      </article>
+      <article class="level" data-sym="∫">
+        <span class="tag">FSc / A Level</span>
+        <h3>Future Scholars</h3>
+        <p>Calculus, statistics and mechanics for university entry.</p>
+        <ul><li>Differentiation &amp; integration</li><li>Statistics &amp; probability</li><li>Entry-test preparation</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- FRACTIONS -->
+  <section id="fractions">
+    <div class="sec-head">
+      <div class="kicker">Tool 1 · Fractions</div>
+      <h2>Fraction <span class="hl">Visualizer</span> 🍰</h2>
+      <p>Choose how many equal parts the whole is cut into (denominator), then how many parts you take (numerator). Watch the bar, the pie, the decimal and the percentage change together.</p>
+    </div>
+    <div class="tool">
+      <div class="tool-grid">
+        <div>
+          <label class="field" for="denRange">Denominator — parts in the whole: <span id="denLabel">4</span></label>
+          <input type="range" id="denRange" min="1" max="20" step="1" value="4" aria-label="Denominator">
+          <label class="field" for="numRange">Numerator — parts you take: <span id="numLabel">3</span></label>
+          <input type="range" id="numRange" min="0" max="4" step="1" value="3" aria-label="Numerator">
+          <p class="hint">Quick tries:</p>
+          <div class="chips" id="fracPresets">
+            <button type="button" class="chip" data-n="1" data-d="2">1/2</button>
+            <button type="button" class="chip" data-n="3" data-d="4">3/4</button>
+            <button type="button" class="chip" data-n="2" data-d="3">2/3</button>
+            <button type="button" class="chip" data-n="5" data-d="8">5/8</button>
+            <button type="button" class="chip" data-n="7" data-d="10">7/10</button>
+          </div>
+          <p class="hint" id="fracWords" style="margin-top:14px"></p>
+        </div>
+        <div>
+          <div class="frac-display">
+            <div class="frac-num"><span id="fracTop">3</span><div class="bar-line"></div><span id="fracBottom">4</span></div>
+            <div class="pie" id="fracPie" role="img" aria-label="Pie chart of the fraction"></div>
+          </div>
+          <div class="frac-bar" id="fracBar" aria-hidden="true"></div>
+          <div class="frac-readouts">
+            <div class="readout"><strong id="fracSimple">3/4</strong><span>Simplest form</span></div>
+            <div class="readout"><strong id="fracDecimal">0.75</strong><span>Decimal</span></div>
+            <div class="readout"><strong id="fracPercent">75%</strong><span>Percent</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMES TABLES -->
+  <section id="tables">
+    <div class="sec-head">
+      <div class="kicker">Tool 2 · Multiplication</div>
+      <h2>Times Tables <span class="hl">Explorer</span> ✖️</h2>
+      <p>Pick any number from 2 to 20. Spot the pattern in the answers — then hide them and test yourself out loud.</p>
+    </div>
+    <div class="tool">
+      <div class="table-grid" id="tablePicker" role="group" aria-label="Choose a times table"></div>
+      <div class="rows" id="tableRows"></div>
+      <div class="toggle-row">
+        <button type="button" class="chip gold" id="hideAnswers" aria-pressed="false">🙈 Hide answers — test me</button>
+        <span class="hint" id="tablePattern"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALGEBRA -->
+  <section id="algebra">
+    <div class="sec-head">
+      <div class="kicker">Tool 3 · Algebra</div>
+      <h2>Algebra <span class="hl">Balance</span> ⚖️</h2>
+      <p>An equation is a balance scale: whatever you do to one side, do to the other. Find the value of <b>x</b> that keeps it level.</p>
+    </div>
+    <div class="tool">
+      <div class="chips" id="diffChips" role="group" aria-label="Difficulty">
+        <button type="button" class="chip" data-diff="easy" aria-pressed="true">Easy · x + a = b</button>
+        <button type="button" class="chip" data-diff="medium" aria-pressed="false">Medium · ax + b = c</button>
+        <button type="button" class="chip" data-diff="hard" aria-pressed="false">Hard · ax + b = cx + d</button>
+      </div>
+      <div class="balance" aria-hidden="true">
+        <svg viewBox="0 0 340 150" role="img">
+          <line x1="170" y1="18" x2="170" y2="118" stroke="#065f46" stroke-width="7" stroke-linecap="round"/>
+          <g id="beam" style="transform-origin:170px 30px;transition:transform .5s ease">
+            <line x1="45" y1="30" x2="295" y2="30" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+            <line x1="70" y1="30" x2="40" y2="82" stroke="#065f46" stroke-width="3"/>
+            <line x1="70" y1="30" x2="100" y2="82" stroke="#065f46" stroke-width="3"/>
+            <path d="M32 82 Q70 108 108 82 Z" fill="#059669"/>
+            <line x1="270" y1="30" x2="240" y2="82" stroke="#065f46" stroke-width="3"/>
+            <line x1="270" y1="30" x2="300" y2="82" stroke="#065f46" stroke-width="3"/>
+            <path d="M232 82 Q270 108 308 82 Z" fill="#059669"/>
+            <text id="panLeft" x="70" y="76" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#065f46">x+3</text>
+            <text id="panRight" x="270" y="76" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#065f46">10</text>
+          </g>
+          <circle cx="170" cy="30" r="10" fill="#f59e0b"/>
+          <path d="M128 140 L212 140 L188 118 L152 118 Z" fill="#065f46"/>
+        </svg>
+      </div>
+      <div class="eq" id="eqText">x + 3 = 10</div>
+      <div class="answer-row">
+        <span class="prefix">x =</span>
+        <input type="number" id="eqInput" inputmode="numeric" aria-label="Your answer for x" placeholder="?">
+        <button type="button" class="btn btn-emerald" id="eqCheck">Check ✓</button>
+        <button type="button" class="btn btn-outline" id="eqNew">New question ↻</button>
+      </div>
+      <div style="text-align:center">
+        <div class="feedback" id="eqFeedback" role="status"></div>
+        <span class="score-pill" id="eqScore">Solved: 0 · Streak: 0 🔥</span>
+        <div style="margin-top:12px"><button type="button" class="chip" id="eqHintBtn">💡 Show me the steps</button></div>
+      </div>
+      <div class="steps" id="eqSteps"></div>
+    </div>
+  </section>
+
+  <!-- GEOMETRY -->
+  <section id="geometry">
+    <div class="sec-head">
+      <div class="kicker">Tool 4 · Geometry</div>
+      <h2>Geometry <span class="hl">Playground</span> 📐</h2>
+      <p>Stretch the rectangle and watch area and perimeter race each other. Then try the circle and triangle below.</p>
+    </div>
+    <div class="tool">
+      <div class="tool-grid">
+        <div>
+          <h3 class="display" style="font-size:1.3rem;margin-bottom:10px">▭ Rectangle</h3>
+          <label class="field" for="rectL">Length: <span id="rectLLabel">8</span> cm</label>
+          <input type="range" id="rectL" min="1" max="20" step="1" value="8" aria-label="Rectangle length in centimetres">
+          <label class="field" for="rectW">Width: <span id="rectWLabel">5</span> cm</label>
+          <input type="range" id="rectW" min="1" max="20" step="1" value="5" aria-label="Rectangle width in centimetres">
+          <div class="formula">Area = length × width<br>Perimeter = 2 × (length + width)</div>
+          <div class="frac-readouts" style="grid-template-columns:1fr 1fr">
+            <div class="readout"><strong id="rectArea">40 cm²</strong><span>Area (inside)</span></div>
+            <div class="readout"><strong id="rectPerim">26 cm</strong><span>Perimeter (around)</span></div>
+          </div>
+          <p class="hint" id="rectNote" style="margin-top:12px"></p>
+        </div>
+        <div class="shape-stage">
+          <div class="rect-shape" id="rectShape">8 × 5</div>
+        </div>
+      </div>
+
+      <div class="geo-cards">
+        <div class="geo-card">
+          <h3>● Circle</h3>
+          <div class="circle-shape" id="circleShape" aria-hidden="true"></div>
+          <label class="field" for="circR" style="margin-top:14px">Radius r: <span id="circRLabel">7</span> cm</label>
+          <input type="range" id="circR" min="1" max="15" step="1" value="7" aria-label="Circle radius in centimetres">
+          <div class="formula">Area = π r² &nbsp;·&nbsp; Circumference = 2 π r</div>
+          <div class="frac-readouts" style="grid-template-columns:1fr 1fr">
+            <div class="readout"><strong id="circArea">153.9 cm²</strong><span>Area</span></div>
+            <div class="readout"><strong id="circCirc">44.0 cm</strong><span>Circumference</span></div>
+          </div>
+          <p class="hint" style="margin-top:10px">π (pi) ≈ 3.14159 — the same magic number for every circle, big or small.</p>
+        </div>
+        <div class="geo-card">
+          <h3>▲ Triangle</h3>
+          <div class="tri-wrap" aria-hidden="true">
+            <svg viewBox="0 0 220 130">
+              <polygon id="triPoly" points="20,115 200,115 110,15" fill="#a7f3d0" stroke="#065f46" stroke-width="3" stroke-linejoin="round"/>
+              <line id="triHeightLine" x1="110" y1="15" x2="110" y2="115" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5"/>
+              <text x="118" y="70" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#92400e">height</text>
+              <text x="110" y="128" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#065f46">base</text>
+            </svg>
+          </div>
+          <label class="field" for="triB">Base: <span id="triBLabel">10</span> cm</label>
+          <input type="range" id="triB" min="2" max="20" step="1" value="10" aria-label="Triangle base in centimetres">
+          <label class="field" for="triH">Height: <span id="triHLabel">6</span> cm</label>
+          <input type="range" id="triH" min="1" max="15" step="1" value="6" aria-label="Triangle height in centimetres">
+          <div class="formula">Area = ½ × base × height</div>
+          <div class="result-box"><div class="big" id="triArea">30 cm²</div><div class="hint">A triangle is exactly half of its rectangle — that is where the ½ comes from.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="sec-head">
+      <div class="kicker">Tool 5 · Challenge</div>
+      <h2>The 5-Question <span class="hl">Quiz</span> 🏆</h2>
+      <p>Mixed questions, instant feedback after every answer. How many stars can you earn?</p>
+    </div>
+    <div class="tool" id="quizTool">
+      <div class="progress" aria-hidden="true"><i id="quizBar"></i></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta" id="book">
+    <h2>Want a teacher in your corner?</h2>
+    <p>Book a free 30-minute maths assessment with Dr Saghir Ahmad — almost 30 years of maths &amp; statistics teaching, from Matric and FSc to O/A Level and university statistics. Find your level, get a study plan, no pressure.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-gold" href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes" target="_blank" rel="noopener">Book my free assessment →</a>
+      <a class="btn btn-ghost" href="https://drsahmad.github.io/shaheen-academy/past-papers.html" target="_blank" rel="noopener">Free past papers</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>🦅 Shaheen Maths Lab</h3>
+        <p class="hint">A friendly corner of Shaheen Academy where maths is something you play with — built by Dr Saghir Ahmad — almost 30 years of maths &amp; statistics teaching; psychologist, educationist and author.</p>
+      </div>
+      <div>
+        <h3>Learn with us</h3>
+        <ul>
+          <li><a href="https://drsahmad.github.io/shaheen-academy/" target="_blank" rel="noopener">Shaheen Academy — home</a></li>
+          <li><a href="https://drsahmad.github.io/shaheen-academy/past-papers.html" target="_blank" rel="noopener">Past Papers library</a></li>
+          <li><a href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes" target="_blank" rel="noopener">Free maths assessment (30 min)</a></li>
+          <li><a href="https://cal.com/saghir-ahmad-diokko" target="_blank" rel="noopener">All bookings on Cal.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>More from us</h3>
+        <ul>
+          <li><a href="https://drsahmad.github.io/mindfuldesignes.html" target="_blank" rel="noopener">Mindful Designes</a></li>
+          <li><a href="https://mindfuldesignes.cv" target="_blank" rel="noopener">mindfuldesignes.cv</a></li>
+          <li><a href="https://drsahmad.github.io/shaheen-academy/" target="_blank" rel="noopener">Shaheen Academy</a></li>
+          <li><a href="https://cal.com/saghir-ahmad-diokko" target="_blank" rel="noopener">cal.com/saghir-ahmad-diokko</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">Built as an original page. GitReverse was only inspiration for reverse-engineering the <em>concept</em> of a friendly interactive maths site from the public idea — no private repository, code, text, branding or examples from any existing site were used. All questions and tools here are original to Shaheen Maths Lab.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+/* ---------- FRACTIONS ---------- */
+var denRange=$("denRange"),numRange=$("numRange");
+function renderFraction(){
+  var d=parseInt(denRange.value,10),n=parseInt(numRange.value,10);
+  if(n>d){n=d;numRange.value=d}
+  numRange.max=d;
+  $("denLabel").textContent=d;$("numLabel").textContent=n;
+  $("fracTop").textContent=n;$("fracBottom").textContent=d;
+  var pct=d===0?0:(n/d*100);
+  $("fracPie").style.background="conic-gradient(#f59e0b 0% "+pct+"%, #e6f7ec "+pct+"% 100%)";
+  $("fracPie").setAttribute("aria-label","Pie chart showing "+n+" out of "+d+" parts filled");
+  var bar=$("fracBar");bar.innerHTML="";
+  for(var i=0;i<d;i++){var seg=document.createElement("i");if(i<n)seg.className="on";bar.appendChild(seg)}
+  var g=gcd(n,d);
+  $("fracSimple").textContent=(n===0?"0":(n/g)+"/"+(d/g));
+  var dec=n/d;
+  $("fracDecimal").textContent=(Math.round(dec*1000)/1000).toString();
+  $("fracPercent").textContent=(Math.round(pct*10)/10)+"%";
+  var words;
+  if(n===0)words="Nothing taken yet — slide the numerator up and take some parts.";
+  else if(n===d)words="You took every part — that is one whole! "+d+"/"+d+" = 1 = 100%.";
+  else if(n*2===d)words="Exactly one half — the friendliest fraction of all.";
+  else words="You took "+n+" of "+d+" equal parts. "+(g>1?"It simplifies to "+(n/g)+"/"+(d/g)+" (divide top and bottom by "+g+").":"It is already in simplest form.");
+  $("fracWords").textContent=words;
+}
+denRange.addEventListener("input",renderFraction);
+numRange.addEventListener("input",renderFraction);
+$("fracPresets").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-n]");if(!b)return;
+  denRange.value=b.getAttribute("data-d");numRange.max=b.getAttribute("data-d");numRange.value=b.getAttribute("data-n");renderFraction();
+});
+renderFraction();
+
+/* ---------- TIMES TABLES ---------- */
+var currentTable=7,hideAns=false;
+var picker=$("tablePicker");
+for(var t=2;t<=20;t++){
+  (function(n){
+    var b=document.createElement("button");b.type="button";b.textContent=n;
+    b.setAttribute("aria-pressed",n===currentTable?"true":"false");
+    b.setAttribute("aria-label","Show the "+n+" times table");
+    b.addEventListener("click",function(){currentTable=n;renderTable()});
+    picker.appendChild(b);
+  })(t);
+}
+function renderTable(){
+  var btns=picker.querySelectorAll("button");
+  btns.forEach(function(b){b.setAttribute("aria-pressed",parseInt(b.textContent,10)===currentTable?"true":"false")});
+  var rows=$("tableRows");rows.innerHTML="";
+  for(var i=1;i<=12;i++){
+    var row=document.createElement("div");row.className="row";
+    var left=document.createElement("span");left.textContent=currentTable+" × "+i+" =";
+    var ans=document.createElement("b");ans.textContent=currentTable*i;
+    if(hideAns)ans.className="hidden-ans";
+    row.appendChild(left);row.appendChild(ans);rows.appendChild(row);
+  }
+  var pat="Pattern hunt: every answer in the "+currentTable+" table is a multiple of "+currentTable;
+  if(currentTable===9)pat+=" — and its digits always add up to 9 (try 4×9=36 → 3+6=9)!";
+  else if(currentTable%2===0)pat+=" — and every answer is even.";
+  else if(currentTable===5)pat+=" — answers always end in 0 or 5.";
+  else pat+=".";
+  $("tablePattern").textContent=pat;
+}
+$("hideAnswers").addEventListener("click",function(){
+  hideAns=!hideAns;
+  this.setAttribute("aria-pressed",hideAns?"true":"false");
+  this.textContent=hideAns?"👀 Show answers":"🙈 Hide answers — test me";
+  renderTable();
+});
+renderTable();
+
+/* ---------- ALGEBRA BALANCE ---------- */
+var diff="easy",eq=null,solved=0,streak=0,eqDone=false;
+function fmtTerm(coef,varName){
+  if(coef===1)return varName;if(coef===-1)return "−"+varName;return coef+varName;
+}
+function sideText(a,b){
+  var s="";
+  if(a!==0)s+=fmtTerm(a,"x");
+  if(b!==0||a===0){
+    if(s)s+=(b>0?" + ":" − ")+Math.abs(b);
+    else s+=b;
+  }
+  return s;
+}
+function newEquation(){
+  eqDone=false;$("eqInput").value="";$("eqFeedback").textContent="";$("eqFeedback").className="feedback";
+  $("eqSteps").className="steps";$("eqSteps").innerHTML="";
+  $("beam").style.transform="rotate(0deg)";
+  var x,a,b,c,d,steps=[];
+  if(diff==="easy"){
+    x=rand(2,20);a=1;b=rand(2,15);c=x+b;d=0;
+    steps=["Subtract "+b+" from both sides to free x:  x = "+c+" − "+b,"x = "+x+"  ✓"];
+    eq={a:a,b:b,c:c,d:d,x:x,steps:steps};
+  }else if(diff==="medium"){
+    x=rand(2,12);a=rand(2,9);b=rand(1,15);c=a*x+b;d=0;
+    steps=["Subtract "+b+" from both sides:  "+a+"x = "+c+" − "+b+" = "+(c-b),"Divide both sides by "+a+":  x = "+(c-b)+" ÷ "+a,"x = "+x+"  ✓"];
+    eq={a:a,b:b,c:c,d:d,x:x,steps:steps};
+  }else{
+    x=rand(2,10);a=rand(3,9);c=rand(1,a-1);b=rand(1,12);d=(a-c)*x+b;
+    steps=["Subtract "+fmtTerm(c,"x")+" from both sides:  "+fmtTerm(a-c,"x")+" + "+b+" = "+d,
+           "Subtract "+b+" from both sides:  "+fmtTerm(a-c,"x")+" = "+(d-b),
+           "Divide both sides by "+(a-c)+":  x = "+(d-b)+" ÷ "+(a-c),
+           "x = "+x+"  ✓"];
+    eq={a:a,b:b,c:c,d:d,x:x,steps:steps};
+  }
+  var left=sideText(eq.a,eq.b);
+  var right=(diff==="hard")?sideText(eq.c,eq.d):String(eq.c);
+  $("eqText").innerHTML=left.replace(/x/g,'<span class="x">x</span>')+" = "+right.replace(/x/g,'<span class="x">x</span>');
+  $("panLeft").textContent=left.replace(/\s/g,"");
+  $("panRight").textContent=right.replace(/\s/g,"");
+  $("eqInput").focus({preventScroll:true});
+}
+$("diffChips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-diff]");if(!b)return;
+  diff=b.getAttribute("data-diff");
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  newEquation();
+});
+function checkEquation(){
+  if(eqDone){$("eqFeedback").textContent="Already solved — tap New question for another!";return}
+  var v=$("eqInput").value.trim();
+  if(v===""){$("eqFeedback").textContent="Type your value for x first.";$("eqFeedback").className="feedback bad";return}
+  var val=Number(v);
+  if(val===eq.x){
+    eqDone=true;solved++;streak++;
+    $("beam").style.transform="rotate(0deg)";
+    $("eqFeedback").textContent="🎉 Balanced! x = "+eq.x+" keeps both sides equal.";
+    $("eqFeedback").className="feedback good";
+  }else{
+    streak=0;
+    $("beam").style.transform="rotate("+(val>eq.x?-6:6)+"deg)";
+    $("eqFeedback").textContent=val>eq.x?"⚖️ Too heavy — the left side sank. Try a smaller x.":"⚖️ Too light — the right side sank. Try a bigger x.";
+    $("eqFeedback").className="feedback bad";
+  }
+  $("eqScore").textContent="Solved: "+solved+" · Streak: "+streak+" 🔥";
+}
+$("eqCheck").addEventListener("click",checkEquation);
+$("eqInput").addEventListener("keydown",function(e){if(e.key==="Enter")checkEquation()});
+$("eqNew").addEventListener("click",newEquation);
+$("eqHintBtn").addEventListener("click",function(){
+  var box=$("eqSteps");
+  box.innerHTML="<b>Keep the balance — do the same to both sides:</b><ol>"+eq.steps.map(function(s){return "<li>"+s+"</li>"}).join("")+"</ol>";
+  box.className="steps show";
+});
+newEquation();
+
+/* ---------- GEOMETRY ---------- */
+function renderRect(){
+  var L=parseInt($("rectL").value,10),W=parseInt($("rectW").value,10);
+  $("rectLLabel").textContent=L;$("rectWLabel").textContent=W;
+  $("rectArea").textContent=(L*W)+" cm²";
+  $("rectPerim").textContent=(2*(L+W))+" cm";
+  var shape=$("rectShape");
+  shape.style.width=Math.max(70,L*13)+"px";
+  shape.style.height=Math.max(52,W*13)+"px";
+  shape.textContent=L+" × "+W;
+  $("rectNote").textContent=(L===W)
+    ?"Length equals width — your rectangle is a square! Area = "+L+"² = "+(L*L)+" cm²."
+    :"Area counts the unit squares that fit inside ("+L+" × "+W+" = "+(L*W)+" squares). Perimeter walks around the edge: "+L+"+"+W+"+"+L+"+"+W+" = "+(2*(L+W))+" cm.";
+}
+$("rectL").addEventListener("input",renderRect);
+$("rectW").addEventListener("input",renderRect);
+renderRect();
+
+function renderCircle(){
+  var r=parseInt($("circR").value,10);
+  $("circRLabel").textContent=r;
+  $("circArea").textContent=(Math.PI*r*r).toFixed(1)+" cm²";
+  $("circCirc").textContent=(2*Math.PI*r).toFixed(1)+" cm";
+  var s=50+r*7;$("circleShape").style.width=s+"px";$("circleShape").style.height=s+"px";
+}
+$("circR").addEventListener("input",renderCircle);
+renderCircle();
+
+function renderTri(){
+  var b=parseInt($("triB").value,10),h=parseInt($("triH").value,10);
+  $("triBLabel").textContent=b;$("triHLabel").textContent=h;
+  $("triArea").textContent=((b*h/2)%1===0?(b*h/2):(b*h/2).toFixed(1))+" cm²";
+  var w=60+b*7,top=115-h*6.5;
+  $("triPoly").setAttribute("points",(110-w/2)+",115 "+(110+w/2)+",115 110,"+top);
+  var hl=$("triHeightLine");hl.setAttribute("y1",top);
+}
+$("triB").addEventListener("input",renderTri);
+$("triH").addEventListener("input",renderTri);
+renderTri();
+
+/* ---------- QUIZ ---------- */
+var quizPool=[
+  {q:"What is 7 × 8?",options:["54","56","63","48"],answer:1,why:"7 × 8 = 56. Trick: 5, 6, 7, 8 → 56 = 7×8."},
+  {q:"Which fraction is the biggest?",options:["1/2","2/5","3/4","3/10"],answer:2,why:"3/4 = 75%, bigger than 1/2 (50%), 2/5 (40%) and 3/10 (30%)."},
+  {q:"If x + 9 = 17, what is x?",options:["6","7","8","9"],answer:2,why:"Subtract 9 from both sides: x = 17 − 9 = 8."},
+  {q:"A rectangle is 6 cm by 4 cm. Its area is…",options:["10 cm²","20 cm²","24 cm²","28 cm²"],answer:2,why:"Area = length × width = 6 × 4 = 24 cm²."},
+  {q:"What is 15% of 200?",options:["15","20","30","45"],answer:2,why:"10% of 200 is 20, 5% is 10, so 15% = 30."},
+  {q:"What is the next number? 2, 6, 12, 20, …",options:["28","30","32","24"],answer:1,why:"Gaps grow by 2: +4, +6, +8, +10 → 20 + 10 = 30."},
+  {q:"A triangle has base 10 cm and height 6 cm. Its area is…",options:["60 cm²","30 cm²","16 cm²","36 cm²"],answer:1,why:"Area = ½ × 10 × 6 = 30 cm²."},
+  {q:"What is 3² + 4²?",options:["14","25","49","7"],answer:1,why:"3² = 9 and 4² = 16, so 9 + 16 = 25 (= 5², the famous 3-4-5 triangle)."},
+  {q:"Which is 0.75 as a fraction in simplest form?",options:["75/10","3/4","7/5","4/3"],answer:1,why:"0.75 = 75/100, divide top and bottom by 25 → 3/4."},
+  {q:"If 3x = 21, what is x?",options:["6","7","8","18"],answer:1,why:"Divide both sides by 3: x = 21 ÷ 3 = 7."}
+];
+var quiz=[],qi=0,qScore=0,qLocked=false;
+function shuffle(arr){for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+function startQuiz(){
+  quiz=shuffle(quizPool.slice()).slice(0,5);qi=0;qScore=0;renderQuestion();
+}
+function renderQuestion(){
+  qLocked=false;
+  $("quizBar").style.width=(qi/5*100)+"%";
+  var item=quiz[qi];
+  var html='<div class="q-meta"><span>Question '+(qi+1)+' of 5</span><span id="quizScoreLabel">Score: '+qScore+' ⭐</span></div>';
+  html+='<div class="q-text">'+item.q+'</div><div class="options">';
+  item.options.forEach(function(opt,i){
+    html+='<button type="button" class="option" data-i="'+i+'">'+String.fromCharCode(65+i)+'.&nbsp; '+opt+'</button>';
+  });
+  html+='</div><div class="feedback" id="quizFeedback" role="status"></div><div id="quizNext"></div>';
+  $("quizBody").innerHTML=html;
+  $("quizBody").querySelectorAll(".option").forEach(function(btn){
+    btn.addEventListener("click",function(){answerQuestion(parseInt(btn.getAttribute("data-i"),10),btn)});
+  });
+}
+function answerQuestion(choice,btn){
+  if(qLocked)return;qLocked=true;
+  var item=quiz[qi],fb=$("quizFeedback");
+  var btns=$("quizBody").querySelectorAll(".option");
+  btns.forEach(function(b){b.disabled=true});
+  btns[item.answer].classList.add("correct");
+  if(choice===item.answer){
+    qScore++;
+    var sl=$("quizScoreLabel");if(sl)sl.textContent="Score: "+qScore+" ⭐";
+    fb.textContent="🎉 Correct! "+item.why;fb.className="feedback good";
+  }else{
+    btn.classList.add("wrong");
+    fb.textContent="Not quite — the green one is right. "+item.why;fb.className="feedback bad";
+  }
+  $("quizBar").style.width=((qi+1)/5*100)+"%";
+  var nextWrap=$("quizNext");
+  var nextBtn=document.createElement("button");
+  nextBtn.type="button";nextBtn.className="btn btn-emerald";nextBtn.style.marginTop="14px";
+  nextBtn.textContent=(qi===4)?"See my result 🏆":"Next question →";
+  nextBtn.addEventListener("click",function(){qi++;if(qi<5)renderQuestion();else renderResult()});
+  nextWrap.appendChild(nextBtn);nextBtn.focus();
+}
+function renderResult(){
+  $("quizBar").style.width="100%";
+  var stars=qScore,msg;
+  if(qScore===5)msg="Perfect score — Shaheen scholar level! 🦅";
+  else if(qScore>=4)msg="Excellent work — nearly flawless!";
+  else if(qScore>=3)msg="Good going — a little practice and you will fly.";
+  else if(qScore>=1)msg="Every expert started somewhere. Play with the tools above and try again!";
+  else msg="Tough round — revisit the tools above, then take your revenge!";
+  $("quizBody").innerHTML=
+    '<div class="quiz-end"><div class="trophy">🏆</div>'+
+    '<div class="stars" aria-label="'+stars+' out of 5 stars">'+"★".repeat(stars)+"☆".repeat(5-stars)+'</div>'+
+    '<h3 class="display" style="font-size:2rem;margin:8px 0">You scored '+qScore+' / 5</h3>'+
+    '<p class="hint" style="font-size:1.05rem">'+msg+'</p>'+
+    '<div class="hero-cta" style="justify-content:center;margin-top:16px">'+
+    '<button type="button" class="btn btn-emerald" id="quizAgain">Play again ↻</button>'+
+    '<a class="btn btn-gold" href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes" target="_blank" rel="noopener">Book free assessment</a>'+
+    '</div></div>';
+  $("quizAgain").addEventListener("click",startQuiz);
+}
+startQuiz();
+})();
+</script>
+</body>
+</html>
