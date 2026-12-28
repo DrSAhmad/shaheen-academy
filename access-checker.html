@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Free website accessibility checker: paste one page's HTML for a WCAG scan of alt text, headings, link text, form labels, zoom and table headers, plus a colour contrast test with 4.5:1 and 3:1 verdicts. Plain-language fixes, score out of 100, runs in your browser." />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free Website Accessibility Checker — WCAG Scan, Alt Text &amp; Contrast Test | Mindful Access Checker" />
+<meta property="og:description" content="Free accessibility checker for one page at a time: WCAG checks for alt text, headings, links, labels and zoom, plus a colour contrast test. No sign-up, runs in your browser." />
+<link rel="icon" href="data:," />
+<title>Free Website Accessibility Checker — WCAG Scan, Alt Text &amp; Contrast Test | Mindful Access Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f7f5; --surface:#ffffff; --surface-2:#e9f1ec;
+    --ink:#12211b; --muted:#43564d;
+    --brand:#0a6350; --brand-ink:#ffffff; --brand-soft:#dcefe6;
+    --accent:#b45309; --accent-soft:#fdeeda;
+    --error:#b42318; --error-soft:#fdecea;
+    --warn:#8a5a00; --warn-soft:#fdf3d7;
+    --pass:#0a6350; --pass-soft:#e2f2e9;
+    --line:#c9d8cf; --focus:#b45309;
+    --code-bg:#10201a; --code-ink:#e7f3ec;
+    --shadow:0 10px 30px rgba(18,33,27,.10);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c1512; --surface:#14211c; --surface-2:#1a2b24;
+      --ink:#eaf3ee; --muted:#b3c6bb;
+      --brand:#2fae8c; --brand-ink:#06231b; --brand-soft:#173a30;
+      --accent:#f2b26b; --accent-soft:#3a2a16;
+      --error:#ff9d94; --error-soft:#3d1d1a;
+      --warn:#f5cf7d; --warn-soft:#38300f;
+      --pass:#5fd3ae; --pass-soft:#14352a;
+      --line:#2c4238; --focus:#f2b26b;
+      --code-bg:#08110d; --code-ink:#e7f3ec;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+    font-size:17px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+  .skip{
+    position:absolute;left:16px;top:-60px;z-index:20;background:var(--brand);
+    color:var(--brand-ink);padding:12px 18px;border-radius:0 0 10px 10px;font-weight:700;
+  }
+  .skip:focus{top:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand);text-underline-offset:3px}
+  @media (prefers-color-scheme:dark){a{color:var(--pass)}}
+
+  /* ---------- top links ---------- */
+  .topbar{border-bottom:1px solid var(--line);background:var(--surface)}
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-top:10px;padding-bottom:10px}
+  .brandmark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;padding:6px 0}
+  .brandmark svg{flex:none}
+  .topnav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+  .topnav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px;font-weight:700;text-decoration:none}
+  .topnav a:hover{text-decoration:underline}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}
+  h1{font-size:clamp(1.95rem,4.6vw,3rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.01em}
+  h1 .hl{color:var(--brand);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:5px;text-underline-offset:8px}
+  @media (prefers-color-scheme:dark){h1 .hl{color:var(--pass)}}
+  .lede{font-size:1.14rem;color:var(--muted);margin:0 0 22px;max-width:36em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 20px;border-radius:12px;border:2px solid var(--brand);
+    background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;
+    cursor:pointer;text-decoration:none;transition:transform .12s ease,background .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.secondary{background:var(--surface);color:var(--brand)}
+  @media (prefers-color-scheme:dark){.btn.secondary{color:var(--pass)}}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn.small{min-height:44px;padding:9px 15px;font-size:.95rem}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+  .honest{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .honest h2{font-size:1.05rem;margin:0 0 10px;display:flex;gap:9px;align-items:center}
+  .honest ul{margin:0;padding-left:1.25em;color:var(--muted)}
+  .honest li{margin:7px 0}
+  .honest strong{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0}
+  .section-head{max-width:44em;margin-bottom:20px}
+  .section-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin:0 0 8px;line-height:1.15}
+  .section-head p{color:var(--muted);margin:0}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+
+  .checker-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  label.field-label{display:block;font-weight:700;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{
+    width:100%;min-height:320px;resize:vertical;border:2px solid var(--line);border-radius:14px;
+    background:var(--code-bg);color:var(--code-ink);padding:16px;
+    font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.5;
+  }
+  textarea::placeholder{color:#9db8aa}
+  .tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .status-line{min-height:1.5em;margin:12px 0 0;color:var(--muted);font-size:.95rem}
+
+  /* score */
+  .score-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .ring{position:relative;width:124px;height:124px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .track{stroke:var(--surface-2)}
+  .ring .arc{stroke:var(--brand);transition:stroke-dashoffset .6s ease}
+  @media (prefers-color-scheme:dark){.ring .arc{stroke:var(--pass)}}
+  .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-num b{font-size:2rem;line-height:1}
+  .ring-num span{font-size:.8rem;color:var(--muted)}
+  .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1 1 260px;min-width:0}
+  .count{border-radius:14px;padding:12px 14px;text-align:center}
+  .count b{display:block;font-size:1.6rem;line-height:1.1}
+  .count span{font-size:.88rem;font-weight:700}
+  .count.err{background:var(--error-soft);color:var(--error)}
+  .count.wrn{background:var(--warn-soft);color:var(--warn)}
+  .count.pas{background:var(--pass-soft);color:var(--pass)}
+  .score-note{color:var(--muted);font-size:.92rem;margin:0}
+
+  .empty-state{
+    border:2px dashed var(--line);border-radius:14px;padding:26px 20px;text-align:center;color:var(--muted);
+  }
+  .empty-state p{margin:6px 0}
+  .results h3{margin:22px 0 10px;font-size:1.05rem}
+  .result{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:var(--bg)}
+  .result-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;
+    padding:3px 10px;border-radius:999px;letter-spacing:.02em;
+  }
+  .badge.error{background:var(--error-soft);color:var(--error)}
+  .badge.warning{background:var(--warn-soft);color:var(--warn)}
+  .badge.pass{background:var(--pass-soft);color:var(--pass)}
+  .result h4{margin:0;font-size:1rem}
+  .result p{margin:8px 0 0;color:var(--muted)}
+  .result .fix{color:var(--ink)}
+  .result .fix strong{color:var(--brand)}
+  @media (prefers-color-scheme:dark){.result .fix strong{color:var(--pass)}}
+  .result code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--surface-2);padding:1px 6px;border-radius:6px;word-break:break-all}
+  .report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+  /* ---------- contrast ---------- */
+  .contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .colour-field{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .colour-field .grow{flex:1;min-width:150px}
+  input[type="text"]{
+    width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;
+    background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit;
+    font-family:"IBM Plex Mono",monospace;
+  }
+  input[type="color"]{
+    width:64px;height:52px;border:2px solid var(--line);border-radius:12px;
+    background:var(--surface);padding:4px;cursor:pointer;
+  }
+  .preview{
+    border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:6px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .preview .big{font-size:1.7rem;font-weight:700;line-height:1.2;margin:0 0 8px}
+  .preview .normal{margin:0 0 8px}
+  .preview .small-note{margin:0;font-size:.9rem}
+  .ratio-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 16px}
+  .ratio-num{font-size:2.6rem;font-weight:700;line-height:1}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .verdict{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+  .verdict .v-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .verdict b{font-size:.98rem}
+  .verdict p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+
+  /* ---------- checklist ---------- */
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .checklist li{
+    display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:16px;align-items:flex-start;
+  }
+  .checklist .tick{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .checklist b{display:block;margin-bottom:2px}
+  .checklist span{color:var(--muted);font-size:.95rem}
+
+  /* ---------- links / footer ---------- */
+  .link-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .link-card{
+    display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:18px;text-decoration:none;color:var(--ink);min-height:44px;
+  }
+  .link-card:hover{border-color:var(--brand)}
+  .link-card b{display:block;font-size:1.05rem;margin-bottom:4px;color:var(--brand)}
+  @media (prefers-color-scheme:dark){.link-card b{color:var(--pass)}}
+  .link-card span{color:var(--muted);font-size:.94rem}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 40px;color:var(--muted);font-size:.95rem}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:12px}
+  footer nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 2px;font-weight:700}
+
+  @media (max-width:860px){
+    .hero-grid,.checker-grid,.contrast-grid{grid-template-columns:1fr}
+    .checklist{grid-template-columns:1fr}
+    .hero{padding:36px 0 22px}
+    textarea{min-height:240px}
+    .panel{padding:18px}
+    .topnav{margin-left:0}
+    .counts{flex-basis:100%}
+    .count{padding:10px 6px}
+  }
+  @media (max-width:460px){
+    .verdicts{grid-template-columns:1fr}
+    .counts{min-width:0}
+    .btn{width:100%}
+    .tool-actions .btn,.report-actions .btn{width:auto;flex:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#checker">Skip to the checker</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brandmark" href="#top" aria-label="Mindful Access Checker — back to top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="var(--brand)" stroke-width="3"/>
+        <path d="M10 16.5l4 4 8-9" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Mindful Access Checker
+    </a>
+    <nav class="topnav" aria-label="On this page and related sites">
+      <a href="#checker">Page checker</a>
+      <a href="#contrast">Contrast</a>
+      <a href="#checklist">Checklist</a>
+      <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+      <a href="https://cal.com/saghir-ahmad-diokko">Book a lesson</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Mindful Access Checker · free, in your browser</p>
+        <h1>Free website accessibility checker — can <span class="hl">everyone</span> use your page?</h1>
+        <p class="lede">Paste one page&rsquo;s HTML and Mindful Access Checker looks for the barriers that shut people out — missing image descriptions, vague links, unlabelled forms, blocked zoom — then explains each fix in plain language.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#checker">Check a page now</a>
+          <a class="btn secondary" href="#contrast">Test colour contrast</a>
+        </div>
+      </div>
+      <div class="honest" aria-labelledby="honest-heading">
+        <h2 id="honest-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M12 11v6" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.7" fill="var(--accent)"/></svg>
+          Honest limits, up front
+        </h2>
+        <ul>
+          <li>It checks <strong>one pasted page</strong> at a time, right here in your browser. Nothing is uploaded.</li>
+          <li>It does <strong>not crawl your whole site</strong> — paste each important page in turn.</li>
+          <li>Automated checks catch <strong>only part</strong> of accessibility. Keyboard use, screen-reader reading, and real people testing still matter.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAGE CHECKER ================= -->
+  <section id="checker" aria-labelledby="checker-heading">
+    <div class="section-head">
+      <h2 id="checker-heading">1 · WCAG accessibility scan for one page</h2>
+      <p>Open your page, view its source, copy the HTML, and paste it below. A full page (starting with <code>&lt;!doctype html&gt;</code>) gives the most complete result.</p>
+    </div>
+
+    <div class="panel">
+      <div class="checker-grid">
+        <div>
+          <label class="field-label" for="html-input">Your page&rsquo;s HTML</label>
+          <p class="hint" id="html-hint">The code stays on your device. New to this? Load the sample page — it has deliberate problems so you can see how the report works.</p>
+          <textarea id="html-input" aria-describedby="html-hint" spellcheck="false" placeholder="Paste your page HTML here, for example:&#10;&lt;!doctype html&gt;&#10;&lt;html lang=&quot;en&quot;&gt; …"></textarea>
+          <div class="tool-actions">
+            <button class="btn" id="run-btn" type="button">Run checks</button>
+            <button class="btn secondary" id="sample-btn" type="button">Load sample page</button>
+            <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+          </div>
+          <p class="status-line" id="tool-status" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <div class="score-row">
+            <div class="ring" role="img" aria-label="Accessibility score ring. Run the checks to see your score out of 100.">
+              <svg width="124" height="124" viewBox="0 0 124 124" aria-hidden="true" focusable="false">
+                <circle class="track" cx="62" cy="62" r="52" fill="none" stroke-width="13"/>
+                <circle class="arc" id="score-arc" cx="62" cy="62" r="52" fill="none" stroke-width="13"
+                        stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+              </svg>
+              <div class="ring-num"><b id="score-num">–</b><span>out of 100</span></div>
+            </div>
+            <div class="counts" aria-label="Result counts">
+              <div class="count err"><b id="count-errors">0</b><span>✕ Errors</span></div>
+              <div class="count wrn"><b id="count-warnings">0</b><span>⚠ Warnings</span></div>
+              <div class="count pas"><b id="count-passed">0</b><span>✓ Passed</span></div>
+            </div>
+          </div>
+          <p class="score-note" id="score-note">Your score is the share of checks passed — warnings count as half. Fix errors first; they block people outright.</p>
+
+          <div class="results" id="results" aria-live="polite" aria-label="Check results">
+            <div class="empty-state">
+              <p><strong>No results yet.</strong></p>
+              <p>Paste your HTML and choose <strong>Run checks</strong>, or load the sample page to see a report straight away.</p>
+            </div>
+          </div>
+
+          <div class="report-actions">
+            <button class="btn secondary small" id="copy-btn" type="button">Copy report</button>
+            <button class="btn secondary small" id="download-btn" type="button">Download report (.txt)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTRAST ================= -->
+  <section id="contrast" aria-labelledby="contrast-heading">
+    <div class="section-head">
+      <h2 id="contrast-heading">2 · Colour contrast checker (4.5:1 and 3:1)</h2>
+      <p>Text needs enough contrast against its background for people with low vision. Normal text should reach <strong>4.5:1</strong>; large text (about 24px, or 19px bold) should reach <strong>3:1</strong>.</p>
+    </div>
+
+    <div class="panel">
+      <div class="contrast-grid">
+        <div>
+          <div class="colour-field">
+            <div class="grow">
+              <label class="field-label" for="fg-hex">Text colour (hex)</label>
+              <input type="text" id="fg-hex" value="#12211b" maxlength="7" spellcheck="false" autocomplete="off" />
+            </div>
+            <div>
+              <label class="field-label" for="fg-picker">Pick</label>
+              <input type="color" id="fg-picker" value="#12211b" aria-label="Pick the text colour" />
+            </div>
+          </div>
+          <div class="colour-field">
+            <div class="grow">
+              <label class="field-label" for="bg-hex">Background colour (hex)</label>
+              <input type="text" id="bg-hex" value="#ffffff" maxlength="7" spellcheck="false" autocomplete="off" />
+            </div>
+            <div>
+              <label class="field-label" for="bg-picker">Pick</label>
+              <input type="color" id="bg-picker" value="#ffffff" aria-label="Pick the background colour" />
+            </div>
+          </div>
+          <button class="btn ghost small" id="swap-btn" type="button">Swap text and background</button>
+          <p class="status-line" id="contrast-status" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <div class="ratio-line" aria-live="polite">
+            <span class="ratio-num" id="ratio-num">—</span>
+            <span id="ratio-words">contrast ratio</span>
+          </div>
+          <div class="preview" id="preview">
+            <p class="big">Large heading text</p>
+            <p class="normal">Normal body text. The quick brown fox jumps over the lazy dog, and every student deserves to read this line comfortably.</p>
+            <p class="small-note">Small note text is the hardest to read — give it the strongest contrast you can.</p>
+          </div>
+          <div class="verdicts" style="margin-top:14px">
+            <div class="verdict">
+              <div class="v-top"><b>Normal text</b><span class="badge" id="v-normal">—</span></div>
+              <p>Needs at least 4.5:1 (WCAG AA). 7:1 is the stronger AAA level.</p>
+            </div>
+            <div class="verdict">
+              <div class="v-top"><b>Large text</b><span class="badge" id="v-large">—</span></div>
+              <p>Needs at least 3:1 (WCAG AA). 4.5:1 is the stronger AAA level.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHECKLIST ================= -->
+  <section id="checklist" aria-labelledby="checklist-heading">
+    <div class="section-head">
+      <h2 id="checklist-heading">3 · Short WCAG accessibility checklist</h2>
+      <p>Eight habits that prevent most barriers. Work through them on every page you publish.</p>
+    </div>
+    <ul class="checklist">
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>One clear heading structure</b><span>One main heading, then subheadings in order — never skip a level just to change the size.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Describe every meaningful image</b><span>Alt text says what the image adds. Purely decorative images get empty alt text so they are skipped.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Links that make sense alone</b><span>“See the maths timetable” helps everyone. “Click here” helps no one using a screen reader.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Label every form field</b><span>A visible label tied to its field. Placeholder text alone disappears and is not a label.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Strong colour contrast</b><span>4.5:1 for normal text, 3:1 for large text — test your pairs with the checker above.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Never block zoom</b><span>Let people enlarge text to 200% or more. Remove <code>user-scalable=no</code> and low <code>maximum-scale</code> values.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Everything works by keyboard</b><span>Tab through the page: every link and button reachable, in a sensible order, with a visible focus outline.</span></div></li>
+      <li><span class="tick" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Don&rsquo;t rely on colour alone</b><span>Pair colour with words or icons — “✕ Error” and “✓ Passed”, not just red and green.</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <section aria-labelledby="more-heading">
+    <div class="section-head">
+      <h2 id="more-heading">Learn with Shaheen Academy</h2>
+      <p>Mindful Access Checker is made by the team behind Shaheen Academy and Mindful Designes. If maths is the barrier, start with a free assessment.</p>
+    </div>
+    <div class="link-cards">
+      <a class="link-card" href="https://drsahmad.github.io/shaheen-academy/">
+        <b>Shaheen Academy</b><span>Online maths and statistics lessons, taught one-to-one.</span></a>
+      <a class="link-card" href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes">
+        <b>Free maths assessment</b><span>Book a free 30-minute assessment and get an honest study plan.</span></a>
+      <a class="link-card" href="https://cal.com/saghir-ahmad-diokko">
+        <b>Book a lesson on Cal.com</b><span>Choose a time that suits you — Matric to university level.</span></a>
+      <a class="link-card" href="https://drsahmad.github.io/shaheen-academy/maths-lab.html">
+        <b>Maths Lab</b><span>Playful, hands-on maths practice from Shaheen Academy.</span></a>
+      <a class="link-card" href="https://drsahmad.github.io/mindfuldesignes.html">
+        <b>Mindful Designes</b><span>Planners, journals and mindful tools for study and life.</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Related sites">
+      <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+      <a href="https://drsahmad.github.io/shaheen-academy/maths-lab.html">Maths Lab</a>
+      <a href="https://cal.com/saghir-ahmad-diokko">Book on Cal.com</a>
+      <a href="https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes">Free maths assessment</a>
+      <a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a>
+    </nav>
+    <p>Mindful Access Checker runs entirely in your browser: pasted HTML never leaves your device, and no account is needed. Automated checks catch only part of accessibility — pair them with keyboard testing and feedback from real users.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var input = document.getElementById("html-input");
+  var status = document.getElementById("tool-status");
+  var resultsBox = document.getElementById("results");
+  var lastReport = null;
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function clip(s, n){
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n - 1) + "…" : s;
+  }
+
+  /* ---------------- the checks ---------------- */
+  function runChecks(html){
+    var items = [];
+    function add(level, title, detail, fix){
+      items.push({level:level, title:title, detail:detail, fix:fix || ""});
+    }
+    var doc = new DOMParser().parseFromString(html, "text/html");
+
+    /* page language */
+    var lang = (doc.documentElement.getAttribute("lang") || "").trim();
+    if (!lang){
+      add("error", "Page language is not declared",
+        "The <html> tag has no lang attribute, so screen readers may read the page with the wrong pronunciation rules.",
+        'Add the language to the opening tag, for example <html lang="en"> or <html lang="ur">.');
+    } else {
+      add("pass", "Page language declared", 'The page declares lang="' + clip(lang, 20) + '", so assistive technology can use the right pronunciation.');
+    }
+
+    /* title */
+    var title = (doc.title || "").trim();
+    if (!title){
+      add("error", "Page has no title",
+        "The <title> is missing or empty. The title is the first thing a screen reader announces and what shows in tabs and search results.",
+        "Add a short, specific <title> in the <head>, naming this page — not just your site name.");
+    } else if (title.length < 10){
+      add("warning", "Page title is very short",
+        'The title "' + clip(title, 60) + '" is only ' + title.length + " characters. Vague titles make tabs and history hard to tell apart.",
+        "Make the title describe this page, for example “Maths timetable — Shaheen Academy”.");
+    } else if (title.length > 70){
+      add("warning", "Page title is long",
+        "The title is " + title.length + " characters, so it will be cut off in tabs and search results.",
+        "Shorten it to the page name plus your site name, ideally under 60 characters.");
+    } else {
+      add("pass", "Page title looks good", 'Title: "' + clip(title, 70) + '".');
+    }
+
+    /* headings */
+    var headings = Array.prototype.slice.call(doc.querySelectorAll("h1,h2,h3,h4,h5,h6"));
+    var h1s = headings.filter(function(h){ return h.tagName === "H1"; });
+    if (h1s.length === 0){
+      add("error", "No main heading (H1)",
+        "The page has no <h1>, so visitors using headings to navigate cannot find where the main content starts.",
+        "Add one <h1> that names the page's main topic, near the top of the content.");
+    } else if (h1s.length > 1){
+      add("warning", h1s.length + " main headings (H1)",
+        "More than one <h1> makes the page outline confusing: " + h1s.map(function(h){ return '"' + clip(h.textContent, 40) + '"'; }).join(", ") + ".",
+        "Keep a single <h1> for the page topic and demote the others to <h2>.");
+    } else {
+      add("pass", "Exactly one main heading", 'H1: "' + clip(h1s[0].textContent, 70) + '".');
+    }
+
+    if (headings.length === 0){
+      add("error", "No headings at all",
+        "Without headings, screen-reader users cannot skim or jump between sections.",
+        "Structure the page with <h1>, then <h2> for sections and <h3> for subsections.");
+    } else {
+      var skips = [], empties = 0, prev = 0;
+      headings.forEach(function(h){
+        var level = Number(h.tagName.charAt(1));
+        if (prev && level > prev + 1) skips.push("H" + prev + " → H" + level + ' ("' + clip(h.textContent, 40) + '")');
+        if (!h.textContent.trim() && !(h.getAttribute("aria-label") || "").trim()) empties++;
+        prev = level;
+      });
+      if (skips.length){
+        add("warning", "Heading levels are skipped",
+          "The outline jumps: " + skips.join("; ") + ". Skipped levels suggest missing sections to someone navigating by headings.",
+          "Use headings in order (H2, then H3 under it). Change size with CSS, not by skipping levels.");
+      } else {
+        add("pass", "Heading order is logical", headings.length + " heading" + (headings.length === 1 ? "" : "s") + " in a sensible order, with no skipped levels.");
+      }
+      if (empties){
+        add("warning", empties + " empty heading" + (empties === 1 ? "" : "s"),
+          "Empty headings announce as blank stops when navigating by heading.",
+          "Remove empty heading tags, or put real heading text inside them.");
+      }
+    }
+
+    /* images */
+    var imgs = Array.prototype.slice.call(doc.querySelectorAll("img"));
+    if (imgs.length === 0){
+      add("pass", "No images to describe", "This page has no <img> elements, so there is no alt text to check.");
+    } else {
+      var noAlt = imgs.filter(function(i){ return !i.hasAttribute("alt"); });
+      var emptyAlt = imgs.filter(function(i){ return i.hasAttribute("alt") && !i.getAttribute("alt").trim(); });
+      var fileAlt = imgs.filter(function(i){
+        var a = (i.getAttribute("alt") || "").trim();
+        return /\.(png|jpe?g|gif|webp|svg)$/i.test(a) || /^(image|photo|picture|img)[\s_-]?\d*$/i.test(a);
+      });
+      if (noAlt.length){
+        add("error", noAlt.length + " of " + imgs.length + " images have no alt text",
+          "Screen readers may read out the file name instead. Affected: " +
+            noAlt.slice(0, 4).map(function(i){ return clip(i.getAttribute("src") || "(no src)", 50); }).join(", ") + (noAlt.length > 4 ? ", and more" : "") + ".",
+          'Add alt="…" describing what each image adds. If an image is purely decorative, use alt="" so it is skipped.');
+      }
+      if (fileAlt.length){
+        add("warning", fileAlt.length + " image" + (fileAlt.length === 1 ? " has" : "s have") + " unhelpful alt text",
+          "Alt text like a file name or the word “image” tells the listener nothing: " +
+            fileAlt.slice(0, 4).map(function(i){ return '"' + clip(i.getAttribute("alt"), 40) + '"'; }).join(", ") + ".",
+          "Replace it with a short description of the content or purpose, for example “Students solving algebra on a whiteboard”.");
+      }
+      if (emptyAlt.length && !noAlt.length){
+        add("warning", emptyAlt.length + " image" + (emptyAlt.length === 1 ? " has" : "s have") + " empty alt text",
+          'Empty alt (alt="") is correct only for purely decorative images. Check none of these carry information.',
+          "Keep alt=\"\" for decoration; write a description for any image that informs or is a link.");
+      }
+      if (!noAlt.length && !fileAlt.length && !emptyAlt.length){
+        add("pass", "All " + imgs.length + " images have alt text", "Every image carries a description for people who cannot see it.");
+      } else if (!noAlt.length && !fileAlt.length && emptyAlt.length){
+        /* warning above already covers it */
+      }
+    }
+
+    /* links */
+    var links = Array.prototype.slice.call(doc.querySelectorAll("a[href]"));
+    if (links.length === 0){
+      add("pass", "No links to check", "This page has no links.");
+    } else {
+      var vagueWords = ["click here","here","read more","more","link","this","this link","go","learn more","details","info","continue","see more","view"];
+      function linkName(a){
+        var t = (a.textContent || "").replace(/\s+/g, " ").trim();
+        if (t) return t;
+        var aria = (a.getAttribute("aria-label") || "").trim();
+        if (aria) return aria;
+        var img = a.querySelector("img[alt]");
+        if (img && img.getAttribute("alt").trim()) return img.getAttribute("alt").trim();
+        return (a.getAttribute("title") || "").trim();
+      }
+      var emptyLinks = links.filter(function(a){ return !linkName(a); });
+      var vagueLinks = links.filter(function(a){
+        return vagueWords.indexOf(linkName(a).toLowerCase().replace(/[.!…]+$/, "")) !== -1;
+      });
+      var deadLinks = links.filter(function(a){
+        var href = (a.getAttribute("href") || "").trim();
+        return href === "#" || /^javascript:/i.test(href);
+      });
+      if (emptyLinks.length){
+        add("error", emptyLinks.length + " link" + (emptyLinks.length === 1 ? " has" : "s have") + " no readable text",
+          "A link with no text (often an image with no alt) announces as just “link”, with no destination. Example href: " +
+            clip(emptyLinks[0].getAttribute("href"), 60) + ".",
+          "Give every link visible text, or an aria-label, that says where it goes.");
+      }
+      if (vagueLinks.length){
+        add("warning", vagueLinks.length + " link" + (vagueLinks.length === 1 ? " uses" : "s use") + " vague text",
+          "Text like " + vagueLinks.slice(0, 4).map(function(a){ return '"' + clip(linkName(a), 30) + '"'; }).join(", ") +
+            " is meaningless when links are read out of context, as screen readers often list them.",
+          "Rewrite link text to name the destination, for example “See the class timetable” instead of “click here”.");
+      }
+      if (deadLinks.length){
+        add("warning", deadLinks.length + " link" + (deadLinks.length === 1 ? " points" : "s point") + " nowhere useful",
+          'Links with href="#" or javascript: hrefs confuse keyboard and screen-reader users.',
+          "Point links at real destinations; use a <button> for actions that stay on the page.");
+      }
+      if (!emptyLinks.length && !vagueLinks.length && !deadLinks.length){
+        add("pass", "All " + links.length + " links have clear text", "Every link says where it goes, even read out of context.");
+      }
+    }
+
+    /* form labels */
+    var fields = Array.prototype.slice.call(
+      doc.querySelectorAll("input, select, textarea")
+    ).filter(function(f){
+      var type = (f.getAttribute("type") || "text").toLowerCase();
+      return ["hidden","submit","button","reset","image"].indexOf(type) === -1;
+    });
+    if (fields.length === 0){
+      add("pass", "No form fields to label", "This page has no inputs, selects or text areas.");
+    } else {
+      var unlabelled = fields.filter(function(f){
+        if ((f.getAttribute("aria-label") || "").trim()) return false;
+        if ((f.getAttribute("aria-labelledby") || "").trim()) return false;
+        if (f.closest && f.closest("label")) return false;
+        var id = f.getAttribute("id");
+        if (id && doc.querySelector('label[for="' + id.replace(/"/g, "") + '"]')) return false;
+        return true;
+      });
+      if (unlabelled.length){
+        var placeholderOnly = unlabelled.filter(function(f){ return (f.getAttribute("placeholder") || "").trim(); }).length;
+        add("error", unlabelled.length + " of " + fields.length + " form fields have no label",
+          "Without a label, screen-reader users hear only the field type" +
+            (placeholderOnly ? ", and " + placeholderOnly + " of them rely on placeholder text, which vanishes while typing and is not read as a label" : "") + ".",
+          'Add a visible <label for="field-id"> tied to each field\'s id. Keep placeholders as hints only, never as the label.');
+      } else {
+        add("pass", "All " + fields.length + " form fields are labelled", "Every field has a label a screen reader can announce.");
+      }
+    }
+
+    /* buttons */
+    var buttons = Array.prototype.slice.call(
+      doc.querySelectorAll('button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]')
+    );
+    if (buttons.length === 0){
+      add("pass", "No buttons to name", "This page has no buttons.");
+    } else {
+      var nameless = buttons.filter(function(b){
+        var name = (b.textContent || "").trim() ||
+                   (b.getAttribute("aria-label") || "").trim() ||
+                   (b.getAttribute("value") || "").trim() ||
+                   (b.getAttribute("title") || "").trim();
+        if (!name){
+          var img = b.querySelector && b.querySelector("img[alt]");
+          if (img && img.getAttribute("alt").trim()) name = img.getAttribute("alt");
+        }
+        return !name;
+      });
+      if (nameless.length){
+        add("error", nameless.length + " button" + (nameless.length === 1 ? " has" : "s have") + " no name",
+          "A button with no text (often just an icon) announces as “button” with no purpose.",
+          'Put text inside the button, or add aria-label="…" naming the action, for example aria-label="Search".');
+      } else {
+        add("pass", "All " + buttons.length + " buttons have names", "Every button announces what it does.");
+      }
+    }
+
+    /* viewport + zoom */
+    var viewport = doc.querySelector('meta[name="viewport"]');
+    if (!viewport){
+      add("warning", "No viewport setting found",
+        "Without a viewport meta tag, phones may render the page zoomed out and tiny, forcing pinch-zoom to read.",
+        'Add <meta name="viewport" content="width=device-width, initial-scale=1"> to the <head>.');
+      add("warning", "Zoom behaviour cannot be confirmed",
+        "There is no viewport tag to check, so it is unclear whether visitors can enlarge the page.",
+        "Add the viewport tag above and never disable zoom (see the checklist).");
+    } else {
+      var content = (viewport.getAttribute("content") || "").toLowerCase();
+      add("pass", "Viewport setting present", 'content="' + clip(viewport.getAttribute("content"), 70) + '".');
+      var maxScale = content.match(/maximum-scale\s*=\s*([\d.]+)/);
+      var zoomBlocked = /user-scalable\s*=\s*(no|0)/.test(content) ||
+                        (maxScale && parseFloat(maxScale[1]) < 2);
+      if (zoomBlocked){
+        add("error", "Zoom is disabled or capped",
+          "The viewport settings stop visitors enlarging the page. People with low vision often need 200% zoom or more.",
+          "Remove user-scalable=no and any maximum-scale below 2, so the page can be enlarged freely.");
+      } else {
+        add("pass", "Zoom is allowed", "Visitors can enlarge the page — essential for low vision.");
+      }
+    }
+
+    /* tables */
+    var tables = Array.prototype.slice.call(doc.querySelectorAll("table"));
+    if (tables.length === 0){
+      add("pass", "No tables to check", "This page has no data tables.");
+    } else {
+      var noHeaders = tables.filter(function(t){ return !t.querySelector("th"); });
+      var thNoScope = 0, thTotal = 0;
+      tables.forEach(function(t){
+        Array.prototype.forEach.call(t.querySelectorAll("th"), function(th){
+          thTotal++;
+          if (!th.getAttribute("scope")) thNoScope++;
+        });
+      });
+      if (noHeaders.length){
+        add("error", noHeaders.length + " of " + tables.length + " tables have no header cells",
+          "Without <th> headers, a screen reader cannot announce which column or row a cell belongs to — numbers become meaningless.",
+          'Mark header cells with <th scope="col"> (or scope="row"), and add a <caption> naming the table.');
+      } else if (thNoScope){
+        add("warning", thNoScope + " of " + thTotal + " header cells lack a scope",
+          "Headers exist, but without scope the browser must guess whether each heads a row or a column.",
+          'Add scope="col" to column headers and scope="row" to row headers.');
+      } else {
+        add("pass", "Tables have proper headers", tables.length + " table" + (tables.length === 1 ? "" : "s") + " with scoped header cells.");
+      }
+    }
+
+    return items;
+  }
+
+  function summarise(items){
+    var errors = 0, warnings = 0, passed = 0;
+    items.forEach(function(i){
+      if (i.level === "error") errors++;
+      else if (i.level === "warning") warnings++;
+      else passed++;
+    });
+    var score = items.length ? Math.round(100 * (passed + warnings * 0.5) / items.length) : 0;
+    return {errors:errors, warnings:warnings, passed:passed, score:score};
+  }
+
+  var BADGE = {
+    error:  {cls:"error",   icon:"✕", word:"Error"},
+    warning:{cls:"warning", icon:"⚠", word:"Warning"},
+    pass:   {cls:"pass",    icon:"✓", word:"Passed"}
+  };
+
+  function render(items, sum){
+    document.getElementById("score-num").textContent = sum.score;
+    document.getElementById("count-errors").textContent = sum.errors;
+    document.getElementById("count-warnings").textContent = sum.warnings;
+    document.getElementById("count-passed").textContent = sum.passed;
+    var circumference = 326.7;
+    document.getElementById("score-arc").style.strokeDashoffset =
+      String(circumference * (1 - sum.score / 100));
+
+    var verdict = sum.errors === 0 && sum.warnings === 0
+      ? "Excellent — every automated check passed. Still test with a keyboard and real users."
+      : sum.errors === 0
+        ? "Good — no errors. Clear the warnings to make the page kinder still."
+        : "Fix the errors first: each one blocks some visitors outright. Then work through the warnings.";
+    document.getElementById("score-note").textContent =
+      "Score " + sum.score + " out of 100. " + verdict;
+
+    var groups = [
+      {level:"error",   heading:"Errors — fix these first"},
+      {level:"warning", heading:"Warnings — worth improving"},
+      {level:"pass",    heading:"Passed"}
+    ];
+    var html = "";
+    groups.forEach(function(g){
+      var groupItems = items.filter(function(i){ return i.level === g.level; });
+      if (!groupItems.length) return;
+      html += "<h3>" + esc(g.heading) + " (" + groupItems.length + ")</h3>";
+      groupItems.forEach(function(i){
+        var b = BADGE[i.level];
+        html += '<article class="result">' +
+          '<div class="result-top"><span class="badge ' + b.cls + '">' + b.icon + " " + b.word + "</span>" +
+          "<h4>" + esc(i.title) + "</h4></div>" +
+          "<p>" + esc(i.detail) + "</p>" +
+          (i.fix ? '<p class="fix"><strong>Fix:</strong> ' + esc(i.fix) + "</p>" : "") +
+          "</article>";
+      });
+    });
+    resultsBox.innerHTML = html;
+  }
+
+  function buildReport(items, sum){
+    var lines = [];
+    lines.push("Mindful Access Checker — accessibility report");
+    lines.push("Checked: " + new Date().toLocaleString());
+    lines.push("Score: " + sum.score + " / 100   Errors: " + sum.errors +
+               "   Warnings: " + sum.warnings + "   Passed: " + sum.passed);
+    lines.push("");
+    lines.push("Note: this checks one pasted page in the browser. It does not crawl");
+    lines.push("a whole site, and automated checks catch only part of accessibility.");
+    lines.push("");
+    ["error","warning","pass"].forEach(function(level){
+      var group = items.filter(function(i){ return i.level === level; });
+      if (!group.length) return;
+      lines.push("== " + BADGE[level].word.toUpperCase() + " (" + group.length + ") ==");
+      group.forEach(function(i, n){
+        lines.push((n + 1) + ". " + i.title);
+        lines.push("   " + i.detail);
+        if (i.fix) lines.push("   Fix: " + i.fix);
+      });
+      lines.push("");
+    });
+    lines.push("Learn more: Shaheen Academy https://drsahmad.github.io/shaheen-academy/");
+    lines.push("Free maths assessment: https://cal.com/saghir-ahmad-diokko/free-maths-assessment-30-minutes");
+    return lines.join("\n");
+  }
+
+  function doRun(sourceLabel){
+    var html = input.value.trim();
+    if (!html){
+      status.textContent = "Paste some HTML first — or load the sample page to see how it works.";
+      input.focus();
+      return;
+    }
+    var items = runChecks(html);
+    var sum = summarise(items);
+    render(items, sum);
+    lastReport = buildReport(items, sum);
+    status.textContent = (sourceLabel || "Checks complete") + ": score " + sum.score +
+      " out of 100, with " + sum.errors + " error" + (sum.errors === 1 ? "" : "s") +
+      " and " + sum.warnings + " warning" + (sum.warnings === 1 ? "" : "s") + ".";
+  }
+
+  document.getElementById("run-btn").addEventListener("click", function(){ doRun("Checks complete"); });
+
+  var SAMPLE = [
+    "<!doctype html>",
+    "<html>",
+    "<head>",
+    "  <title>Home</title>",
+    '  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">',
+    "</head>",
+    "<body>",
+    "  <h1>Welcome to our academy</h1>",
+    "  <h1>Admissions open</h1>",
+    "  <h3>Our courses</h3>",
+    "  <p>We teach maths to students of every level.</p>",
+    '  <img src="classroom.jpg">',
+    '  <img src="logo.png" alt="logo.png">',
+    '  <p>For the timetable, <a href="/timetable">click here</a>.</p>',
+    '  <a href="/apply"><img src="apply-button.png"></a>',
+    "  <form>",
+    '    <input type="text" placeholder="Your name">',
+    '    <input type="email" placeholder="Email address">',
+    "    <button type=\"submit\"></button>",
+    "  </form>",
+    "  <table>",
+    "    <tr><td>Class</td><td>Fee</td></tr>",
+    "    <tr><td>Matric</td><td>Rs 1,500</td></tr>",
+    "  </table>",
+    "</body>",
+    "</html>"
+  ].join("\n");
+
+  document.getElementById("sample-btn").addEventListener("click", function(){
+    input.value = SAMPLE;
+    doRun("Sample page checked (it has deliberate problems)");
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function(){
+    input.value = "";
+    lastReport = null;
+    document.getElementById("score-num").textContent = "–";
+    document.getElementById("count-errors").textContent = "0";
+    document.getElementById("count-warnings").textContent = "0";
+    document.getElementById("count-passed").textContent = "0";
+    document.getElementById("score-arc").style.strokeDashoffset = "326.7";
+    document.getElementById("score-note").textContent =
+      "Your score is the share of checks passed — warnings count as half. Fix errors first; they block people outright.";
+    resultsBox.innerHTML =
+      '<div class="empty-state"><p><strong>No results yet.</strong></p>' +
+      "<p>Paste your HTML and choose <strong>Run checks</strong>, or load the sample page to see a report straight away.</p></div>";
+    status.textContent = "Cleared. Paste a page whenever you are ready.";
+    input.focus();
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    if (!lastReport){
+      status.textContent = "Run the checks first, then copy the report.";
+      return;
+    }
+    function done(){ status.textContent = "Report copied — paste it anywhere to share or save it."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastReport).then(done, function(){ fallbackCopy(); });
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = lastReport;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { status.textContent = "Copy did not work here — use Download report instead."; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById("download-btn").addEventListener("click", function(){
+    if (!lastReport){
+      status.textContent = "Run the checks first, then download the report.";
+      return;
+    }
+    var blob = new Blob([lastReport], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "mindful-access-checker-report.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    status.textContent = "Report downloaded as mindful-access-checker-report.txt.";
+  });
+
+  /* ---------------- contrast checker ---------------- */
+  var fgHex = document.getElementById("fg-hex");
+  var bgHex = document.getElementById("bg-hex");
+  var fgPicker = document.getElementById("fg-picker");
+  var bgPicker = document.getElementById("bg-picker");
+  var preview = document.getElementById("preview");
+  var contrastStatus = document.getElementById("contrast-status");
+
+  function parseHex(value){
+    var v = String(value || "").trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(v)){
+      v = v.split("").map(function(c){ return c + c; }).join("");
+    }
+    if (!/^[0-9a-f]{6}$/i.test(v)) return null;
+    return {
+      r: parseInt(v.slice(0, 2), 16),
+      g: parseInt(v.slice(2, 4), 16),
+      b: parseInt(v.slice(4, 6), 16),
+      hex: "#" + v.toLowerCase()
+    };
+  }
+  function luminance(c){
+    function channel(v){
+      v = v / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+  }
+  function setVerdict(el, ratio, aa, aaa){
+    if (ratio >= aaa){
+      el.className = "badge pass"; el.textContent = "✓ Passes AAA";
+    } else if (ratio >= aa){
+      el.className = "badge pass"; el.textContent = "✓ Passes AA";
+    } else {
+      el.className = "badge error"; el.textContent = "✕ Fails — needs " + aa + ":1";
+    }
+  }
+  function updateContrast(){
+    var fg = parseHex(fgHex.value);
+    var bg = parseHex(bgHex.value);
+    if (!fg || !bg){
+      contrastStatus.textContent = "Enter colours as hex values like #12211b or #fff.";
+      document.getElementById("ratio-num").textContent = "—";
+      return;
+    }
+    contrastStatus.textContent = "";
+    fgPicker.value = fg.hex;
+    bgPicker.value = bg.hex;
+    var l1 = luminance(fg), l2 = luminance(bg);
+    var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    var shown = Math.round(ratio * 100) / 100;
+    document.getElementById("ratio-num").textContent = shown.toFixed(2) + ":1";
+    document.getElementById("ratio-words").textContent =
+      "contrast ratio — " + (ratio >= 4.5 ? "strong enough for normal text."
+        : ratio >= 3 ? "enough for large text only; normal text needs 4.5:1."
+        : "too weak even for large text; aim for at least 3:1, ideally 4.5:1.");
+    preview.style.background = bg.hex;
+    preview.style.color = fg.hex;
+    setVerdict(document.getElementById("v-normal"), ratio, 4.5, 7);
+    setVerdict(document.getElementById("v-large"), ratio, 3, 4.5);
+  }
+  fgHex.addEventListener("input", updateContrast);
+  bgHex.addEventListener("input", updateContrast);
+  fgPicker.addEventListener("input", function(){ fgHex.value = fgPicker.value; updateContrast(); });
+  bgPicker.addEventListener("input", function(){ bgHex.value = bgPicker.value; updateContrast(); });
+  document.getElementById("swap-btn").addEventListener("click", function(){
+    var t = fgHex.value; fgHex.value = bgHex.value; bgHex.value = t;
+    updateContrast();
+    contrastStatus.textContent = "Colours swapped. The ratio stays the same — contrast works both ways.";
+  });
+  updateContrast();
+})();
+</script>
+</body>
+</html>
