@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noor IPTV — Free Official Live TV Guide | EntertainmentLive</title>
-<meta name="description" content="Noor IPTV: a free official live TV guide. Watch Makkah Live, Madina Live and Karobar Discovery in one player. Official and free streams only, no pirated playlists.">
+<title>EFIPTV — Free Official Live TV Guide | EntertainmentLive</title>
+<meta name="description" content="EFIPTV: a free official live TV guide. Watch Makkah Live, Madina Live and Karobar Discovery in one player. Official and free streams only, no pirated playlists.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#07140f;color:#eef7f1}
 a{color:#f5c542}header{padding:16px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#0b2118;position:sticky;top:0;z-index:5}
@@ -17,7 +17,7 @@ button{background:#f5c542;color:#07140f;border:0;padding:11px 16px;border-radius
 button.alt{background:#123527;color:#fff}.epg{background:#0b2118;border-radius:14px;padding:16px;margin:22px 0;line-height:1.7}
 footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 </style></head><body>
-<header><div class="logo">Noor <span>IPTV</span></div><nav>
+<header><div class="logo">EF<span>IPTV</span></div><nav>
 <a class="gold" href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a>
 <a href="https://drsahmad.github.io/shaheen-academy/noorstream.html">NoorStream</a>
 <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
@@ -30,7 +30,7 @@ footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 <p class="sub">An IPTV-style channel guide built only from official, free streams. No pirated playlists, no unofficial restreams, no paid channels. Tap a channel and it plays in the big HD player below (1080p requested; YouTube adapts to your connection). Now with Canada, Australia, New Zealand and European channels.</p>
 
 <section class="player" aria-label="TV player">
-<iframe id="screen" title="Noor IPTV player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/IsJTAdC3-Jw?mute=1&playsinline=1&rel=0&vq=hd1080"></iframe>
+<iframe id="screen" title="EFIPTV player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/IsJTAdC3-Jw?mute=1&playsinline=1&rel=0&vq=hd1080"></iframe>
 <div class="now" id="now">Now playing: 101 Makkah Live — official Saudi Quran TV · <a href="https://www.youtube.com/@SaudiQuranTv/live" target="_blank" rel="noopener">open on YouTube ↗</a></div>
 </section>
 
@@ -46,7 +46,7 @@ footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 <p>Live channel IDs can change when a broadcaster restarts its stream. If a live channel shows unavailable, use its “open on YouTube” link — the official channel page always has the current live broadcast.</p>
 </section>
 </main>
-<footer>Noor IPTV by Dr. Saghir Ahmad · Official/free streams only · <a href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a> · <a href="https://drsahmad.github.io/shaheen-academy/noorstream.html">NoorStream</a> · <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a></footer>
+<footer>EFIPTV by Dr. Saghir Ahmad · Official/free streams only · <a href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a> · <a href="https://drsahmad.github.io/shaheen-academy/noorstream.html">NoorStream</a> · <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a></footer>
 
 <script>
 const channels=[
@@ -76,7 +76,7 @@ const d=document.createElement('article');d.className='card';
 d.innerHTML='<div class="num">CH '+c.num+'</div><div class="cat">'+c.cat+'</div><h3>'+c.name+'</h3><p>'+c.desc+'</p>';
 const b=document.createElement('button');b.textContent=c.embed?'▶ Play':'Open ↗';b.onclick=()=>play(c);d.appendChild(b);
 const f=document.createElement('button');f.className='alt';f.style.marginLeft='8px';f.textContent='★';f.title='Favourite';
-f.onclick=()=>{let fav=JSON.parse(localStorage.getItem('noor-iptv-fav')||'[]');fav=fav.includes(c.num)?fav.filter(x=>x!==c.num):[...fav,c.num];localStorage.setItem('noor-iptv-fav',JSON.stringify(fav));f.textContent=fav.includes(c.num)?'★ Saved':'★';};
+f.onclick=()=>{let fav=JSON.parse(localStorage.getItem('efiptv-fav')||'[]');fav=fav.includes(c.num)?fav.filter(x=>x!==c.num):[...fav,c.num];localStorage.setItem('efiptv-fav',JSON.stringify(fav));f.textContent=fav.includes(c.num)?'★ Saved':'★';};
 d.appendChild(f);grid.appendChild(d);});
 if(!grid.children.length)grid.innerHTML='<p>No channel matches. Try another search.</p>';}
 let curEmbed=screen.src;
