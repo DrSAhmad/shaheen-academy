@@ -15,7 +15,7 @@ h1{font-size:clamp(28px,5vw,48px);margin:8px 0}.sub{color:#bcd8c6;max-width:760p
 .card h3{margin:8px 0}.card p{color:#c7dfd0;line-height:1.45;font-size:14px}
 button{background:#f5c542;color:#07140f;border:0;padding:11px 16px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
 button.alt{background:#123527;color:#fff}.epg{background:#0b2118;border-radius:14px;padding:16px;margin:22px 0;line-height:1.7}
-footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
+.pill{border:1px solid #2b6b4d;background:#0b2118;color:#fff;padding:9px 13px;border-radius:20px;font-weight:800;cursor:pointer}.pill.on{background:#f5c542;color:#07140f}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000}.badge{display:inline-block;background:#b91c1c;color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:6px}.badge.vid{background:#14532d}.badge.link{background:#374151}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{background:#0b2118;border:1px solid #1e5a40;border-radius:12px;padding:12px 16px;font-weight:800}.card:hover{border-color:#f5c542;transform:translateY(-2px)}.card{transition:.15s}footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 </style></head><body>
 <header><div class="logo">EF <span>IPTV</span></div><nav>
 <a class="gold" href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a>
@@ -27,22 +27,22 @@ footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 <main>
 <p class="cat">Free official live TV guide</p>
 <h1>Watch official. Watch free.</h1>
-<p class="sub">An IPTV-style channel guide built only from official, free streams. No pirated playlists, no unofficial restreams, no paid channels. Tap a channel and it plays in the big HD player below (1080p requested; YouTube adapts to your connection). Now with Canada, Australia, New Zealand and European channels.</p>
+<p class="sub">An IPTV-style channel guide built only from official, free streams. No pirated playlists, no unofficial restreams, no paid channels. Tap a channel and it plays in the big HD player below (1080p requested; YouTube adapts to your connection). Now with Canada, Australia, New Zealand, Europe, Education, Discovery, Travel, Food, Science, Kids, Sports and Trending channels.</p>
 
 <section class="player" aria-label="TV player">
 <iframe id="screen" title="EF IPTV player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/IsJTAdC3-Jw?mute=1&playsinline=1&rel=0&vq=hd1080"></iframe>
 <div class="now" id="now">Now playing: 101 Makkah Live — official Saudi Quran TV · <a href="https://www.youtube.com/@SaudiQuranTv/live" target="_blank" rel="noopener">open on YouTube ↗</a></div>
 </section>
 
-<div class="controls">
+<div class="stats" id="stats"></div><div class="controls" id="pills"></div><div class="controls">
 <input id="q" type="search" placeholder="Search channels…" aria-label="Search channels">
-<select id="quality" aria-label="Quality"><option value="hd1080" selected>HD 1080p</option><option value="hd720">HD 720p</option><option value="large">480p</option><option value="">Auto</option></select><button class="alt" id="theatre" type="button">⛶ Theatre</button><button class="alt" id="fs" type="button">Fullscreen</button><select id="cat" aria-label="Category"><option value="">All categories</option><option>Islamic Live</option><option>Business</option><option>Entertainment</option><option>Education</option><option>Canada</option><option>Australia</option><option>New Zealand</option><option>Europe</option></select>
+<select id="quality" aria-label="Quality"><option value="hd1080" selected>HD 1080p</option><option value="hd720">HD 720p</option><option value="large">480p</option><option value="">Auto</option></select><button class="alt" id="theatre" type="button">⛶ Theatre</button><button class="alt" id="fs" type="button">Fullscreen</button><button class="alt" id="favonly" type="button">★ Favourites</button><select id="cat" aria-label="Category"><option value="">All categories</option><option>Islamic Live</option><option>Business</option><option>Entertainment</option><option>Education</option><option>Canada</option><option>Australia</option><option>New Zealand</option><option>Europe</option><option>Discovery</option><option>Travel</option><option>Food</option><option>Science</option><option>Kids</option><option>Sports</option><option>Trending</option></select>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <section class="epg"><h2>Channel guide</h2>
-<p><strong>101</strong> Makkah Live · <strong>102</strong> Madina Live · <strong>201</strong> Karobar Discovery Ep.1 · <strong>202</strong> Karobar Discovery Ep.2 · <strong>501–503</strong> Canada (CBC, Global, CTV) · <strong>601–602</strong> Australia (ABC, 7NEWS) · <strong>701–702</strong> New Zealand (TVNZ, RNZ) · <strong>801–804</strong> Europe (DW, France 24, Euronews, Sky News) · <strong>301</strong> EntertainmentLive · <strong>401</strong> Shaheen Academy</p>
+<p><strong>101</strong> Makkah Live · <strong>102</strong> Madina Live · <strong>201</strong> Karobar Discovery Ep.1 · <strong>202</strong> Karobar Discovery Ep.2 · <strong>501–503</strong> Canada (CBC, Global, CTV) · <strong>601–602</strong> Australia (ABC, 7NEWS) · <strong>701–702</strong> New Zealand (TVNZ, RNZ) · <strong>801–804</strong> Europe (DW, France 24, Euronews, Sky News) · <strong>301</strong> EntertainmentLive · <strong>401</strong> Shaheen Academy · <strong>901–902</strong> Education · <strong>1001–1002</strong> Discovery · <strong>1101</strong> Travel · <strong>1201</strong> Food · <strong>1301–1302</strong> Science · <strong>1401–1402</strong> Kids · <strong>1501–1502</strong> Sports · <strong>1601–1602</strong> Trending</p>
 <p>Live channel IDs can change when a broadcaster restarts its stream. If a live channel shows unavailable, use its “open on YouTube” link — the official channel page always has the current live broadcast.</p>
 </section>
 </main>
@@ -66,14 +66,36 @@ const channels=[
 {num:803,name:"Euronews English Live",cat:"Europe",desc:"Europe — official Euronews English live page.",link:"https://www.youtube.com/c/euronews/live"},
 {num:804,name:"Sky News Live",cat:"Europe",desc:"UK/Europe — official Sky News live stream on YouTube.",embed:"https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@SkyNews/live"},
 {num:301,name:"EntertainmentLive",cat:"Entertainment",desc:"Leader's official/free entertainment guide.",link:"https://drsahmad.github.io/entertainmentlive.html"},
-{num:401,name:"Shaheen Academy",cat:"Education",desc:"Maths, science and exam lessons, Classes 1–12.",link:"https://drsahmad.github.io/shaheen-academy/"}
+{num:401,name:"Shaheen Academy",cat:"Education",desc:"Maths, science and exam lessons, Classes 1–12.",link:"https://drsahmad.github.io/shaheen-academy/"},
+{num:901,name:"Khan Academy Maths",cat:"Education",desc:"Official Khan Academy precalculus lesson, free.",embed:"https://www.youtube.com/embed/aYRquz4FsKk?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=aYRquz4FsKk"},
+{num:902,name:"TED-Ed Lessons",cat:"Education",desc:"Official TED-Ed animated lesson, free.",embed:"https://www.youtube.com/embed/5-J1t0rAlOU?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=5-J1t0rAlOU"},
+{num:1001,name:"Nat Geo Animals Live",cat:"Discovery",desc:"Official Nat Geo Animals 24/7 wildlife live marathon.",embed:"https://www.youtube.com/embed/JEvAKgSY3II?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=JEvAKgSY3II"},
+{num:1002,name:"Discovery Videos",cat:"Discovery",desc:"Official Discovery free clips page (some videos may need provider sign-in).",link:"https://www.discovery.com/videos?5ca3ed=1"},
+{num:1101,name:"Lonely Planet Travel",cat:"Travel",desc:"Official Lonely Planet Best in Travel city guide.",embed:"https://www.youtube.com/embed/HgKppVccF0Y?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=HgKppVccF0Y"},
+{num:1201,name:"Gordon Ramsay Food",cat:"Food",desc:"Official Gordon Ramsay cooking tutorial.",embed:"https://www.youtube.com/embed/Mky4rVHhO3s?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=Mky4rVHhO3s"},
+{num:1301,name:"NASA ISS Live",cat:"Science",desc:"Official NASA live video from the International Space Station.",embed:"https://www.youtube.com/embed/zY-ep8L9KGQ?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=zY-ep8L9KGQ"},
+{num:1302,name:"National Geographic Science",cat:"Science",desc:"Official National Geographic animal science special.",embed:"https://www.youtube.com/embed/gtnTNl_59_Y?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=gtnTNl_59_Y"},
+{num:1401,name:"Sesame Street Kids",cat:"Kids",desc:"Official Sesame Street songs for children.",embed:"https://www.youtube.com/embed/HxFwI7oIj4w?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=HxFwI7oIj4w"},
+{num:1402,name:"PBS KIDS",cat:"Kids",desc:"Official PBS KIDS free shows and games (may be region-limited).",link:"https://pbskids.org/"},
+{num:1501,name:"ICC Cricket Sports",cat:"Sports",desc:"Official ICC Pakistan match highlights.",embed:"https://www.youtube.com/embed/W-AqO_z0KRU?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=W-AqO_z0KRU"},
+{num:1502,name:"Olympics",cat:"Sports",desc:"Official Olympics live sport, replays and highlights.",link:"https://www.olympics.com/"},
+{num:1601,name:"TED Trending Talks",cat:"Trending",desc:"Official TED talk, free.",embed:"https://www.youtube.com/embed/bOYrhStFEAA?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=bOYrhStFEAA"},
+{num:1602,name:"YouTube Trending",cat:"Trending",desc:"Official YouTube trending page.",link:"https://www.youtube.com/feed/trending"}
 ];
 const grid=document.getElementById('grid'),screen=document.getElementById('screen'),now=document.getElementById('now');
 function play(c){if(c.embed){screen.src=c.embed;now.innerHTML='Now playing: '+c.num+' '+c.name+' · <a href="'+c.link+'" target="_blank" rel="noopener">open on YouTube ↗</a>';window.scrollTo({top:0,behavior:'smooth'});}else{window.open(c.link,'_blank');}}
+let favOnly=false;
+function vid(c){const m=(c.embed||'').match(/embed\/([A-Za-z0-9_-]{11})/);return m?m[1]:''}
+function badge(c){return /live|Live/.test(c.name+c.desc)&&c.embed?'<span class="badge">● LIVE</span>':c.embed?'<span class="badge vid">▶ VIDEO</span>':'<span class="badge link">↗ OFFICIAL LINK</span>'}
+document.getElementById('stats').innerHTML='<div class="stat">'+channels.length+' channels</div><div class="stat">'+[...new Set(channels.map(c=>c.cat))].length+' categories</div><div class="stat">HD 1080p requested</div><div class="stat">Official / free only</div>';
+const cats=['',...new Set(channels.map(c=>c.cat))];
+document.getElementById('pills').innerHTML=cats.map(c=>'<button type="button" class="pill'+(c?'':' on')+'" data-cat="'+c+'">'+(c||'All')+'</button>').join('');
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{document.getElementById('cat').value=b.dataset.cat;document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===b));render();});
+document.getElementById('favonly').onclick=e=>{favOnly=!favOnly;e.target.textContent=favOnly?'★ Favourites ON':'★ Favourites';render();};
 function render(){const q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value;grid.innerHTML='';
-channels.filter(c=>(!cat||c.cat===cat)&&(c.name+' '+c.desc+' '+c.num).toLowerCase().includes(q)).forEach(c=>{
+channels.filter(c=>(!favOnly||JSON.parse(localStorage.getItem('ef-iptv-fav')||'[]').includes(c.num))&&(!cat||c.cat===cat)&&(c.name+' '+c.desc+' '+c.num).toLowerCase().includes(q)).forEach(c=>{
 const d=document.createElement('article');d.className='card';
-d.innerHTML='<div class="num">CH '+c.num+'</div><div class="cat">'+c.cat+'</div><h3>'+c.name+'</h3><p>'+c.desc+'</p>';
+d.innerHTML=(vid(c)?'<img class="thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+vid(c)+'/hqdefault.jpg">':'')+'<div class="num">CH '+c.num+' '+badge(c)+'</div><div class="cat">'+c.cat+'</div><h3>'+c.name+'</h3><p>'+c.desc+'</p>';
 const b=document.createElement('button');b.textContent=c.embed?'▶ Play':'Open ↗';b.onclick=()=>play(c);d.appendChild(b);
 const f=document.createElement('button');f.className='alt';f.style.marginLeft='8px';f.textContent='★';f.title='Favourite';
 f.onclick=()=>{let fav=JSON.parse(localStorage.getItem('ef-iptv-fav')||'[]');fav=fav.includes(c.num)?fav.filter(x=>x!==c.num):[...fav,c.num];localStorage.setItem('ef-iptv-fav',JSON.stringify(fav));f.textContent=fav.includes(c.num)?'★ Saved':'★';};
