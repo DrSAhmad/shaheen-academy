@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaheen ScreenGuide — Family Movie Guide & Watchlist | Shaheen Academy</title>
+<meta name="description" content="Shaheen ScreenGuide: an original family movie guide with searchable classic and family picks, a mood picker, parents' checklist, watchlist and review builder. Official sources only.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#08140f;color:#f2f5ef}
+a{color:#8fe3bb}header{position:sticky;top:0;z-index:5;background:rgba(8,20,15,.95);border-bottom:1px solid #1e4a35;padding:12px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:900}.logo span{color:#35c48d}.logo b{color:#f2c14e}
+nav a{margin-right:14px;text-decoration:none;font-weight:650;color:#dcefe4}nav a:hover{color:#f2c14e}
+.hero{padding:56px 20px 36px;background:radial-gradient(900px 420px at 12% 0%,#14532d 0,transparent 60%),radial-gradient(800px 400px at 92% 8%,#5c4510 0,transparent 55%),linear-gradient(135deg,#08140f,#0d2b1d)}
+.wrap{max-width:1180px;margin:auto}.eyebrow{color:#f2c14e;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.03;margin:12px 0}h1 em{color:#35c48d;font-style:normal}
+.sub{font-size:18px;color:#cfe3d6;max-width:780px;line-height:1.55}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.badge{border:1px solid #2a6b4a;background:#0e2f20;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.cta{display:inline-block;background:#f2c14e;color:#17202a!important;font-weight:900;padding:13px 20px;border-radius:12px;text-decoration:none;margin-right:10px}
+.cta2{display:inline-block;border:1px solid #35c48d;color:#e2f7ec!important;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none}
+section{padding:30px 20px}h2{font-size:28px;margin:0 0 8px}.muted{color:#aec9b8;line-height:1.55}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}input,select,textarea{padding:12px 14px;border-radius:11px;border:1px solid #2a6b4a;background:#0b2619;color:#fff;font-size:16px;font-family:inherit}
+input[type=search]{flex:1;min-width:220px}textarea{width:100%;min-height:90px}
+.pill{border:1px solid #2a6b4a;background:#0e2f20;color:#e6f4ec;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:750}.pill.on{background:#35c48d;color:#062016;border-color:#35c48d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#103625,#0a2116);border:1px solid #20573c;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:#f2c14e}.thumb{height:118px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#166534,#7a5b12)}
+.tag{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#123c2e;color:#8fe3bb;padding:5px 9px;border-radius:999px}
+.meta{font-size:13px;color:#f2c14e;font-weight:750}.card h3{margin:0;font-size:20px}.card p{margin:0;color:#c2dacd;line-height:1.5;flex:1}
+.why{font-size:14px;color:#dcefe4}.why b{color:#f2c14e}
+.row{display:flex;gap:9px;flex-wrap:wrap}.watch{background:#35c48d;color:#062016!important;font-weight:900;text-decoration:none;padding:10px 14px;border-radius:10px}
+.save{background:transparent;border:1px solid #f2c14e;color:#f2c14e;padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:800}.save.on{background:#f2c14e;color:#17202a}
+.panel{background:#0b2619;border:1px solid #20573c;border-radius:18px;padding:22px}
+button.big{background:#f2c14e;border:0;color:#17202a;font-weight:900;padding:12px 18px;border-radius:11px;cursor:pointer;font-size:16px}
+#pickResult,#listOut,#reviewOut{margin-top:14px;line-height:1.65;white-space:pre-wrap}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0}
+.checks label{background:#0e2f20;border:1px solid #20573c;border-radius:12px;padding:12px;line-height:1.45;cursor:pointer}
+.score{font-size:20px;font-weight:900;color:#f2c14e}
+footer{padding:34px 20px;border-top:1px solid #1e4a35;color:#aec9b8}footer a{margin-right:14px}
+@media(max-width:640px){nav{display:none}.hero{padding-top:36px}}
+</style></head><body>
+<header><div class="logo">SHAHEEN <span>Screen</span><b>Guide</b></div>
+<nav><a href="#browse">Browse</a><a href="#picker">Movie Picker</a><a href="#parents">Parents</a><a href="#review">Review Builder</a>
+<a href="https://drsahmad.github.io/shaheen-academy/primeplay.html">PrimePlay</a>
+<a href="https://drsahmad.github.io/shaheen-academy/iptv.html">EF IPTV</a>
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a></nav></header>
+
+<div class="hero"><div class="wrap">
+<div class="eyebrow">Original guide · Family first · Official sources</div>
+<h1>Choose a film worth<br><em>your family's evening.</em></h1>
+<p class="sub">Shaheen ScreenGuide helps you discover classic cinema, gentle family favourites and learning films — with our own short notes on why each pick is worth discussing. Search by mood and audience, build a watchlist, check the parents' list, then watch through an official service or a legal free library.</p>
+<div class="badges"><span class="badge">✓ Our own notes, no copied ratings</span><span class="badge">✓ No pirated streams</span><span class="badge">✓ Parents' checklist</span><span class="badge">✓ Watchlist on your device</span></div>
+<a class="cta" href="#browse">🎬 Browse films</a><a class="cta2" href="#picker">🎲 Pick for tonight</a>
+<p class="muted">ScreenGuide is an independent guide, not a streaming service and not affiliated with any film database. We host no films. Availability, age ratings and prices vary by country — always check the official service and your local rating before watching with children.</p>
+</div></div>
+
+<section id="browse"><div class="wrap">
+<h2>Browse the shelves</h2><p class="muted">Classic titles link to legal free libraries where available. Modern family picks say “check official service” — rent or stream them only from a licensed provider in your country.</p>
+<div class="controls"><input id="q" type="search" placeholder="Search: comedy, Chaplin, space, kindness, adventure…" aria-label="Search films">
+<select id="cat" aria-label="Category"><option value="">All categories</option></select>
+<select id="aud" aria-label="Audience"><option value="">Any audience</option><option value="kids">With children</option><option value="family">Whole family</option><option value="teens">Teens &amp; students</option><option value="elders">With parents / elders</option><option value="solo">Solo / adults</option></select></div>
+<div class="controls" id="pills"></div>
+<div class="grid" id="grid"></div>
+<p class="muted" id="count"></p>
+</div></section>
+
+<section id="picker"><div class="wrap"><div class="panel">
+<h2>🎲 Tonight's Movie Picker</h2><p class="muted">Choose a mood and who is watching — ScreenGuide suggests one title from the shelves above.</p>
+<div class="controls">
+<select id="mood"><option value="laugh">Make us laugh</option><option value="kind">Kind &amp; heart-warming</option><option value="wonder">Wonder &amp; adventure</option><option value="learn">Learn something</option><option value="calm">Calm classic</option></select>
+<select id="who"><option value="family">Whole family</option><option value="kids">With children</option><option value="teens">Teens &amp; students</option><option value="elders">With parents / elders</option><option value="solo">Just me</option></select>
+<button class="big" id="pickBtn">Pick a film</button></div>
+<div id="pickResult" aria-live="polite"></div>
+</div></div></section>
+
+<section id="parents"><div class="wrap"><div class="panel">
+<h2>👨‍👩‍👧 Parents' pre-watch checklist</h2><p class="muted">Tick each item before pressing play with children. This is guidance, not a substitute for the official age rating.</p>
+<div class="checks" id="checks">
+<label><input type="checkbox"> I checked the official age rating for my country.</label>
+<label><input type="checkbox"> I read a parents' guide or watched the trailer first.</label>
+<label><input type="checkbox"> Language, romance and violence levels suit my child.</label>
+<label><input type="checkbox"> The film comes from an official or legal free source.</label>
+<label><input type="checkbox"> We agreed a stopping time and screen break.</label>
+<label><input type="checkbox"> We will talk afterwards: one lesson, one favourite scene.</label>
+</div>
+<p class="score" id="checkScore">0 / 6 ready</p>
+</div></div></section>
+
+<section id="watchlist"><div class="wrap"><div class="panel">
+<h2>⭐ My Watchlist</h2><p class="muted">Saved on this device only. Nothing is uploaded.</p>
+<div id="listOut">Nothing saved yet — tap “+ Watchlist” on any card.</div>
+<p><button class="big" id="copyList">Copy watchlist</button></p>
+</div></div></section>
+
+<section id="review"><div class="wrap"><div class="panel">
+<h2>✍️ Family Review Builder</h2><p class="muted">Write your own honest review after watching — in your words, for your family or class. No copied scores, no spoilers unless you choose them.</p>
+<div class="controls"><input id="rTitle" type="text" placeholder="Film title" style="flex:1;min-width:200px">
+<select id="rStars"><option value="★★★★★">★★★★★ Loved it</option><option value="★★★★☆">★★★★☆ Very good</option><option value="★★★☆☆">★★★☆☆ Good</option><option value="★★☆☆☆">★★☆☆☆ Mixed</option><option value="★☆☆☆☆">★☆☆☆☆ Not for us</option></select></div>
+<textarea id="rText" placeholder="What did we enjoy? What lesson did we discuss? Who would we recommend it to?"></textarea>
+<p><button class="big" id="buildReview">Build my review</button> <button class="big" id="copyReview">Copy review</button></p>
+<div id="reviewOut" aria-live="polite"></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="panel">
+<h2>Watch official, watch free where legal</h2>
+<p class="muted">For live channels and free official streaming, use our companion guides. For paid films, subscribe or rent through the licensed service in your country — never through pirate sites, which steal from creators and often carry malware.</p>
+<p><a href="https://drsahmad.github.io/shaheen-academy/primeplay.html">Shaheen PrimePlay</a> ·
+<a href="https://drsahmad.github.io/shaheen-academy/iptv.html">EF IPTV live channels</a> ·
+<a href="https://drsahmad.github.io/shaheen-academy/family-tv.html">FamilyEntertainment</a> ·
+<a href="https://drsahmad.github.io/shaheen-academy/noorstream.html">EntertainmentLive</a> ·
+<a href="https://drsahmad.github.io/shaheen-academy/ai-skills.html">AI Skills Course</a> ·
+<a href="https://cal.com/saghir-ahmad-diokko">Book a lesson on Cal.com</a></p>
+</div></div></section>
+
+<footer><div class="wrap">
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+<a href="https://cal.com/saghir-ahmad-diokko">Cal.com</a>
+<a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a>
+<a href="https://drsahmad.github.io/shaheen-academy/tech-roadmap.html">Tech Roadmap</a>
+<a href="https://drsahmad.github.io/shaheen-academy/leadfinder.html">LeadFinder</a>
+<p>© Shaheen Academy · Shaheen ScreenGuide — choose well, watch official, discuss together.</p></div></footer>
+
+<script>
+const ARCHIVE="https://archive.org/search?query=";
+const ITEMS=[
+{t:"The Kid (1921)",c:"Classic Comedy",i:"🎩",m:"laugh kind calm",w:"family kids elders solo",y:"1921 · Silent classic",d:"Charlie Chaplin raises an orphaned boy in this tender, funny silent film.",why:"Kindness, poverty and love — a gentle first classic for children.",u:ARCHIVE+"The+Kid+1921+Chaplin",free:true},
+{t:"Sherlock Jr. (1924)",c:"Classic Comedy",i:"🔎",m:"laugh wonder",w:"family teens solo",y:"1924 · Silent classic",d:"Buster Keaton steps from the projection booth into the film itself.",why:"Inventive visual storytelling students can study frame by frame.",u:ARCHIVE+"Sherlock+Jr+1924",free:true},
+{t:"Safety Last! (1923)",c:"Classic Comedy",i:"🕰️",m:"laugh wonder",w:"family teens elders",y:"1923 · Silent classic",d:"Harold Lloyd climbs a building in one of cinema's famous thrill-comedies.",why:"Courage and timing — discuss stunt safety then and now.",u:ARCHIVE+"Safety+Last+1923",free:true},
+{t:"The General (1926)",c:"Classic Adventure",i:"🚂",m:"wonder laugh",w:"family teens elders solo",y:"1926 · Silent classic",d:"Keaton chases a stolen locomotive in a masterpiece of action comedy.",why:"Perseverance and problem-solving under pressure.",u:ARCHIVE+"The+General+1926+Keaton",free:true},
+{t:"Steamboat Bill, Jr. (1928)",c:"Classic Comedy",i:"🌪️",m:"laugh wonder",w:"family kids teens",y:"1928 · Silent classic",d:"A storm, a falling house front, and Keaton standing exactly in the safe spot.",why:"A perfect lesson in planning, timing and visual jokes.",u:ARCHIVE+"Steamboat+Bill+Jr+1928",free:true},
+{t:"Metropolis (1927)",c:"Classic Sci-Fi",i:"🏙️",m:"wonder learn calm",w:"teens solo elders",y:"1927 · Silent classic",d:"Fritz Lang's vision of a divided future city of workers and rulers.",why:"Technology, justice and the human heart — rich class discussion.",u:ARCHIVE+"Metropolis+1927",free:true},
+{t:"The Lost World (1925)",c:"Classic Adventure",i:"🦕",m:"wonder learn",w:"family teens kids",y:"1925 · Silent classic",d:"Explorers find living dinosaurs on a remote plateau.",why:"Early special effects and the wonder of discovery.",u:ARCHIVE+"The+Lost+World+1925",free:true},
+{t:"A Trip to the Moon (1902)",c:"Classic Sci-Fi",i:"🌙",m:"wonder learn calm",w:"kids family teens",y:"1902 · Short classic",d:"Méliès sends astronomers to the Moon in cinema's first sci-fi adventure.",why:"Imagination before computers — how tricks were done by hand.",u:ARCHIVE+"A+Trip+to+the+Moon+1902",free:true},
+{t:"Paddington 2 (2017)",c:"Family Favourite",i:"🐻",m:"kind laugh",w:"kids family elders",y:"2017 · Family",d:"A polite bear, a stolen pop-up book, and a neighbourhood that learns kindness.",why:"Manners, community and seeing good in people.",u:"",free:false},
+{t:"Coco (2017)",c:"Family Favourite",i:"🎸",m:"kind wonder",w:"kids family teens",y:"2017 · Animation",d:"A young musician journeys to the Land of the Dead to understand his family.",why:"Memory, family bonds and respecting elders — discuss beliefs sensitively.",u:"",free:false},
+{t:"Inside Out (2015)",c:"Family Favourite",i:"🧠",m:"kind learn laugh",w:"kids family teens",y:"2015 · Animation",d:"Joy, Sadness and friends guide a girl through a difficult move.",why:"Naming feelings — excellent for parents and teachers.",u:"",free:false},
+{t:"The Wild Robot (2024)",c:"Family Favourite",i:"🤖",m:"kind wonder learn",w:"kids family teens",y:"2024 · Animation",d:"A shipwrecked robot learns to care for an orphaned gosling.",why:"Kindness as a survival skill; nature and technology together.",u:"",free:false},
+{t:"Wonka (2023)",c:"Family Favourite",i:"🍫",m:"laugh wonder kind",w:"kids family",y:"2023 · Musical fantasy",d:"A young chocolatier with big dreams faces a greedy cartel.",why:"Honest work, friendship and not giving up. Check sugar-talk with little ones.",u:"",free:false},
+{t:"Dangal (2016)",c:"Inspiring Drama",i:"🤼",m:"kind learn",w:"family teens elders",y:"2016 · Hindi drama",d:"A father trains his daughters to become champion wrestlers.",why:"Discipline, daughters' potential and family sacrifice. Check rating for younger children.",u:"",free:false},
+{t:"3 Idiots (2009)",c:"Inspiring Drama",i:"🎓",m:"laugh learn kind",w:"teens family students",y:"2009 · Hindi comedy-drama",d:"Three engineering students question pressure, marks and real learning.",why:"A must-discuss film for students and parents about education.",u:"",free:false},
+{t:"Taare Zameen Par (2007)",c:"Inspiring Drama",i:"🎨",m:"kind learn",w:"family teens elders",y:"2007 · Hindi drama",d:"A teacher recognises a struggling child's dyslexia and artistic gift.",why:"Every child learns differently — compassion in the classroom.",u:"",free:false},
+{t:"Hidden Figures (2016)",c:"Learning Film",i:"🚀",m:"learn wonder kind",w:"teens family students",y:"2016 · True-story drama",d:"Mathematicians whose calculations helped launch astronauts into space.",why:"Maths matters — and talent must never be judged by appearance.",u:"",free:false},
+{t:"The Martian (2015)",c:"Learning Film",i:"🪐",m:"learn wonder laugh",w:"teens solo students",y:"2015 · Sci-fi drama",d:"Stranded on Mars, a botanist sciences his way toward survival.",why:"Problem-solving step by step. Check language/rating for teens.",u:"",free:false},
+{t:"My Octopus Teacher (2020)",c:"Documentary",i:"🐙",m:"calm wonder learn",w:"family teens elders solo",y:"2020 · Nature documentary",d:"A diver forms a year-long bond with a wild octopus.",why:"Patience, observation and respect for creation.",u:"",free:false},
+{t:"Planet Earth (series)",c:"Documentary",i:"🌍",m:"wonder learn calm",w:"kids family elders",y:"Nature series",d:"Landmark wildlife filming from mountains to deep oceans.",why:"Wonder at the natural world, episode by episode.",u:"",free:false},
+{t:"Karobar Discovery (our series)",c:"Documentary",i:"📈",m:"learn kind",w:"family teens elders solo",y:"Pakistan business series",d:"Small-business documentaries with honest hisaab — setup, costs and estimated profit.",why:"Real-world maths and honest earning, made by our own channel.",u:"https://www.youtube.com/@KarobarDiscovery",free:true},
+{t:"Move Well Healthy (our channel)",c:"Health & Learning",i:"🚶",m:"calm learn kind",w:"elders family solo",y:"Health channel",d:"Gentle movement and healthy-ageing videos for older adults.",why:"Watch with parents, then practise safely together.",u:"https://www.youtube.com/@movewellhealthy",free:true},
+{t:"Milo's World Videos (our kids channel)",c:"Kids & Family",i:"🧒",m:"laugh kind wonder",w:"kids family",y:"Kids channel",d:"Our own children's videos — stories and adventures for young viewers.",why:"Made for kids, easy to preview as a parent first.",u:"https://www.youtube.com/@milosworld-adventure",free:true},
+{t:"Shaheen Family TV",c:"Kids & Family",i:"👨‍👩‍👧",m:"learn kind calm",w:"kids family teens",y:"Learning shelf",d:"Maths, science, nature and study help on our family shelf.",why:"When the family wants learning instead of a film tonight.",u:"https://drsahmad.github.io/shaheen-academy/family-tv.html",free:true}
+];
+const grid=document.getElementById('grid'),q=document.getElementById('q'),cat=document.getElementById('cat'),aud=document.getElementById('aud'),pills=document.getElementById('pills'),count=document.getElementById('count');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('screenguide-list')||'[]')}catch(e){saved=[]}
+const cats=[...new Set(ITEMS.map(x=>x.c))];
+cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cat.appendChild(o);
+const b=document.createElement('button');b.className='pill';b.textContent=c;b.onclick=()=>{cat.value=(cat.value===c?'':c);render()};pills.appendChild(b)});
+function watchBtn(x){return x.free?`<a class="watch" href="${x.u}" target="_blank" rel="noopener">▶ Watch legal free</a>`:`<span class="watch" title="Rent or stream from a licensed provider in your country">Check official service</span>`}
+function render(){
+ const term=q.value.trim().toLowerCase();
+ const list=ITEMS.filter(x=>(!cat.value||x.c===cat.value)&&(!aud.value||x.w.split(' ').includes(aud.value))&&(!term||(x.t+' '+x.c+' '+x.d+' '+x.why).toLowerCase().includes(term)));
+ grid.innerHTML=list.map(x=>{const on=saved.includes(x.t);return `<article class="card"><div class="thumb">${x.i}</div><span class="tag">${x.c}${x.free?' · Legal Free':''}</span><div class="meta">${x.y}</div><h3>${x.t}</h3><p>${x.d}</p><p class="why"><b>Discuss:</b> ${x.why}</p><div class="row">${watchBtn(x)}<button class="save ${on?'on':''}" data-t="${x.t}">${on?'★ Saved':'+ Watchlist'}</button></div></article>`}).join('')||'<p class="muted">No matches — try “comedy”, “kindness” or clear the filters.</p>';
+ count.textContent=list.length+' of '+ITEMS.length+' titles shown.';
+ [...pills.children].forEach(b=>b.classList.toggle('on',b.textContent===cat.value));
+ grid.querySelectorAll('.save').forEach(b=>b.onclick=()=>{const t=b.dataset.t;saved=saved.includes(t)?saved.filter(s=>s!==t):[...saved,t];try{localStorage.setItem('screenguide-list',JSON.stringify(saved))}catch(e){}render();renderList()});
+}
+function renderList(){
+ const out=document.getElementById('listOut');
+ if(!saved.length){out.textContent='Nothing saved yet — tap “+ Watchlist” on any card.';return}
+ out.innerHTML=saved.map(t=>{const x=ITEMS.find(i=>i.t===t);if(!x)return '';return x.free?`⭐ <a href="${x.u}" target="_blank" rel="noopener">${x.t}</a> (${x.c})<br>`:`⭐ ${x.t} (${x.c}) — check official service<br>`}).join('');
+}
+q.oninput=render;cat.onchange=render;aud.onchange=render;render();renderList();
+document.getElementById('copyList').onclick=async()=>{
+ const txt=saved.length?('My Shaheen ScreenGuide watchlist:\n'+saved.map(t=>'- '+t).join('\n')):'My Shaheen ScreenGuide watchlist is empty.';
+ try{await navigator.clipboard.writeText(txt);alert('Watchlist copied.')}catch(e){alert(txt)}
+};
+document.getElementById('pickBtn').onclick=()=>{
+ const mood=document.getElementById('mood').value,who=document.getElementById('who').value;
+ let pool=ITEMS.filter(x=>x.m.split(' ').includes(mood)&&x.w.split(' ').includes(who));
+ if(!pool.length)pool=ITEMS.filter(x=>x.m.split(' ').includes(mood));
+ const x=pool[Math.floor(Math.random()*pool.length)];
+ document.getElementById('pickResult').innerHTML=`<strong>Tonight's pick: ${x.i} ${x.t}</strong> (${x.y})<br>${x.d}<br><b>Discuss afterwards:</b> ${x.why}<br>`+(x.free?`<a class="watch" style="display:inline-block;margin-top:10px" href="${x.u}" target="_blank" rel="noopener">▶ Watch legal free</a>`:`<span class="watch" style="display:inline-block;margin-top:10px">Check official service in your country</span>`);
+};
+const boxes=[...document.querySelectorAll('#checks input')];
+function score(){const n=boxes.filter(b=>b.checked).length;document.getElementById('checkScore').textContent=n+' / 6 ready'+(n===6?' — enjoy the film together.':'')}
+boxes.forEach(b=>b.onchange=score);score();
+document.getElementById('buildReview').onclick=()=>{
+ const t=document.getElementById('rTitle').value.trim()||'Untitled film';
+ const s=document.getElementById('rStars').value;
+ const txt=document.getElementById('rText').value.trim()||'We watched it together as a family.';
+ document.getElementById('reviewOut').textContent=`${t} — ${s}\n${txt}\n— Family review via Shaheen ScreenGuide`;
+};
+document.getElementById('copyReview').onclick=async()=>{
+ const out=document.getElementById('reviewOut').textContent.trim();
+ if(!out){alert('Build your review first.');return}
+ try{await navigator.clipboard.writeText(out);alert('Review copied.')}catch(e){alert(out)}
+};
+</script></body></html>
