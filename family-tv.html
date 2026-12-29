@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaheen Family TV — Free Family & Education Streaming | EntertainmentLive</title>
+<meta name="description" content="Shaheen Family TV: free official family and education streaming guide. Watch verified lessons and science videos, linked to EntertainmentLive, IPTV and Shaheen Academy.">
+<style>body{margin:0;font-family:system-ui,Arial;background:#071a2e;color:#fff}header,main,footer{max-width:1440px;margin:auto;padding:16px}a{color:#ffd166}.nav a{margin-right:14px;font-weight:700}.hero{background:linear-gradient(135deg,#0b3b5e,#087f5b);border-radius:18px;padding:28px}h1{font-size:42px;margin:6px 0}.player{width:100%;height:min(78vh,810px);border:0;border-radius:14px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#102a43;border:1px solid #2b4c6f;border-radius:14px;padding:16px}button{background:#ffd166;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}select{padding:9px;border-radius:8px}.note{color:#cfe3f5}</style></head>
+<body><header class="nav"><a href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a><a href="https://drsahmad.github.io/shaheen-academy/iptv.html">IPTV</a><a href="https://drsahmad.github.io/shaheen-academy/noorstream.html">EntertainmentLive Stream</a><a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a><a href="https://cal.com/saghir-ahmad-diokko">Book a Lesson</a></header>
+<main><section class="hero"><p>Clean • Family • Learning</p><h1>Shaheen Family TV</h1><p>Wholesome family viewing and education, free and official only. No pirated streams, no copied shows.</p></section>
+<h2>▶ Watch now — tap Play</h2>
+<p><label>Quality <select id="q"><option value="hd1080" selected>HD 1080p</option><option value="hd720">720p</option><option value="large">480p</option></select></label>
+<button onclick="document.getElementById('player').requestFullscreen()">Fullscreen</button></p>
+<iframe id="player" class="player" title="Shaheen Family TV player" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p id="now" class="note">Choose a programme below.</p>
+<h2>Family & Education Guide</h2><div class="grid" id="grid"></div>
+<p class="note">Official/free only. Some official services are region-limited or need a free account; those open on the official site. YouTube adapts quality to connection and source.</p>
+</main><footer><a href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive</a> • <a href="https://drsahmad.github.io/shaheen-academy/iptv.html">IPTV Guide</a> • <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a></footer>
+<script>
+const items=[
+{n:'101',t:'Maths Lesson — Polynomials Intro',c:'Education',d:'Khan Academy official free lesson.',id:'Vm7H0VTlIco'},
+{n:'102',t:'Science — Detecting Life with DNA',c:'Family Science',d:'TED-Ed official animated lesson.',id:'bdwU_ZPk1cY'},
+{n:'103',t:'Nature — Animals That Are Also Plants',c:'Family Science',d:'TED-Ed official animated lesson.',id:'fSaHVHTqDY0'},
+{n:'201',t:'Kids Songs & Shows',c:'Kids',d:'PBS KIDS official free videos (may be region-limited).',url:'https://pbskids.org/videos/playlist/pbs-kids-songs/1426135'},
+{n:'202',t:'Space Live & NASA+',c:'Family Science',d:'NASA official live schedule and free streaming.',url:'https://www.nasa.gov/live/'},
+{n:'301',t:'Shaheen Maths Lab',c:'Education',d:'Interactive fractions, tables, algebra and quiz.',url:'https://drsahmad.github.io/shaheen-academy/maths-lab.html'},
+{n:'302',t:'Shaheen Digital Academy',c:'Education',d:'Subjects, study plan, fees and booking.',url:'https://drsahmad.github.io/shaheen-academy/digital-academy.html'}
+];
+let current=items[0];
+function play(i){current=i;const q=document.getElementById('q').value;if(i.id){document.getElementById('player').src='https://www.youtube.com/embed/'+i.id+'?autoplay=1&mute=1&playsinline=1&rel=0&vq='+q;document.getElementById('now').innerHTML='Now playing: '+i.n+' '+i.t+' — <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+i.id+'">open on YouTube ↗</a>';document.getElementById('player').scrollIntoView({behavior:'smooth'});}else{window.open(i.url,'_blank','noopener');}}
+document.getElementById('q').onchange=()=>{if(current&&current.id)play(current)};
+document.getElementById('grid').innerHTML=items.map((i,x)=>'<article class="card"><p>CH '+i.n+' • '+i.c+'</p><h3>'+i.t+'</h3><p>'+i.d+'</p><button onclick="play(items['+x+'])">▶ Play</button></article>').join('');
+play(items[0]);
+</script></body></html>
