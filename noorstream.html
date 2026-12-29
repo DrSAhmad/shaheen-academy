@@ -109,6 +109,11 @@ footer a{color:#fff;font-weight:700}
 .close{float:right}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#fff;color:#07131c;font-weight:800;padding:13px 18px;border-radius:999px;z-index:120;transition:transform .3s;max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
+.player-box{background:#000;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.player-frame{aspect-ratio:16/9;width:100%;border:0;display:block;background:#000}
+.player-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.play-big{position:absolute;inset:0;display:grid;place-items:center;background:transparent;border:0;cursor:pointer}
+.play-big span{width:64px;height:64px;border-radius:50%;background:rgba(242,193,78,.95);color:#07131c;display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:820px){
  .trust{grid-template-columns:1fr 1fr}
@@ -161,6 +166,19 @@ footer a{color:#fff;font-weight:700}
     <div class="hero-dots" id="heroDots" aria-label="Choose featured slide"></div>
   </div>
 
+  <section id="watch" aria-labelledby="watchTitle">
+    <div class="section-head"><div><h2 id="watchTitle">▶ Watch now — tap Play</h2><p class="sub">Real official/free streams play here on this page. Makkah &amp; Madina are the official Saudi Quran TV / Sunnah TV live broadcasts; Karobar Discovery is our own channel. If a live stream is restarting, tap again or open on YouTube.</p></div></div>
+    <div class="player-tabs" role="group" aria-label="Choose stream">
+      <button class="chip active" type="button" data-stream="makkah">🕋 Makkah Live</button>
+      <button class="chip" type="button" data-stream="madina">🕌 Madina Live</button>
+      <button class="chip" type="button" data-stream="karobar1">▶ Karobar Ep.1 Chai Dhaba</button>
+      <button class="chip" type="button" data-stream="karobar2">▶ Karobar Ep.2 Photocopy Shop</button>
+      <a class="chip" style="text-decoration:none" href="https://drsahmad.github.io/entertainmentlive.html">EntertainmentLive ↗</a>
+    </div>
+    <div class="player-box"><iframe class="player-frame" id="mainPlayer" title="NoorStream player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="sub" id="playerNote" style="margin-top:10px">Tap a stream above — it starts playing in the player. Official sources only, no pirated content.</p>
+  </section>
+
   <div class="trust" aria-label="Our promise">
     <div><b>Official only</b><span>Every route is labelled. External viewing opens the credited official source.</span></div>
     <div><b>Free, no card</b><span>No payment, no card details, no trial that quietly charges you.</span></div>
@@ -191,7 +209,7 @@ footer a{color:#fff;font-weight:700}
   </section>
 
   <section aria-labelledby="rowsTitle">
-    <div class="section-head"><div><h2 id="rowsTitle">Rows for tonight</h2><p class="sub">Swipe or scroll sideways. Each card opens details before you leave NoorStream.</p></div></div>
+    <div class="section-head"><div><h2 id="rowsTitle">Rows for tonight</h2><p class="sub">Swipe or scroll sideways. Tap ▶ Play on any card — official streams play on this page.</p></div></div>
     <h3>Learning &amp; lectures</h3>
     <div class="row-scroll" id="learningRow"></div>
     <h3>Family, faith &amp; discovery</h3>
@@ -259,7 +277,7 @@ footer a{color:#fff;font-weight:700}
       <p id="modalText"></p>
       <p><strong>Source label:</strong> <span id="modalSource"></span></p>
       <div class="card-actions">
-        <a class="btn btn-gold" id="modalLink" href="#" target="_blank" rel="noopener">Open official source ↗</a>
+        <button class="btn btn-gold" id="modalPlay" type="button">▶ Play now</button><a class="btn btn-ghost" id="modalLink" href="#" target="_blank" rel="noopener">Open official source ↗</a>
         <button class="btn btn-ghost" id="modalSave" type="button">+ Watchlist</button>
       </div>
     </div>
@@ -277,7 +295,11 @@ const LINKS={
   booking:"https://cal.com/saghir-ahmad-diokko",
   mindful:"https://drsahmad.github.io/mindfuldesignes.html",
   islam:"https://drsahmad.github.io/islam/",
-  karobar:"https://drsahmad.github.io/karobar/"
+  karobar:"https://drsahmad.github.io/karobar/",
+  makkah:"https://www.youtube.com/@SaudiQuranTv/live",
+  madina:"https://www.youtube.com/@SaudiSunnahTv/live",
+  karobarEp1:"https://youtu.be/wjTlUr4AwFw",
+  karobarEp2:"https://youtu.be/TPxIYygTIVc"
 };
 const CATEGORIES=["All","Official Live TV","Islamic Recitation","Education & Lectures","Documentaries","Kids Learning","News","Sports Highlights","Business / Karobar"];
 const ITEMS=[
@@ -332,27 +354,51 @@ function posterSVG(item,large){
  <text x="42" y="252" font-family="system-ui,Arial" font-size="19" fill="rgba(255,255,255,.78)">NoorStream original guide art</text></svg>`;
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2600)}
+const STREAMS={
+ makkah:{label:"Makkah Live — official Saudi Quran TV",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=1&rel=0"},
+ madina:{label:"Madina Live — official Saudi Sunnah TV",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&rel=0"},
+ karobar1:{label:"Karobar Discovery Ep.1 — Chai Dhaba",embed:"https://www.youtube-nocookie.com/embed/wjTlUr4AwFw?autoplay=1&rel=0"},
+ karobar2:{label:"Karobar Discovery Ep.2 — Photocopy Shop",embed:"https://www.youtube-nocookie.com/embed/TPxIYygTIVc?autoplay=1&rel=0"}
+};
+function streamFor(item){
+ if(item.id==="daily-verse")return "madina";
+ if(item.category==="Islamic Recitation"||item.category==="Official Live TV")return "makkah";
+ if(item.category==="Business / Karobar")return "karobar1";
+ return null;
+}
+function playStream(key){
+ const st=STREAMS[key];if(!st)return;
+ $("mainPlayer").src=st.embed;
+ $("playerNote").textContent="▶ Now playing: "+st.label+" (official/free source).";
+ document.querySelectorAll("[data-stream]").forEach(b=>b.classList.toggle("active",b.dataset.stream===key));
+ document.getElementById("watch").scrollIntoView({behavior:"smooth"});
+ toast("▶ Playing: "+st.label);
+}
 function cardHTML(item,showProgress){
  const saved=watchlist.has(item.id);
  const pct=Math.max(0,Math.min(100,progress[item.id]||0));
  return `<article class="card">
-  <div class="poster">${posterSVG(item,false)}<span class="badge">${esc(item.source)}</span></div>
+  <div class="poster">${posterSVG(item,false)}<span class="badge">${esc(item.source)}</span><button class="play-big" type="button" data-play="${item.id}" aria-label="Play ${esc(item.title)}"><span>▶</span></button></div>
   <div class="card-body">
    <div class="meta">${esc(item.category)}</div><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p>
    ${showProgress?`<div class="progress" aria-label="${pct}% watched"><i style="width:${pct}%"></i></div><div class="progress-label">${pct}% watched · demo progress on this device</div>`:""}
    <div class="card-actions" style="margin-top:12px">
-    <button class="small-btn primary" type="button" data-details="${item.id}">Details</button>
+    <button class="small-btn primary" type="button" data-play="${item.id}">▶ Play</button><button class="small-btn" type="button" data-details="${item.id}">Details</button>
     <button class="small-btn ${saved?"saved":""}" type="button" data-save="${item.id}" aria-pressed="${saved}">${saved?"♥ Saved":"+ Watchlist"}</button>
     ${showProgress?`<button class="small-btn" type="button" data-resume="${item.id}">▶ Resume</button>`:""}
    </div>
   </div></article>`;
 }
 function bindCards(root){
+ root.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>{
+   const item=ITEMS.find(x=>x.id===b.dataset.play);const key=streamFor(item);
+   if(key)playStream(key);else window.open(item.link,"_blank","noopener");
+ }));
  root.querySelectorAll("[data-details]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.details)));
  root.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSave(b.dataset.save)));
  root.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",()=>{
    const id=b.dataset.resume;progress[id]=Math.min(100,(progress[id]||0)+15);save("noorstream-progress",progress);renderAll(false);
-   const item=ITEMS.find(x=>x.id===id);toast(`Resumed “${item.title}” — now ${progress[id]}% (demo, local only)`);
+   const item=ITEMS.find(x=>x.id===id);const key=streamFor(item);if(key)playStream(key);else window.open(item.link,"_blank","noopener");toast(`Resumed “${item.title}” — now ${progress[id]}% (demo, local only)`);
  }));
 }
 function renderCatalogue(){
@@ -418,7 +464,7 @@ function renderHero(){
  $("heroEyebrow").textContent=hero.eyebrow;
  $("heroTitle").innerHTML=hero.title;
  $("heroText").textContent=hero.text;
- $("heroLink").textContent=hero.cta;$("heroLink").href=item.link;
+ $("heroLink").textContent=hero.cta;$("heroLink").href="#watch";$("heroLink").onclick=e=>{e.preventDefault();playStream(streamFor(item)||"makkah")};
  $("heroDots").innerHTML=HEROES.map((_,i)=>`<button class="dot ${i===heroIndex?"active":""}" type="button" data-hero="${i}" aria-label="Show featured slide ${i+1}"></button>`).join("");
  $("heroDots").querySelectorAll("[data-hero]").forEach(b=>b.addEventListener("click",()=>{heroIndex=Number(b.dataset.hero);renderHero();restartHeroTimer()}));
 }
@@ -440,8 +486,10 @@ $("heroSave").addEventListener("click",()=>toggleSave(HEROES[heroIndex].itemId))
 $("closeModal").addEventListener("click",closeModal);
 $("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("modalPlay").addEventListener("click",()=>{if(!modalItem)return;const key=streamFor(modalItem);closeModal();if(key)playStream(key);else window.open(modalItem.link,"_blank","noopener")});
 $("modalSave").addEventListener("click",()=>{if(modalItem)toggleSave(modalItem.id)});
 $("resetProgress").addEventListener("click",()=>{progress={"maths-mastery":65,"fajr-recitation":35,"live-hub":20,"kids-numbers":80};save("noorstream-progress",progress);renderContinue();toast("Demo progress reset")});
+document.querySelectorAll("[data-stream]").forEach(b=>b.addEventListener("click",()=>playStream(b.dataset.stream)));
 renderChips();renderProfiles();renderHero();restartHeroTimer();renderAll(false);
 </script>
 </body>
