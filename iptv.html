@@ -5,10 +5,10 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#07140f;color:#eef7f1}
 a{color:#f5c542}header{padding:16px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#0b2118;position:sticky;top:0;z-index:5}
 .logo{font-size:26px;font-weight:900}.logo span{color:#f5c542}nav{display:flex;gap:10px;flex-wrap:wrap}nav a{background:#123527;padding:9px 13px;border-radius:20px;text-decoration:none;color:#fff;font-weight:700}
-.gold{background:#f5c542!important;color:#07140f!important}main{max-width:1180px;margin:auto;padding:20px}
+.gold{background:#f5c542!important;color:#07140f!important}main{max-width:1440px;margin:auto;padding:20px}
 h1{font-size:clamp(28px,5vw,48px);margin:8px 0}.sub{color:#bcd8c6;max-width:760px;line-height:1.55}
 .player{background:#000;border:2px solid #1e5a40;border-radius:16px;overflow:hidden;margin:18px 0}
-.player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.now{padding:12px 16px;background:#0b2118;font-weight:800}
+.player iframe{width:100%;height:min(78vh,810px);aspect-ratio:16/9;border:0;display:block}.now{padding:12px 16px;background:#0b2118;font-weight:800}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}input,select{padding:12px;border-radius:10px;border:1px solid #2b6b4d;background:#0b2118;color:#fff;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:#0e2a1e;border:1px solid #1e5a40;border-radius:14px;padding:16px}.num{color:#f5c542;font-weight:900}.cat{font-size:12px;text-transform:uppercase;color:#9fd3b4;letter-spacing:.08em}
@@ -27,22 +27,22 @@ footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 <main>
 <p class="cat">Free official live TV guide</p>
 <h1>Watch official. Watch free.</h1>
-<p class="sub">An IPTV-style channel guide built only from official, free streams. No pirated playlists, no unofficial restreams, no paid channels. Tap a channel and it plays in the player below.</p>
+<p class="sub">An IPTV-style channel guide built only from official, free streams. No pirated playlists, no unofficial restreams, no paid channels. Tap a channel and it plays in the big HD player below (1080p requested; YouTube adapts to your connection). Now with Canada, Australia, New Zealand and European channels.</p>
 
 <section class="player" aria-label="TV player">
-<iframe id="screen" title="Noor IPTV player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/IsJTAdC3-Jw?mute=1&playsinline=1&rel=0"></iframe>
+<iframe id="screen" title="Noor IPTV player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/IsJTAdC3-Jw?mute=1&playsinline=1&rel=0&vq=hd1080"></iframe>
 <div class="now" id="now">Now playing: 101 Makkah Live — official Saudi Quran TV · <a href="https://www.youtube.com/@SaudiQuranTv/live" target="_blank" rel="noopener">open on YouTube ↗</a></div>
 </section>
 
 <div class="controls">
 <input id="q" type="search" placeholder="Search channels…" aria-label="Search channels">
-<select id="cat" aria-label="Category"><option value="">All categories</option><option>Islamic Live</option><option>Business</option><option>Entertainment</option><option>Education</option></select>
+<select id="quality" aria-label="Quality"><option value="hd1080" selected>HD 1080p</option><option value="hd720">HD 720p</option><option value="large">480p</option><option value="">Auto</option></select><button class="alt" id="theatre" type="button">⛶ Theatre</button><button class="alt" id="fs" type="button">Fullscreen</button><select id="cat" aria-label="Category"><option value="">All categories</option><option>Islamic Live</option><option>Business</option><option>Entertainment</option><option>Education</option><option>Canada</option><option>Australia</option><option>New Zealand</option><option>Europe</option></select>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <section class="epg"><h2>Channel guide</h2>
-<p><strong>101</strong> Makkah Live · <strong>102</strong> Madina Live · <strong>201</strong> Karobar Discovery Ep.1 · <strong>202</strong> Karobar Discovery Ep.2 · <strong>301</strong> EntertainmentLive · <strong>401</strong> Shaheen Academy</p>
+<p><strong>101</strong> Makkah Live · <strong>102</strong> Madina Live · <strong>201</strong> Karobar Discovery Ep.1 · <strong>202</strong> Karobar Discovery Ep.2 · <strong>501–503</strong> Canada (CBC, Global, CTV) · <strong>601–602</strong> Australia (ABC, 7NEWS) · <strong>701–702</strong> New Zealand (TVNZ, RNZ) · <strong>801–804</strong> Europe (DW, France 24, Euronews, Sky News) · <strong>301</strong> EntertainmentLive · <strong>401</strong> Shaheen Academy</p>
 <p>Live channel IDs can change when a broadcaster restarts its stream. If a live channel shows unavailable, use its “open on YouTube” link — the official channel page always has the current live broadcast.</p>
 </section>
 </main>
@@ -50,10 +50,21 @@ footer{padding:24px 20px;color:#bcd8c6;text-align:center;line-height:1.7}
 
 <script>
 const channels=[
-{num:101,name:"Makkah Live",cat:"Islamic Live",desc:"Official Saudi Quran TV live from Masjid al-Haram.",embed:"https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0",link:"https://www.youtube.com/@SaudiQuranTv/live"},
-{num:102,name:"Madina Live",cat:"Islamic Live",desc:"Official Saudi Sunnah TV live from Masjid an-Nabawi.",embed:"https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&playsinline=1&rel=0",link:"https://www.youtube.com/@SaudiSunnahTv/live"},
-{num:201,name:"Karobar Discovery Ep.1",cat:"Business",desc:"Chai Dhaba business in Pakistan — asal hisaab.",embed:"https://www.youtube.com/embed/wjTlUr4AwFw?autoplay=1&mute=1&playsinline=1&rel=0",link:"https://youtu.be/wjTlUr4AwFw"},
-{num:202,name:"Karobar Discovery Ep.2",cat:"Business",desc:"Photocopy shop business — setup, kharcha, munafa.",embed:"https://www.youtube.com/embed/TPxIYygTIVc?autoplay=1&mute=1&playsinline=1&rel=0",link:"https://youtu.be/TPxIYygTIVc"},
+{num:101,name:"Makkah Live",cat:"Islamic Live",desc:"Official Saudi Quran TV live from Masjid al-Haram.",embed:"https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@SaudiQuranTv/live"},
+{num:102,name:"Madina Live",cat:"Islamic Live",desc:"Official Saudi Sunnah TV live from Masjid an-Nabawi.",embed:"https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@SaudiSunnahTv/live"},
+{num:201,name:"Karobar Discovery Ep.1",cat:"Business",desc:"Chai Dhaba business in Pakistan — asal hisaab.",embed:"https://www.youtube.com/embed/wjTlUr4AwFw?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://youtu.be/wjTlUr4AwFw"},
+{num:202,name:"Karobar Discovery Ep.2",cat:"Business",desc:"Photocopy shop business — setup, kharcha, munafa.",embed:"https://www.youtube.com/embed/TPxIYygTIVc?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://youtu.be/TPxIYygTIVc"},
+{num:501,name:"CBC News Live",cat:"Canada",desc:"Canada — official CBC News live stream on YouTube.",embed:"https://www.youtube.com/embed/live_stream?channel=UCuFFtHWoLl5fauMMD5Ww2jA&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@CBCNews/live"},
+{num:502,name:"Global News Live",cat:"Canada",desc:"Canada — official Global News live stream on YouTube.",embed:"https://www.youtube.com/embed/live_stream?channel=UChLtXXpo4Ge1ReTEboVvTDg&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@globalnews/live"},
+{num:503,name:"CTV News Live",cat:"Canada",desc:"Canada — official CTV News live stream on YouTube (may be Canada-only).",embed:"https://www.youtube.com/embed/live_stream?channel=UCi7Zk9baY1tvdlgxIML8MXg&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@ctvnews/live"},
+{num:601,name:"ABC News Australia Live",cat:"Australia",desc:"Australia — official ABC News 24-hour live stream.",embed:"https://www.youtube.com/embed/live_stream?channel=UCVgO39Bk5sMo66-6o6Spn6Q&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@abcnewsaustralia/live"},
+{num:602,name:"7NEWS Australia Live",cat:"Australia",desc:"Australia — official 7NEWS rolling live headlines 24/7.",embed:"https://www.youtube.com/embed/XVzArIxYnKM?autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/watch?v=XVzArIxYnKM"},
+{num:701,name:"TVNZ 1 / 1News",cat:"New Zealand",desc:"New Zealand — official TVNZ+ free live TV (NZ only, free account).",link:"https://www.tvnz.co.nz/"},
+{num:702,name:"RNZ Live",cat:"New Zealand",desc:"New Zealand — official RNZ live radio, news and video, free worldwide.",link:"https://www.rnz.co.nz/"},
+{num:801,name:"DW News Live",cat:"Europe",desc:"Germany/Europe — official Deutsche Welle English live news.",embed:"https://www.youtube.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@dwnews/live"},
+{num:802,name:"France 24 English Live",cat:"Europe",desc:"France/Europe — official France 24 English live 24/7.",embed:"https://www.youtube.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@france24_en/live"},
+{num:803,name:"Euronews English Live",cat:"Europe",desc:"Europe — official Euronews English live page.",link:"https://www.youtube.com/c/euronews/live"},
+{num:804,name:"Sky News Live",cat:"Europe",desc:"UK/Europe — official Sky News live stream on YouTube.",embed:"https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ&autoplay=1&mute=1&playsinline=1&rel=0&vq=hd1080",link:"https://www.youtube.com/@SkyNews/live"},
 {num:301,name:"EntertainmentLive",cat:"Entertainment",desc:"Leader's official/free entertainment guide.",link:"https://drsahmad.github.io/entertainmentlive.html"},
 {num:401,name:"Shaheen Academy",cat:"Education",desc:"Maths, science and exam lessons, Classes 1–12.",link:"https://drsahmad.github.io/shaheen-academy/"}
 ];
@@ -68,5 +79,10 @@ const f=document.createElement('button');f.className='alt';f.style.marginLeft='8
 f.onclick=()=>{let fav=JSON.parse(localStorage.getItem('noor-iptv-fav')||'[]');fav=fav.includes(c.num)?fav.filter(x=>x!==c.num):[...fav,c.num];localStorage.setItem('noor-iptv-fav',JSON.stringify(fav));f.textContent=fav.includes(c.num)?'★ Saved':'★';};
 d.appendChild(f);grid.appendChild(d);});
 if(!grid.children.length)grid.innerHTML='<p>No channel matches. Try another search.</p>';}
+let curEmbed=screen.src;
+const _play=play;play=function(c){if(c.embed){curEmbed=c.embed.replace(/&vq=[^&]*/,'')+(document.getElementById('quality').value?'&vq='+document.getElementById('quality').value:'');} _play({...c,embed:c.embed?curEmbed:c.embed});};
+document.getElementById('quality').onchange=e=>{screen.src=screen.src.replace(/&vq=[^&]*/,'')+(e.target.value?'&vq='+e.target.value:'');};
+document.getElementById('theatre').onclick=()=>{const m=document.querySelector('main');m.style.maxWidth=m.style.maxWidth==='100%'?'1440px':'100%';screen.style.height=screen.style.height==='92vh'?'min(78vh,810px)':'92vh';window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('fs').onclick=()=>{const p=document.querySelector('.player');if(p.requestFullscreen)p.requestFullscreen();};
 document.getElementById('q').oninput=render;document.getElementById('cat').onchange=render;render();
 </script></body></html>
