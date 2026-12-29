@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadFinder Planner — Find Real Customers Honestly | Shaheen Academy</title>
+<meta name="description" content="Free honest lead planning tool: define your ideal customer, choose lawful lead sources, score real enquiries, and plan 7-day and 30-day outreach. No fake leads, no scraped data, no guaranteed sales.">
+<style>
+:root{--emerald:#064e3b;--emerald2:#0a6b4f;--gold:#d4af37;--cream:#fffaf0;--ink:#17231e;--muted:#5b6b62;--card:#ffffff;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--emerald),var(--emerald2));color:#fff;padding:28px 18px 34px;text-align:center}
+header .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:14px 0 8px;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12}h1 span{color:var(--gold)}
+header p{max-width:720px;margin:0 auto;color:#e8f3ee}
+nav{background:#043d2e;padding:10px 14px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:.95rem}nav a:hover{color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+.notice{background:#fff3cd;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(6,78,59,.07)}
+.card h3{margin:0 0 8px;color:var(--emerald)} .card p{margin:0;color:var(--muted)}
+label{display:block;font-weight:600;margin:14px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5cf;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:84px;resize:vertical}.checks label{font-weight:400;display:flex;gap:9px;align-items:flex-start;margin:8px 0}.checks input{width:auto;margin-top:4px}
+button{background:var(--emerald);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin:16px 8px 0 0}button:hover{background:var(--emerald2)}button.gold{background:var(--gold);color:#3a2d05}
+#output{white-space:pre-wrap;background:#0b2e24;color:#eafff4;border-radius:16px;padding:20px;margin-top:20px;display:none;overflow:auto}
+.score{font-size:2.2rem;font-weight:800;color:var(--emerald)} .small{font-size:.92rem;color:var(--muted)}
+ol,ul{padding-left:22px}footer{background:var(--emerald);color:#e8f3ee;text-align:center;padding:26px 16px}footer a{color:var(--gold)}
+.search{margin:18px 0}.hidden{display:none}
+@media(max-width:640px){nav a{display:inline-block;margin:4px 7px}button{width:100%;margin-right:0}}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">Shaheen Academy • Free Planner</span>
+<h1>LeadFinder <span>Planner</span></h1>
+<p>Find real customers honestly. Define who you serve, choose lawful sources, score genuine enquiries, and follow up with respect — no fake leads, no scraped lists, no guaranteed sales.</p>
+</header>
+<nav>
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+<a href="https://drsahmad.github.io/shaheen-academy/ai-skills.html">AI Skills</a>
+<a href="https://drsahmad.github.io/shaheen-academy/tech-roadmap.html">Tech Roadmap</a>
+<a href="https://cal.com/saghir-ahmad-diokko">Book a Call</a>
+<a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a>
+</nav>
+<main>
+<div class="notice"><strong>Honest promise:</strong> This planner does not invent leads, scrape personal data, or promise “hot leads in 24 hours”. It helps you earn enquiries through a clear offer, useful content, referrals, partnerships and permission-based follow-up.</div>
+
+<section class="grid" aria-label="How it works">
+<div class="card"><h3>1. Define</h3><p>Name one ideal customer, one painful problem, and one clear outcome.</p></div>
+<div class="card"><h3>2. Attract</h3><p>Publish helpful answers where those customers already ask questions.</p></div>
+<div class="card"><h3>3. Qualify</h3><p>Score only real enquiries by need, fit, budget, timing and consent.</p></div>
+<div class="card"><h3>4. Follow up</h3><p>Reply fast, be useful, ask permission, and stop when someone says no.</p></div>
+</section>
+
+<section class="card">
+<h2>Build your lead plan</h2>
+<label for="business">Your business / offer</label>
+<input id="business" placeholder="e.g. Online maths tutoring for Matric students">
+<label for="customer">Ideal customer</label>
+<input id="customer" placeholder="e.g. Parents in Pakistan whose child is weak in algebra">
+<label for="problem">Main problem you solve</label>
+<input id="problem" placeholder="e.g. Low maths marks and exam fear">
+<label for="location">Location / market</label>
+<input id="location" placeholder="e.g. Islamabad, Pakistan / online worldwide">
+<label for="website">Your website or page (optional)</label>
+<input id="website" placeholder="https://">
+<label for="goal">30-day enquiry goal (realistic)</label>
+<select id="goal"><option>5 genuine enquiries</option><option>10 genuine enquiries</option><option>20 genuine enquiries</option><option>First paying customer</option></select>
+
+<h3>Lawful lead sources you will use</h3>
+<div class="checks" id="sources">
+<label><input type="checkbox" value="Helpful posts answering real customer questions" checked> Helpful posts / videos answering real questions</label>
+<label><input type="checkbox" value="Referrals from happy customers and partners" checked> Referrals from customers &amp; partners</label>
+<label><input type="checkbox" value="Free useful resource with opt-in form"> Free resource with clear opt-in</label>
+<label><input type="checkbox" value="Local / niche directories and Google Business Profile"> Directories &amp; Google Business Profile</label>
+<label><input type="checkbox" value="Community groups where self-promotion is allowed"> Communities (only where promotion is allowed)</label>
+<label><input type="checkbox" value="Partnerships with non-competing businesses"> Partnerships with non-competing businesses</label>
+<label><input type="checkbox" value="Past enquiries who gave permission to contact"> Past enquiries who gave permission</label>
+</div>
+<button type="button" onclick="buildPlan()">Build my 7-day + 30-day plan</button>
+<button type="button" class="gold" onclick="copyPlan()">Copy plan</button>
+<div id="output" aria-live="polite"></div>
+</section>
+
+<section class="card" style="margin-top:18px">
+<h2>Score a real enquiry</h2>
+<p class="small">Use only for someone who actually contacted you. Tick what is true.</p>
+<div class="checks" id="scoreChecks">
+<label><input type="checkbox" data-points="25"> Clear need — they described a real problem</label>
+<label><input type="checkbox" data-points="20"> Good fit — your offer can genuinely help</label>
+<label><input type="checkbox" data-points="20"> Budget discussed honestly</label>
+<label><input type="checkbox" data-points="15"> Timing — they want to start soon</label>
+<label><input type="checkbox" data-points="20"> Consent — they asked you to reply / follow up</label>
+</div>
+<button type="button" onclick="scoreLead()">Calculate score</button>
+<p><span class="score" id="scoreValue">—</span> <span id="scoreText" class="small">No score yet.</span></p>
+</section>
+
+<section style="margin-top:22px">
+<h2>Lead source playbook</h2>
+<input class="search" id="search" placeholder="Search sources… e.g. referral, content, partner" oninput="filterCards()">
+<div class="grid" id="playbook">
+<div class="card play"><h3>Content answers</h3><p>Answer one customer question daily. End with one soft next step, not pressure.</p></div>
+<div class="card play"><h3>Referrals</h3><p>Ask happy customers: “Who else has this problem?” Thank every referrer.</p></div>
+<div class="card play"><h3>Free resource</h3><p>Checklist, sample lesson or calculator — delivered after clear opt-in.</p></div>
+<div class="card play"><h3>Partners</h3><p>Offer value to a non-competing business serving the same customer.</p></div>
+<div class="card play"><h3>Directories</h3><p>Complete accurate profiles. Never buy fake reviews or fake listings.</p></div>
+<div class="card play"><h3>Follow-up</h3><p>Reply within one working day. Two polite follow-ups maximum, then stop.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Respectful outreach template</h2>
+<p class="small">Use only where contact is permitted. Personalise it; never bulk-spam.</p>
+<textarea id="template">Assalamu alaikum, I saw your question about [problem]. I help [ideal customer] with [offer]. Here is one useful tip: [tip]. If helpful, I can share [free resource / short call link]. No pressure — reply “no” and I will not contact you again.</textarea>
+<button type="button" onclick="copyTemplate()">Copy template</button>
+</section>
+
+<section class="card" style="margin-top:18px">
+<h2>Rules that protect your business</h2>
+<ul>
+<li>No bought, scraped or fake lead lists.</li>
+<li>No guaranteed leads, sales, income or rankings.</li>
+<li>Contact people only with consent or a lawful, relevant reason — and honour opt-outs immediately.</li>
+<li>Keep enquiry notes private; collect only what you need.</li>
+<li>Results depend on your offer, market, consistency and follow-up.</li>
+</ul>
+<p>Want help applying this to teaching, books or a small business? <a href="https://cal.com/saghir-ahmad-diokko">Book a call with Dr. Saghir Ahmad</a>. Fees and timings are confirmed on the booking call.</p>
+</section>
+</main>
+<footer>
+<p><strong>Shaheen Academy</strong> • LeadFinder Planner</p>
+<p><a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a> · <a href="https://drsahmad.github.io/shaheen-academy/ai-skills.html">AI Skills</a> · <a href="https://drsahmad.github.io/shaheen-academy/tech-roadmap.html">Tech Roadmap</a> · <a href="https://cal.com/saghir-ahmad-diokko">Cal.com</a> · <a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a></p>
+<p class="small" style="color:#cfe6da">Educational planning tool only. No fake leads. No sales guarantee.</p>
+</footer>
+<script>
+function val(id){return document.getElementById(id).value.trim();}
+function buildPlan(){
+  var business=val('business')||'[your offer]';
+  var customer=val('customer')||'[ideal customer]';
+  var problem=val('problem')||'[main problem]';
+  var location=val('location')||'[your market]';
+  var website=val('website')||'[add your page link]';
+  var goal=document.getElementById('goal').value;
+  var sources=[];
+  document.querySelectorAll('#sources input:checked').forEach(function(c){sources.push(c.value);});
+  if(!sources.length)sources=['Helpful posts answering real customer questions'];
+  var plan=
+'LEADFINDER PLAN\n'+
+'Offer: '+business+'\nIdeal customer: '+customer+'\nProblem: '+problem+'\nMarket: '+location+'\nPage: '+website+'\n30-day goal: '+goal+'\n\n'+
+'YOUR LAWFUL SOURCES\n- '+sources.join('\n- ')+'\n\n'+
+'7-DAY START\n'+
+'Day 1: Write one clear sentence: “I help '+customer+' solve '+problem+'.”\n'+
+'Day 2: Publish one helpful answer to their most common question.\n'+
+'Day 3: Ask 3 happy contacts for one referral each.\n'+
+'Day 4: Improve your page: who it is for, outcome, proof, one call to action.\n'+
+'Day 5: Contact 2 non-competing partners with a useful collaboration idea.\n'+
+'Day 6: Share a short customer story or lesson learned (with permission).\n'+
+'Day 7: Review replies, score real enquiries, follow up politely once.\n\n'+
+'30-DAY RHYTHM\n'+
+'• 3 helpful posts/videos per week\n• 5 referral or partner conversations per week\n• Reply to every genuine enquiry within 1 working day\n• Score each enquiry; focus first on need + fit + consent\n• Track: posts, replies, enquiries, calls, customers — honestly, weekly\n\n'+
+'Remember: no fake leads, no scraped data, no spam, no guaranteed sales.';
+  var out=document.getElementById('output');
+  out.textContent=plan; out.style.display='block';
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function copyPlan(){
+  var out=document.getElementById('output');
+  if(!out.textContent){buildPlan();}
+  navigator.clipboard.writeText(out.textContent).then(function(){alert('Plan copied.');});
+}
+function scoreLead(){
+  var total=0;
+  document.querySelectorAll('#scoreChecks input:checked').forEach(function(c){total+=Number(c.dataset.points);});
+  document.getElementById('scoreValue').textContent=total+'/100';
+  var text= total>=75?'Strong genuine enquiry — reply promptly and book a call.':
+            total>=50?'Promising — ask one clarifying question.':
+            total>=25?'Early — send one useful resource, do not pressure.':
+                     'Not qualified yet — be polite and do not chase.';
+  document.getElementById('scoreText').textContent=text;
+}
+function filterCards(){
+  var q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.play').forEach(function(card){
+    card.classList.toggle('hidden', card.textContent.toLowerCase().indexOf(q)===-1);
+  });
+}
+function copyTemplate(){
+  navigator.clipboard.writeText(document.getElementById('template').value).then(function(){alert('Template copied.');});
+}
+</script>
+</body>
+</html>
