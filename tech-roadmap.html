@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaheen Tech Roadmap — Git, System Design, DSA, AI, Linux & AWS | Shaheen Academy</title>
+<meta name="description" content="Original 6-topic tech roadmap for students: Git, System Design, DSA, AI, Linux and AWS. Learn in order, practise weekly, no job guarantee.">
+<style>body{margin:0;font-family:system-ui,Arial;background:#06231a;color:#fff}header,main,footer{max-width:1100px;margin:auto;padding:24px}a{color:#f5c542}.btn{display:inline-block;background:#f5c542;color:#06231a;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;margin:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:#0b3d2c;border:1px solid #1b6b4d;border-radius:18px;padding:20px}h1{font-size:42px}.tag{color:#f5c542;font-weight:700}li{margin:6px 0}input{width:100%;padding:12px;border-radius:12px;border:0}</style></head>
+<body><header><div class="tag">SHAHEEN ACADEMY • TECH ROADMAP</div><h1>Master 6 topics. Build real tech skills.</h1>
+<p>Git • System Design • DSA • AI • Linux • AWS — learn in a sensible order, practise every week, build small projects. Honest note: this roadmap guides study; it does not guarantee a job, income or exam result.</p>
+<a class="btn" href="https://cal.com/saghir-ahmad-diokko">Book a Lesson</a><a class="btn" href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a><a class="btn" href="https://drsahmad.github.io/shaheen-academy/ai-skills.html">AI Skills</a>
+<p><input id="q" placeholder="Search topics… e.g. git, linux, aws" oninput="filter()"></p></header>
+<main><div class="grid" id="grid"></div>
+<section class="card"><h2>12-Week Plan</h2><ol><li>Weeks 1–2: Git + Linux basics</li><li>Weeks 3–5: DSA patterns daily</li><li>Weeks 6–7: System Design fundamentals</li><li>Weeks 8–9: AI concepts + prompting practice</li><li>Weeks 10–11: AWS core services</li><li>Week 12: One portfolio project using all six</li></ol>
+<h2>Weekly rhythm</h2><p>Learn 3 days • Practise 2 days • Build 1 day • Review 1 day. Tick progress in a notebook; small daily steps beat rare long sessions.</p></section></main>
+<footer><p>Shaheen Tech Roadmap by Dr. Saghir Ahmad • <a href="https://drsahmad.github.io/shaheen-academy/maths-lab.html">Maths Lab</a> • <a href="https://drsahmad.github.io/shaheen-academy/digital-academy.html">Digital Academy</a> • <a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a></p></footer>
+<script>
+const topics=[
+{n:"1. Git",d:"Version control for every developer",items:["init, add, commit, status, log","branch, merge, rebase basics","clone, pull, push, pull requests","undo safely: restore, revert, stash",".gitignore and good commit messages"]},
+{n:"2. System Design",d:"How large apps stay fast and reliable",items:["client, server, database, cache","load balancing and scaling","SQL vs NoSQL choices","queues, APIs and rate limits","design a URL shortener / chat app"]},
+{n:"3. DSA",d:"Data structures & algorithms patterns",items:["arrays, strings, hash maps","two pointers, sliding window","stack, queue, linked list","trees, graphs, BFS/DFS","sorting, searching, Big-O"]},
+{n:"4. AI",d:"Use AI tools wisely and build with them",items:["how LLMs work, tokens, context","prompting: role, task, examples","embeddings and RAG basics","verify AI output, privacy rules","build a small AI helper project"]},
+{n:"5. Linux",d:"Command line confidence",items:["files: ls, cd, cp, mv, rm","permissions: chmod, chown","processes: ps, top, kill","grep, find, pipes and redirects","ssh, packages, systemd basics"]},
+{n:"6. AWS",d:"Cloud core services",items:["IAM users, roles, policies","EC2, S3, RDS basics","VPC, security groups","Lambda and API Gateway","billing alerts — avoid surprise costs"]}];
+function render(list){document.getElementById('grid').innerHTML=list.map(t=>`<article class="card"><div class="tag">${t.d}</div><h2>${t.n}</h2><ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul><label><input type="checkbox" style="width:auto"> I practised this week</label></article>`).join('')||'<p>No topic matches.</p>'}
+function filter(){const q=document.getElementById('q').value.toLowerCase();render(topics.filter(t=>(t.n+t.d+t.items.join(' ')).toLowerCase().includes(q)))}
+render(topics);
+</script></body></html>
