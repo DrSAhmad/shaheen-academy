@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaheen CutStudio — Plan, Edit & Export Videos Honestly | Shaheen Academy</title>
+<meta name="description" content="Free original video-edit planner: storyboard scenes, captions, hooks, music rights check, export settings for Reels, Shorts, TikTok and YouTube. No cracked apps, no watermark removal, no pirated assets.">
+<style>
+:root{--e:#064e3b;--e2:#0a6b4f;--g:#d4af37;--cream:#fffaf0;--ink:#17231e;--muted:#5b6b62;--line:#e5ddc8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#052e22,var(--e2));color:#fff;padding:30px 18px 36px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--g);color:var(--g);border-radius:999px;padding:4px 14px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:14px 0 8px;font-size:clamp(2rem,5vw,3.1rem)}h1 span{color:var(--g)}header p{max-width:760px;margin:auto;color:#e8f3ee}
+nav{background:#043d2e;padding:10px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 9px;font-size:.95rem}nav a:hover{color:var(--g)}
+main{max-width:1080px;margin:auto;padding:22px 16px 44px}.notice{background:#fff3cd;border:1px solid var(--g);border-radius:14px;padding:14px 18px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(6,78,59,.07)}
+.card h3{margin:0 0 8px;color:var(--e)}.card p,.muted{color:var(--muted)}
+label{display:block;font-weight:600;margin:14px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5cf;border-radius:10px;font:inherit;background:#fff}
+button{background:var(--e);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}button.alt{background:#fff;color:var(--e);border:2px solid var(--e)}
+pre{white-space:pre-wrap;background:#0b2e23;color:#eafff3;padding:18px;border-radius:14px;overflow:auto}
+.pills button{background:#fff;color:var(--e);border:1px solid var(--e);padding:7px 14px}.pills button.on{background:var(--e);color:#fff}
+.scene{border-left:5px solid var(--g);background:#fff;padding:12px 16px;border-radius:10px;margin:10px 0}
+footer{background:#043d2e;color:#d9eee4;text-align:center;padding:24px 16px}footer a{color:var(--g)}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.tick input{width:auto;margin-top:5px}
+</style></head><body>
+<header><span class="badge">Shaheen Academy • Free Planner</span>
+<h1>Shaheen <span>CutStudio</span></h1>
+<p>Plan a clean, professional video before you edit — hook, scenes, captions, sound and export — using only official free or properly licensed tools.</p></header>
+<nav>
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+<a href="https://drsahmad.github.io/shaheen-academy/ai-skills.html">AI Skills</a>
+<a href="https://drsahmad.github.io/shaheen-academy/tech-roadmap.html">Tech Roadmap</a>
+<a href="https://drsahmad.github.io/shaheen-academy/leadfinder.html">LeadFinder</a>
+<a href="https://drsahmad.github.io/shaheen-academy/iptv.html">EF IPTV</a>
+<a href="https://cal.com/saghir-ahmad-diokko">Book a Lesson</a>
+<a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a>
+</nav>
+<main>
+<div class="notice"><strong>Honest tools only:</strong> CutStudio is an original planner, not a video editor and not affiliated with CapCut or ByteDance. No cracked/modified APKs, no “Pro unlocked” downloads, no watermark removal, no pirated music, fonts, stock or templates. Use the official free version of your editor, or pay the official subscription if you choose Pro features. No views, income or viral result is guaranteed.</div>
+
+<h2>1. Build your edit plan</h2>
+<div class="card">
+<label>Video title / topic</label><input id="title" placeholder="e.g. BODMAS in 45 seconds">
+<label>Platform &amp; format</label><select id="format">
+<option value="9:16 vertical, 1080×1920, 30fps — Reels / Shorts / TikTok">Vertical 9:16 — Reels / Shorts / TikTok</option>
+<option value="16:9 landscape, 1920×1080, 30fps — YouTube">Landscape 16:9 — YouTube</option>
+<option value="1:1 square, 1080×1080, 30fps — Feed post">Square 1:1 — Feed</option>
+<option value="4:5 portrait, 1080×1350, 30fps — Feed / Pinterest">Portrait 4:5 — Feed / Pinterest</option></select>
+<label>Target length (seconds)</label><input id="secs" type="number" min="10" max="1200" value="45">
+<label>Hook — first 3 seconds (say/show this first)</label><input id="hook" placeholder="e.g. If you got 24, watch this…">
+<label>One main message</label><input id="msg" placeholder="What should the viewer remember?">
+<label>Call to action (one only)</label><input id="cta" placeholder="e.g. Save this and try the question in comments">
+<label>Scenes — one per line: seconds | visual | spoken words / caption</label>
+<textarea id="scenes" rows="6">0-3 | Big question on screen, face to camera | Hook line
+3-15 | Show the mistake, zoom in | Why most people get it wrong
+15-35 | Step-by-step demo, captions on | The correct method
+35-45 | Answer + practice question | Your turn — comment your answer</textarea>
+<button onclick="build()">Build edit plan</button>
+<button class="alt" onclick="copyPlan()">Copy plan</button>
+<pre id="out">Your edit plan will appear here.</pre>
+</div>
+
+<h2>2. Caption &amp; hook helper</h2>
+<div class="grid">
+<div class="card"><h3>Hook formulas</h3><p>“Stop doing X — do this instead.”<br>“3 mistakes in ___ (number 2 surprises everyone).”<br>“In 45 seconds: ___.”<br>“If you are a student/parent/teacher, watch till the end.”</p></div>
+<div class="card"><h3>Captions that get read</h3><p>Short lines (3–5 words), large text, high contrast, safe area away from platform buttons. Always check auto-captions word by word — names, numbers and Urdu/Arabic terms are often wrong.</p></div>
+<div class="card"><h3>Sound</h3><p>Voice first, music low underneath. Use only music you have rights to: your own, official in-app library for that platform, or properly licensed tracks. Keep the licence/receipt.</p></div>
+</div>
+<div class="card"><label>Check a caption line (aim: short &amp; clear)</label>
+<input id="cap" placeholder="Type a caption line…" oninput="capCheck()"><p id="capOut" class="muted"></p></div>
+
+<h2>3. Search the edit playbook</h2>
+<input id="q" placeholder="Search: captions, hook, export, music, thumbnail…" oninput="filterCards()">
+<div class="pills" id="pills"></div>
+<div class="grid" id="cards"></div>
+
+<h2>4. Export &amp; publish checklist</h2>
+<div class="card" id="checklist"></div>
+
+<h2>Learn with Shaheen Academy</h2>
+<p>Want help planning lessons, reels or a study video series? Book a session — fees and timings are confirmed on the booking call. Lessons are not recorded or transcribed without written parent/student agreement.</p>
+<button onclick="location.href='https://cal.com/saghir-ahmad-diokko'">Book on Cal.com</button>
+</main>
+<footer>Shaheen CutStudio — original planner by Dr. Saghir Ahmad, Shaheen Academy.<br>
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a> • <a href="https://cal.com/saghir-ahmad-diokko">Cal.com</a> • <a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a><br>
+Official/free tools only. No cracked apps. No guaranteed views or income.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function build(){
+ const scenes=$('scenes').value.trim().split('\n').filter(Boolean);
+ const plan=[
+ 'SHAHEEN CUTSTUDIO — EDIT PLAN','Title: '+($('title').value||'(untitled)'),
+ 'Format: '+$('format').value,'Target length: '+$('secs').value+' seconds','',
+ 'HOOK (0-3s): '+($('hook').value||'Write your hook first — no logo intro.'),
+ 'MAIN MESSAGE: '+($('msg').value||'One message only.'),'',
+ 'SCENES / TIMELINE:',...scenes.map((s,i)=>(i+1)+'. '+s),'',
+ 'CAPTIONS: On, short lines, checked word by word, safe area respected.',
+ 'SOUND: Clear voice, music low, rights-checked track only.',
+ 'COVER/THUMBNAIL: 3-5 big words, one clear face/object, readable on a phone.',
+ 'CALL TO ACTION: '+($('cta').value||'One action only: save, comment, or book.'),
+ 'EXPORT: Highest quality your official editor allows for the platform; watch the exported file fully on your phone before posting.',
+ 'RIGHTS: Own footage or licensed assets only. No cracked apps, no watermark removal.'].join('\n');
+ $('out').textContent=plan;
+}
+function copyPlan(){navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);alert('Plan copied.');}
+function capCheck(){const t=$('cap').value.trim();const w=t?t.split(/\s+/).length:0;
+ $('capOut').textContent=!t?'':w<=5?('Good: '+w+' words — easy to read quickly.'):w<=8?('OK: '+w+' words — consider splitting into two lines.'):('Too long: '+w+' words — split it; viewers will miss it.');}
+const PLAY=[
+ ['Hook','Hook in 3 seconds','Start with the result, mistake or question. No long intro, no logo animation first.'],
+ ['Captions','Captions & subtitles','Auto-captions, then fix every name/number. Short lines, bold, contrast, safe area.'],
+ ['Editing','Cut the silence','Remove pauses and repeats. Jump cuts are fine if the meaning stays clear.'],
+ ['Editing','Zoom & emphasis','Slow zoom on the key step; highlight the answer. One effect at a time — clarity beats decoration.'],
+ ['Sound','Music rights','Official library or licensed music only. A trending sound on one platform may not be licensed on another.'],
+ ['Sound','Voice clarity','Record close to the mic, quiet room. Reduce music under speech; check with phone speaker, not only headphones.'],
+ ['Export','Export settings','Match platform size (9:16 / 16:9), 1080p where possible, 30fps. Watch the final file on your phone before posting.'],
+ ['Thumbnail','Cover / thumbnail','3–5 words maximum, big type, one focal point. Test at small size.'],
+ ['Rights','Assets & templates','Use your own footage/photos or assets with a clear licence. Do not copy another creator’s edit, script or thumbnail.'],
+ ['Publish','Title & description','Clear search words, honest promise, one link where allowed. No clickbait the video does not deliver.']];
+let cat='All';
+function renderPills(){const cats=['All',...new Set(PLAY.map(p=>p[0]))];
+ $('pills').innerHTML=cats.map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="cat=\''+c+'\';renderPills();filterCards()">'+c+'</button>').join('');}
+function filterCards(){const q=$('q').value.toLowerCase();
+ const list=PLAY.filter(p=>(cat==='All'||p[0]===cat)&&(p.join(' ').toLowerCase().includes(q)));
+ $('cards').innerHTML=list.length?list.map(p=>'<div class="card"><h3>'+p[1]+'</h3><p><strong>'+p[0]+'</strong></p><p>'+p[2]+'</p></div>').join(''):'<p class="muted">No matches — try “captions” or “export”.</p>';}
+const CHECK=['Hook lands in first 3 seconds','Captions checked word by word','Voice clear on phone speaker','Music/assets rights-checked','No cracked app or watermark removal used','Cover text readable at small size','Exported file watched fully on phone','Title/description honest, one call to action'];
+$('checklist').innerHTML=CHECK.map((c,i)=>'<label class="tick"><input type="checkbox" onchange="score()"> <span>'+c+'</span></label>').join('')+'<p id="score" class="muted">0 / '+CHECK.length+' done</p>';
+function score(){const n=document.querySelectorAll('#checklist input:checked').length;
+ $('score').textContent=n+' / '+CHECK.length+' done'+(n===CHECK.length?' — ready to publish.':'');}
+renderPills();filterCards();build();
+</script></body></html>
