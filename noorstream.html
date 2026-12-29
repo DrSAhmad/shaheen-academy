@@ -355,9 +355,9 @@ function posterSVG(item,large){
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2600)}
 const STREAMS={
- makkah:{label:"Makkah Live — official Saudi Quran TV",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=1&rel=0"},
+ makkah:{label:"Makkah Live — official Saudi Quran TV",embed:"https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=1&mute=1&playsinline=1&rel=0",watch:"https://www.youtube.com/watch?v=IsJTAdC3-Jw"},
  madina:{label:"Madina Live — official Saudi Sunnah TV",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&rel=0"},
- karobar1:{label:"Karobar Discovery Ep.1 — Chai Dhaba",embed:"https://www.youtube-nocookie.com/embed/wjTlUr4AwFw?autoplay=1&rel=0"},
+ karobar1:{label:"Karobar Discovery Ep.1 — Chai Dhaba",embed:"https://www.youtube.com/embed/wjTlUr4AwFw?autoplay=1&mute=1&playsinline=1&rel=0",watch:"https://youtu.be/wjTlUr4AwFw"},
  karobar2:{label:"Karobar Discovery Ep.2 — Photocopy Shop",embed:"https://www.youtube-nocookie.com/embed/TPxIYygTIVc?autoplay=1&rel=0"}
 };
 function streamFor(item){
@@ -369,7 +369,7 @@ function streamFor(item){
 function playStream(key){
  const st=STREAMS[key];if(!st)return;
  $("mainPlayer").src=st.embed;
- $("playerNote").textContent="▶ Now playing: "+st.label+" (official/free source).";
+ $("playerNote").innerHTML="▶ Now playing: "+st.label+" (official/free source)."+(st.watch?' If the player does not start, <a href="'+st.watch+'" target="_blank" rel="noopener">open on YouTube ↗</a>.':"");
  document.querySelectorAll("[data-stream]").forEach(b=>b.classList.toggle("active",b.dataset.stream===key));
  document.getElementById("watch").scrollIntoView({behavior:"smooth"});
  toast("▶ Playing: "+st.label);
