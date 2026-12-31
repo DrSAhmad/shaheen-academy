@@ -23,7 +23,10 @@ th,td{padding:12px;border-bottom:1px solid #ffffff22;text-align:left;vertical-al
 .goal.on{background:#f5b301;color:#111}
 .bar{background:#ffffff22;border-radius:999px;height:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f5b301;transition:.3s}
 footer{color:#cfe8dc}input[type=search]{width:100%;padding:13px;border-radius:12px;border:0;font-size:16px}
-@media(max-width:640px){.hero{padding:22px}th,td{padding:9px}}
+.git-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.git-flow div{background:#fff;color:#123;border-radius:14px;padding:14px;text-align:center;font-weight:900}.git-flow span{display:block;color:#7a5b00;font-size:13px;letter-spacing:.08em}
+.cmd{font-family:ui-monospace,Consolas,monospace;background:#041b14;color:#8ff5c8;border:1px solid #f5b30166;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.copy-btn{background:#f5b301;color:#111;border:0;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer}
+@media(max-width:640px){.hero{padding:22px}th,td{padding:9px}.git-flow{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header><div class="logo">Shaheen <span>GitHub Learning</span></div>
 <nav><a class="gold" href="https://cal.com/saghir-ahmad-diokko">Book Free Assessment</a>
@@ -39,6 +42,7 @@ footer{color:#cfe8dc}input[type=search]{width:100%;padding:13px;border-radius:12
 <a class="btn" href="#repos">See the 5 Repositories</a>
 <a class="btn btn2" href="#plan">Start the 90-Day Plan</a>
 <a class="btn btn2" href="#ai-path">Practical AI Engineering Path</a>
+<a class="btn btn2" href="#git-map">Git Commands Map</a>
 <p><strong>Honest promise:</strong> a clear study route and finished portfolio work. No job, internship, income or admission guarantee — employers decide, and eligibility rules always apply.</p></div>
 
 <section><h2>What is your goal today?</h2><p>Tap one. The matching repository lights up below.</p>
@@ -65,6 +69,31 @@ footer{color:#cfe8dc}input[type=search]{width:100%;padding:13px;border-radius:12
 </div>
 <p id="pathNone" hidden>No repository in this path matches your search.</p>
 <p class="note"><strong>Honest notes:</strong> this order is a suggested path, not a guarantee of a job, internship or income — finished, explainable projects and careful applications matter more than collected links. Some companion books are paid even where code or summaries are public, and some projects need API keys or paid compute, so check costs before running anything. Check each repository's licence before reusing code. Students under 18 should involve a parent or guardian, and never share passwords or API keys.</p></section>
+
+<section id="git-map"><h2>Git Commands Map — Folder to GitHub</h2>
+<p>Git is your project time machine. Work moves through four places: your <strong>folder</strong>, the <strong>staging area</strong> (changes chosen for the next snapshot), your local <strong>history</strong> of commits, and <strong>GitHub</strong>. Learn the movement, not only the words.</p>
+<div class="git-flow" aria-label="Git workflow from folder to GitHub"><div><span>STEP A</span>Folder</div><div><span>STEP B</span>Staging</div><div><span>STEP C</span>History</div><div><span>STEP D</span>GitHub</div></div>
+<p><input type="search" id="gq" placeholder="Search Git commands… e.g. branch, undo, upload, download" oninput="filterGit()" aria-label="Search Git commands"></p>
+<p id="gitCopied" aria-live="polite"></p>
+<div class="grid" id="gitGrid">
+<article class="card git-card"><span class="tag">SET UP ONCE</span><h3>git config</h3><p class="cmd">git config --global user.name "Your Name"</p><p>Tell Git who is making commits. Set your name and email once on each computer.</p><button class="copy-btn" data-cmd='git config --global user.name "Your Name"' onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">FOLDER → HISTORY</span><h3>git init</h3><p class="cmd">git init</p><p>Turn the current folder into a Git repository so Git can track its history.</p><button class="copy-btn" data-cmd="git init" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">GITHUB → FOLDER</span><h3>git clone</h3><p class="cmd">git clone &lt;repository-url&gt;</p><p>Download a repository and its history to your computer.</p><button class="copy-btn" data-cmd="git clone <repository-url>" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">CHECK</span><h3>git status</h3><p class="cmd">git status</p><p>See changed, staged and untracked files. Run this before and after important steps.</p><button class="copy-btn" data-cmd="git status" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">FOLDER → STAGING</span><h3>git add</h3><p class="cmd">git add .</p><p>Choose changes for the next snapshot. Prefer naming files when you do not want everything included.</p><button class="copy-btn" data-cmd="git add ." onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">STAGING → HISTORY</span><h3>git commit</h3><p class="cmd">git commit -m "Describe the change"</p><p>Save staged changes as a snapshot in your local history with a clear message.</p><button class="copy-btn" data-cmd='git commit -m "Describe the change"' onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">HISTORY</span><h3>git log</h3><p class="cmd">git log --oneline</p><p>List past commits, newest first, in a short readable form.</p><button class="copy-btn" data-cmd="git log --oneline" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">CONNECT</span><h3>git remote</h3><p class="cmd">git remote add origin &lt;repository-url&gt;</p><p>Connect your local repository to a remote repository, commonly named <strong>origin</strong> on GitHub.</p><button class="copy-btn" data-cmd="git remote add origin <repository-url>" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">HISTORY → GITHUB</span><h3>git push</h3><p class="cmd">git push -u origin main</p><p>Send commits from your current branch to GitHub. Push sends branch commits, not loose unsaved files.</p><button class="copy-btn" data-cmd="git push -u origin main" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">GITHUB → FOLDER</span><h3>git pull</h3><p class="cmd">git pull</p><p>Fetch new remote work and integrate it into your current branch by merging or rebasing, according to your settings.</p><button class="copy-btn" data-cmd="git pull" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">BRANCH</span><h3>git branch</h3><p class="cmd">git branch feature-name</p><p>Create a separate line of work. Creating a branch does <strong>not</strong> switch you onto it.</p><button class="copy-btn" data-cmd="git branch feature-name" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">BRANCH</span><h3>git switch</h3><p class="cmd">git switch feature-name</p><p>Move onto an existing branch. Use <strong>git switch -c feature-name</strong> to create and switch in one step.</p><button class="copy-btn" data-cmd="git switch feature-name" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">JOIN WORK</span><h3>git merge</h3><p class="cmd">git merge feature-name</p><p>Bring another branch's commits into the branch you are currently on. Switch to the receiving branch first.</p><button class="copy-btn" data-cmd="git merge feature-name" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">REVIEW</span><h3>git diff</h3><p class="cmd">git diff</p><p>Read the exact lines you changed before staging or committing them.</p><button class="copy-btn" data-cmd="git diff" onclick="copyGit(this)">Copy command</button></article>
+<article class="card git-card"><span class="tag">UNDO CAREFULLY</span><h3>git restore</h3><p class="cmd">git restore &lt;file&gt;</p><p>Discard unstaged changes in a file and return it to the last committed version. This can lose work, so check <strong>git diff</strong> first.</p><button class="copy-btn" data-cmd="git restore <file>" onclick="copyGit(this)">Copy command</button></article>
+</div>
+<p id="gitNone" hidden>No Git command matches your search.</p>
+<p class="note"><strong>Daily rhythm:</strong> pull → switch to a branch → edit → status → diff → add → commit → push. Never commit passwords, API keys or private files. Git skill supports learning and portfolio work; it does not guarantee a job or income.</p></section>
 
 <section id="plan"><h2>90-Day Shaheen Plan</h2>
 <table><tr><th>Days</th><th>Focus</th><th>Finish line</th></tr>
@@ -118,6 +147,13 @@ function filter(){render();}render();
 function filterPath(){const q=document.getElementById('pq').value.toLowerCase();let shown=0;
 document.querySelectorAll('.path-card').forEach(c=>{const hit=c.textContent.toLowerCase().includes(q);c.style.display=hit?'':'none';if(hit)shown++;});
 document.getElementById('pathNone').hidden=shown>0;}
+
+function filterGit(){const q=document.getElementById('gq').value.toLowerCase();let shown=0;
+document.querySelectorAll('.git-card').forEach(c=>{const hit=c.textContent.toLowerCase().includes(q);c.style.display=hit?'':'none';if(hit)shown++;});
+document.getElementById('gitNone').hidden=shown>0;}
+function copyGit(btn){const cmd=btn.dataset.cmd;const msg=document.getElementById('gitCopied');
+if(navigator.clipboard){navigator.clipboard.writeText(cmd).then(()=>msg.textContent='Copied: '+cmd).catch(()=>msg.textContent=cmd);}
+else{msg.textContent=cmd;}}
 
 const steps=["Days 1–30: 8 AI lessons finished, labs run, notes written",
 "Day 30: one small notebook I can explain aloud",
