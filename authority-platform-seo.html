@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Authority Platform SEO — Safe Growth for Teachers and Creators</title>
+<meta name="description" content="An honest guide to earning discovery on LinkedIn, YouTube, Medium, Quora and Reddit without spam, bought links, or ranking promises." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#eef3f1; --surface:#ffffff; --surface2:#e3ede9; --ink:#10201c; --muted:#4b6059;
+    --line:#c9d8d2; --brand:#0b6e5d; --brand-ink:#ffffff; --brand-soft:#d7ece5;
+    --navy:#122e3a; --amber:#9a5b00; --amber-bg:#fdf0d5; --red:#9c2b2e; --red-bg:#fbe7e7;
+    --green-bg:#e0f0e8; --shadow:0 10px 30px rgba(16,48,40,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1714; --surface:#15241f; --surface2:#1b2f28; --ink:#e8f2ee; --muted:#a7beb5;
+      --line:#2b443a; --brand:#2fbf9f; --brand-ink:#06231b; --brand-soft:#173d33;
+      --navy:#0e222b; --amber:#f2c063; --amber-bg:#3a2c10; --red:#ff9d9d; --red-bg:#3d1b1d;
+      --green-bg:#16382b; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16.5px}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0}
+  a{color:var(--brand);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  section{padding:44px 0 8px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:42rem}
+  .small{font-size:.92rem;color:var(--muted)}
+
+  /* Hero */
+  .hero{background:var(--navy);color:#eef7f3;padding:48px 0 40px}
+  .hero .wrap{display:grid;gap:28px}
+  @media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+  .hero h1 .accent{color:#5fd8bc}
+  .hero p{color:#c6ddd4;max-width:36rem;font-size:1.08rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+  .btn-primary{background:#2fbf9f;color:#06231b}
+  .btn-primary:hover{background:#5fd8bc}
+  .btn-ghost{background:transparent;color:#eef7f3;border-color:#4a7183}
+  .btn-ghost:hover{border-color:#5fd8bc}
+  .btn-brand{background:var(--brand);color:var(--brand-ink)}
+  .honest{margin-top:22px;background:rgba(255,255,255,.07);border:1px solid #33586a;border-radius:14px;padding:14px 16px;font-size:.95rem;color:#dcefe7;max-width:36rem}
+  .honest strong{color:#fff}
+  .diagram{background:rgba(255,255,255,.05);border:1px solid #33586a;border-radius:var(--radius);padding:18px}
+  .diagram figcaption{font-size:.9rem;color:#a9c8bc;text-align:center;margin-top:10px}
+  .diagram svg{width:100%;height:auto;display:block}
+
+  /* Nav chips */
+  .toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .toc .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  @media(max-width:700px){.toc{position:static}}
+  .toc a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+  .toc a:hover{border-color:var(--brand);color:var(--brand)}
+
+  h2{font-size:clamp(1.55rem,4vw,2.1rem);font-weight:800;margin-bottom:10px}
+  h3{font-size:1.15rem;font-weight:700}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .grid2{display:grid;gap:16px}
+  @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+  ul.tight{margin:10px 0 0;padding-left:1.2rem}
+  ul.tight li{margin:7px 0}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+  .tag-safe{background:var(--green-bg);color:var(--brand)}
+  .tag-risk{background:var(--red-bg);color:var(--red)}
+  .tag-warn{background:var(--amber-bg);color:var(--amber)}
+
+  .verdict{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:760px){.verdict{grid-template-columns:1fr 1fr}}
+  .verdict .card{box-shadow:none}
+  .verdict .safe{border-top:6px solid var(--brand)}
+  .verdict .risky{border-top:6px solid var(--red)}
+
+  .policy{margin-top:18px;display:grid;gap:16px}
+  @media(min-width:860px){.policy{grid-template-columns:repeat(3,1fr)}}
+  .policy .card{box-shadow:none}
+  .policy .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--brand);line-height:1}
+  blockquote{margin:18px 0 0;padding:16px 18px;background:var(--surface2);border-radius:14px;font-style:italic}
+  blockquote footer{font-style:normal;font-size:.9rem;color:var(--muted);margin-top:8px}
+
+  /* Search + filters */
+  .tools{display:grid;gap:12px;margin:18px 0}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap}
+  .searchrow input[type="search"]{flex:1 1 240px;min-height:48px;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
+  .searchrow input[type="search"]:focus{border-color:var(--brand);outline:none}
+  .btn-clear{background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;min-height:48px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{min-height:40px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit;font-size:.95rem}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  #resultCount{font-size:.92rem;color:var(--muted);margin:0}
+
+  /* Platform cards */
+  .platforms{display:grid;gap:16px}
+  @media(min-width:760px){.platforms{grid-template-columns:1fr 1fr}}
+  .platform{box-shadow:none;display:flex;flex-direction:column;gap:10px}
+  .platform header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .platform h3{font-size:1.35rem}
+  .platform .role{color:var(--muted);margin:0}
+  .platform dl{margin:0;display:grid;gap:8px}
+  .platform dt{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .platform dd{margin:0}
+  .platform .first{background:var(--brand-soft);border-radius:12px;padding:12px 14px;margin-top:auto}
+  .platform .first strong{display:block;margin-bottom:2px}
+  .hidden{display:none!important}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+
+  /* Example flow */
+  .flow{display:grid;gap:12px;margin-top:18px}
+  @media(min-width:700px){.flow{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+  .flow .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+  .flow .step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;margin-bottom:10px}
+
+  /* 30-day plan tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
+  .tab{min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#eef7f3}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}}
+  .week h3{margin-bottom:4px}
+  .week ol{margin:12px 0 0;padding-left:1.3rem}
+  .week li{margin:9px 0}
+  .week .goal{background:var(--amber-bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px}
+  .cadence{margin-top:16px}
+
+  /* Checklist */
+  .progresswrap{margin:16px 0}
+  .progressbar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progressbar>div{height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .3s ease}
+  #progressText{font-weight:700;margin:8px 0 2px}
+  .checklist{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:760px){.checklist{grid-template-columns:1fr 1fr}}
+  .check{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:52px}
+  .check input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--brand);cursor:pointer}
+  .check span{flex:1}
+  .check.done{border-color:var(--brand);background:var(--green-bg)}
+  .check.done span{text-decoration:line-through;text-decoration-thickness:1px}
+  .check-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+  /* Scorecard */
+  .scorecard{background:var(--navy);color:#e6f2ec;border-radius:var(--radius);padding:22px;margin-top:18px}
+  .scorecard h3{color:#fff}
+  .scorecard ul{margin:10px 0 0;padding-left:1.2rem}
+  .scorecard li{margin:6px 0}
+  .scorecard .btn{margin-top:16px}
+  #copyMsg{margin:10px 0 0;font-weight:600;color:#5fd8bc;min-height:1.4em}
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:outside}
+  details p{margin:0 0 14px;color:var(--muted)}
+
+  .cta{background:var(--brand-soft);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:28px 22px;margin:44px 0 12px;text-align:left}
+  @media(min-width:760px){.cta{padding:36px}}
+  .cta h2{margin-bottom:8px}
+  footer.page{padding:26px 0 44px;color:var(--muted);font-size:.92rem}
+  footer.page .wrap{border-top:1px solid var(--line);padding-top:20px}
+
+  @media print{
+    .toc,.hero-cta,.tools,.tabs,.check-actions,.scorecard .btn{display:none!important}
+    body{background:#fff;color:#000}
+    .card,.platform,.flow .step{box-shadow:none;break-inside:avoid}
+    section{padding:20px 0 4px}
+    .hidden{display:block!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Authority Platform SEO<br><span class="accent">Safe growth for teachers &amp; creators</span></h1>
+      <p>Publish genuinely useful work where your students already spend time — LinkedIn, YouTube, Medium, Quora, Reddit — and let each piece earn its way back to a home base you own. No rented reputations, no spam, no shortcuts.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://drsahmad.github.io/shaheen-academy/maths-physics-diagnostic.html">Try the free Maths–Physics Diagnostic</a>
+        <a class="btn btn-ghost" href="#plan">See the 30-day plan</a>
+      </div>
+      <p class="honest"><strong>The honest part first:</strong> this approach can build discovery and trust over time. It does <strong>not</strong> guarantee Google rankings, traffic, enquiries, or sales — nobody can promise those, and anyone who does is selling you a risk.</p>
+    </div>
+    <figure class="diagram" aria-label="Diagram: platforms around your own website">
+      <svg viewBox="0 0 420 320" role="img" aria-labelledby="diagTitle diagDesc">
+        <title id="diagTitle">Your website at the centre, platforms around it</title>
+        <desc id="diagDesc">LinkedIn, YouTube, Medium, Quora and Reddit each point gently toward your own website, which holds the diagnostic and classes.</desc>
+        <g stroke="#3d6b5e" stroke-width="2" stroke-dasharray="5 5">
+          <line x1="210" y1="160" x2="70" y2="55"/><line x1="210" y1="160" x2="210" y2="38"/>
+          <line x1="210" y1="160" x2="350" y2="55"/><line x1="210" y1="160" x2="70" y2="265"/>
+          <line x1="210" y1="160" x2="350" y2="265"/>
+        </g>
+        <g font-family="Public Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+          <g><rect x="12" y="32" width="116" height="46" rx="23" fill="#1b4256"/><text x="70" y="61" fill="#eef7f3">LinkedIn</text></g>
+          <g><rect x="152" y="15" width="116" height="46" rx="23" fill="#1b4256"/><text x="210" y="44" fill="#eef7f3">YouTube</text></g>
+          <g><rect x="292" y="32" width="116" height="46" rx="23" fill="#1b4256"/><text x="350" y="61" fill="#eef7f3">Medium</text></g>
+          <g><rect x="12" y="242" width="116" height="46" rx="23" fill="#1b4256"/><text x="70" y="271" fill="#eef7f3">Quora</text></g>
+          <g><rect x="292" y="242" width="116" height="46" rx="23" fill="#1b4256"/><text x="350" y="271" fill="#eef7f3">Reddit</text></g>
+          <g><circle cx="210" cy="160" r="62" fill="#2fbf9f"/>
+             <text x="210" y="150" fill="#06231b" font-size="16">Your website</text>
+             <text x="210" y="172" fill="#06231b" font-size="11" font-weight="600">diagnostic · classes</text></g>
+        </g>
+      </svg>
+      <figcaption>Platforms are borrowed rooms. Your website is the house. Every post should be worth reading even if nobody clicks.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#verdict">Safe vs risky</a>
+    <a href="#policy">Google policy</a>
+    <a href="#platforms">Platform matrix</a>
+    <a href="#example">One idea, five ways</a>
+    <a href="#plan">30-day plan</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#measure">Measure</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="verdict">
+    <h2>The short verdict</h2>
+    <p class="lede">Old-style “parasite SEO” meant planting keyword pages on someone else’s strong domain purely to borrow its ranking power. Google now targets that directly. The safe version is simpler and slower: be a real expert, in public, in the right rooms.</p>
+    <div class="verdict">
+      <div class="card safe">
+        <span class="tag tag-safe">SAFE &amp; WORTH DOING</span>
+        <h3 style="margin-top:10px">Earn attention honestly</h3>
+        <ul class="tight">
+          <li>Original teaching, answers and articles under your real name and identity.</li>
+          <li>Content made for that platform’s readers first — link second, and only where it genuinely helps.</li>
+          <li>One clear home base (your own site) holding the diagnostic, classes and contact route.</li>
+          <li>Disclosure whenever something is paid, sponsored or an affiliate link.</li>
+          <li>Steady cadence you can keep for months, measured by enquiries — not vanity views.</li>
+        </ul>
+      </div>
+      <div class="card risky">
+        <span class="tag tag-risk">RISKY — AVOID</span>
+        <h3 style="margin-top:10px">Renting someone else’s reputation</h3>
+        <ul class="tight">
+          <li>Buying placements, backlinks or “guest post packages” on unrelated strong sites.</li>
+          <li>Posting the same keyword article, lightly spun, across many platforms.</li>
+          <li>Scaled, thin pages made mainly to manipulate rankings rather than help readers.</li>
+          <li>Hidden paid links, fake reviews, or self-promotion that breaks a community’s rules.</li>
+          <li>Any promise of a ranking, traffic level or sales figure. There is no such guarantee.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">Renaming a tactic does not make it safe. What matters is the intent and the value: would this post still deserve to exist if the link were removed? If yes, you are probably on the right side of the line.</p>
+  </section>
+
+  <section id="policy">
+    <h2>What Google actually says</h2>
+    <p class="lede">Three ideas explain almost everything. They come from Google’s own spam policies, summarised here in plain words.</p>
+    <div class="policy">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Site reputation abuse</h3>
+        <p>Publishing third-party pages on a host site mainly to exploit the ranking signals that host has already earned is a policy violation. Google clarified in November 2024 that this applies regardless of whether the host had some involvement or oversight.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Third-party content is not banned</h3>
+        <p>Guest columns, opinion pieces, forum posts and other people’s content are normal parts of the web. Having third-party content alone is not a violation — it becomes one when the purpose is to abuse rankings by borrowing the host’s signals.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Scaled content abuse</h3>
+        <p>Generating many pages whose primary purpose is manipulating rankings, rather than helping users, is also spam in Google’s eyes — however the pages were produced. Volume is not a strategy; usefulness is.</p>
+      </div>
+    </div>
+    <blockquote>
+      “Site reputation abuse is the practice of publishing third-party pages on a site in an attempt to abuse search rankings by taking advantage of the host site's ranking signals.”
+      <footer>— Google Search Central, <a href="https://developers.google.com/search/blog/2024/11/site-reputation-abuse">Updating our site reputation abuse policy</a> (19 Nov 2024). Read the original before acting on any summary, including this one.</footer>
+    </blockquote>
+    <p style="margin-top:16px"><span class="tag tag-warn">LINK REALITY</span></p>
+    <p>Many platform links are marked <code>nofollow</code> or <code>ugc</code>, or are controlled entirely by the platform — so their direct ranking value may be small or none. Treat platform work as discovery, trust and referral traffic. If a post brings one real student enquiry, it has done more than a thousand empty impressions.</p>
+  </section>
+
+  <section id="platforms">
+    <h2>Platform matrix</h2>
+    <p class="lede">Six places, six different jobs. Search or filter to find where a piece of content belongs.</p>
+
+    <div class="tools">
+      <div class="searchrow">
+        <input type="search" id="platformSearch" placeholder="Search platforms — try “video”, “parents”, “answers”…" aria-label="Search platforms">
+        <button type="button" class="btn-clear" id="clearSearch">Clear</button>
+      </div>
+      <div class="chips" role="group" aria-label="Filter platforms by type">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="teaching" aria-pressed="false">Teaching</button>
+        <button type="button" class="chip" data-filter="writing" aria-pressed="false">Writing</button>
+        <button type="button" class="chip" data-filter="video" aria-pressed="false">Video</button>
+        <button type="button" class="chip" data-filter="community" aria-pressed="false">Community</button>
+        <button type="button" class="chip" data-filter="home" aria-pressed="false">Home base</button>
+      </div>
+      <p id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="platforms" id="platformGrid">
+      <article class="card platform" data-type="teaching writing" data-search="linkedin professional parents teachers diagnostic profile posts career credibility">
+        <header><h3>LinkedIn</h3><span class="tag tag-safe">START HERE</span></header>
+        <p class="role">Professional credibility with parents, teachers and adult learners.</p>
+        <dl>
+          <dt>Best content</dt><dd>Short teaching insights, study-method posts, diagnostic invitations, book and course notes.</dd>
+          <dt>Link reality</dt><dd>Links are allowed but reach can dip; put value in the post itself, link where it helps.</dd>
+          <dt>Watch out</dt><dd>Empty self-promotion. Teach something specific in every post.</dd>
+          <dt>Cadence</dt><dd>2 posts a week you can sustain.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Complete your profile as a teacher, then post one concrete tip: “The algebra mistake that costs Matric students marks.”</p>
+      </article>
+
+      <article class="card platform" data-type="teaching video" data-search="youtube video shorts lessons teaching demonstrations search discovery">
+        <header><h3>YouTube</h3><span class="tag tag-safe">START HERE</span></header>
+        <p class="role">Searchable lessons that keep working while you sleep.</p>
+        <dl>
+          <dt>Best content</dt><dd>Short worked examples, concept explainers, study routines, book lessons.</dd>
+          <dt>Link reality</dt><dd>Description links are fine; most value is watch time, trust and referrals.</dd>
+          <dt>Watch out</dt><dd>Reused or copied material, misleading titles, guaranteed-result claims.</dd>
+          <dt>Cadence</dt><dd>1 short a week, 1 longer lesson a month.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Film one 60-second worked example on your phone. Clear audio beats fancy editing.</p>
+      </article>
+
+      <article class="card platform" data-type="writing teaching" data-search="medium articles essays education psychology writing long form">
+        <header><h3>Medium</h3><span class="tag tag-safe">GOOD FIT</span></header>
+        <p class="role">Longer original articles on education, psychology and learning.</p>
+        <dl>
+          <dt>Best content</dt><dd>Essays a parent or student would save: revision systems, exam anxiety, AI for learning.</dd>
+          <dt>Link reality</dt><dd>Contextual links allowed; canonical settings matter if you also publish on your site.</dd>
+          <dt>Watch out</dt><dd>Duplicate posting the identical article everywhere; thin SEO pieces.</dd>
+          <dt>Cadence</dt><dd>1 article every 1–2 weeks.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Turn one LinkedIn post that did well into a fuller article with a checklist.</p>
+      </article>
+
+      <article class="card platform" data-type="community teaching writing" data-search="quora answers questions maths statistics study help parents">
+        <header><h3>Quora</h3><span class="tag tag-safe">GOOD FIT</span></header>
+        <p class="role">Answering real questions from students and parents.</p>
+        <dl>
+          <dt>Best content</dt><dd>Direct, complete answers on Maths, Statistics, study skills and psychology.</dd>
+          <dt>Link reality</dt><dd>Link only when it directly extends the answer; most answers need no link at all.</dd>
+          <dt>Watch out</dt><dd>Copy-paste answers, link dropping, answering only to promote.</dd>
+          <dt>Cadence</dt><dd>2 quality answers a week.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Answer one question fully, with a worked example, and no link. Earn the profile first.</p>
+      </article>
+
+      <article class="card platform" data-type="community" data-search="reddit community discussion forums strict rules self promotion">
+        <header><h3>Reddit</h3><span class="tag tag-warn">USE WITH CARE</span></header>
+        <p class="role">Genuine participation in relevant communities — nothing more.</p>
+        <dl>
+          <dt>Best content</dt><dd>Helpful comments, honest experience, resources shared when asked.</dd>
+          <dt>Link reality</dt><dd>Many communities restrict or remove self-promotional links; bans are common and final.</dd>
+          <dt>Watch out</dt><dd>Each subreddit has its own rules. Read them before posting anything.</dd>
+          <dt>Cadence</dt><dd>Participate first; share your own work rarely, if the rules allow it.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Spend two weeks only answering questions. If a community never welcomes links, respect that.</p>
+      </article>
+
+      <article class="card platform" data-type="home teaching writing" data-search="own website home base diagnostic classes booking seo internal links">
+        <header><h3>Your own website</h3><span class="tag tag-safe">THE ASSET</span></header>
+        <p class="role">The one place you control: diagnostic, classes, books, contact.</p>
+        <dl>
+          <dt>Best content</dt><dd>A clear diagnostic page, subject pages, past-paper help, honest FAQs.</dd>
+          <dt>Link reality</dt><dd>Internal links between your own pages are fully in your hands — use them well.</dd>
+          <dt>Watch out</dt><dd>Neglecting it while chasing platforms. Platforms change rules; your site stays.</dd>
+          <dt>Cadence</dt><dd>Improve one page a week.</dd>
+        </dl>
+        <p class="first"><strong>First step</strong>Make the diagnostic page answer: who it is for, what happens, what it costs after, and how a parent approves for under-18s.</p>
+      </article>
+    </div>
+    <p class="card empty hidden" id="noResults">No platform matches that search. Try “teaching”, “video” or clear the filter.</p>
+  </section>
+
+  <section id="example">
+    <h2>One idea, five original pieces</h2>
+    <p class="lede">Repurposing is not duplicating. Take one real teaching insight and reshape it for each room, in that room’s language.</p>
+    <p><strong>Example idea:</strong> “Students don’t fail algebra because it’s hard — they fail because one sign error early on quietly poisons every line after it.”</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><h3>LinkedIn post</h3><p>A parent-facing story: the sign-error pattern, and the 30-second check that catches it. Soft invitation to the free diagnostic at the end.</p></div>
+      <div class="step"><span class="n">2</span><h3>YouTube short</h3><p>Solve one equation twice — once with the classic error, once with the check. Show, don’t tell.</p></div>
+      <div class="step"><span class="n">3</span><h3>Medium article</h3><p>The fuller method: an error log, weekly proof, and how to mark your own work strictly.</p></div>
+      <div class="step"><span class="n">4</span><h3>Quora answer</h3><p>Answer “Why do I keep losing marks in algebra?” completely, with the worked example. Link only if it truly adds more.</p></div>
+      <div class="step"><span class="n">5</span><h3>Your own site</h3><p>Add the sign-check to a subject FAQ or diagnostic support page, so every platform piece points to a page that itself teaches.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Same expertise, five original pieces, one destination. That is the whole method — and it is why it survives algorithm changes.</p>
+  </section>
+
+  <section id="plan">
+    <h2>The 30-day starter plan</h2>
+    <p class="lede">Both tracks together: authority platforms <em>and</em> your own site. About 3–4 focused hours a week. Pick a week to see its tasks.</p>
+
+    <div class="tabs" role="tablist" aria-label="30-day plan by week">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-week="1">Week 1 · Foundations</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-week="2">Week 2 · First pieces</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-week="3">Week 3 · Depth</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-week="4">Week 4 · Review</button>
+    </div>
+
+    <div class="card week" data-week-panel="1">
+      <h3>Week 1 — Foundations</h3>
+      <p class="small">Goal: one clear destination and profiles that say who you are.</p>
+      <ol>
+        <li><strong>Own site:</strong> read your diagnostic page as a parent would. Fix anything unclear — who it’s for, what happens next, parent approval for under-18s, no result guarantees.</li>
+        <li><strong>LinkedIn &amp; YouTube:</strong> complete profiles with your real teaching identity, subjects and a link to the diagnostic.</li>
+        <li><strong>Medium &amp; Quora:</strong> set up profiles; follow topics your students actually ask about.</li>
+        <li><strong>Idea bank:</strong> list 12 real student mistakes or questions from your teaching. That is a month of content.</li>
+      </ol>
+      <p class="goal"><strong>Week 1 done when:</strong> a stranger can land on any profile and know in 10 seconds who you teach and where to start.</p>
+    </div>
+
+    <div class="card week hidden" data-week-panel="2">
+      <h3>Week 2 — First pieces</h3>
+      <p class="small">Goal: publish small, original, and finished — not perfect.</p>
+      <ol>
+        <li><strong>LinkedIn:</strong> 2 teaching posts from the idea bank, each ending with a soft diagnostic invitation.</li>
+        <li><strong>YouTube:</strong> 1 short worked example, filmed simply, titled the way a student would search.</li>
+        <li><strong>Quora:</strong> 2 complete answers, no links yet — earn trust first.</li>
+        <li><strong>Own site:</strong> add internal links from related pages to the diagnostic page.</li>
+      </ol>
+      <p class="goal"><strong>Week 2 done when:</strong> five original pieces are live and each would still help a reader who never clicks.</p>
+    </div>
+
+    <div class="card week hidden" data-week-panel="3">
+      <h3>Week 3 — Depth</h3>
+      <p class="small">Goal: one substantial piece that can be referenced for months.</p>
+      <ol>
+        <li><strong>Medium:</strong> expand your best-performing post into a full article with a checklist or error-log template.</li>
+        <li><strong>LinkedIn:</strong> 2 posts — one teaching tip, one honest reflection on learning or exam pressure.</li>
+        <li><strong>YouTube:</strong> 1 short answering a question someone actually asked you.</li>
+        <li><strong>Reddit (optional):</strong> participate helpfully in one relevant community. No links unless rules clearly allow.</li>
+        <li><strong>Own site:</strong> improve one subject page — clearer headings, one FAQ added from a real question.</li>
+      </ol>
+      <p class="goal"><strong>Week 3 done when:</strong> you have one “pillar” article and a week of replies to real people, not just broadcasts.</p>
+    </div>
+
+    <div class="card week hidden" data-week-panel="4">
+      <h3>Week 4 — Review and repeat</h3>
+      <p class="small">Goal: learn from evidence, then set month two.</p>
+      <ol>
+        <li><strong>Count what matters:</strong> diagnostic starts, enquiries, bookings, thoughtful replies and saves — per platform.</li>
+        <li><strong>Double down:</strong> note which topic earned real responses; plan two follow-ups on it.</li>
+        <li><strong>Retire kindly:</strong> drop any format that took hours and helped nobody. Keep the cadence sustainable.</li>
+        <li><strong>Own site:</strong> check the diagnostic page on your phone, start to finish, as a parent would.</li>
+        <li><strong>Month two:</strong> repeat the weekly rhythm — 2 LinkedIn, 1 short, 2 answers, 1 article a fortnight.</li>
+      </ol>
+      <p class="goal"><strong>Week 4 done when:</strong> you can say, with numbers, which platform brought real enquiries — and which only brought views.</p>
+    </div>
+
+    <p class="cadence small">Weekly rhythm after day 30: <strong>2 LinkedIn posts · 1 YouTube short · 2 Quora answers · 1 Medium article a fortnight · 1 own-site improvement.</strong> Slow, original, repeatable beats a burst of spam every time.</p>
+  </section>
+
+  <section id="checklist">
+    <h2>Before you publish — checklist</h2>
+    <p class="lede">Run every piece through this. Tick items off as you check them.</p>
+    <div class="progresswrap">
+      <div class="progressbar" aria-hidden="true"><div id="progressBar"></div></div>
+      <p id="progressText" aria-live="polite">0 of 10 checked</p>
+      <p class="small">Ticks stay for this visit only.</p>
+    </div>
+    <div class="checklist" id="checklistItems">
+      <label class="check"><input type="checkbox"><span><strong>Original:</strong> written or filmed by me, for this platform — not copied or spun from elsewhere.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Useful without the link:</strong> a reader who never clicks still learns something real.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Real identity:</strong> my name, subjects and experience are stated honestly.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Right room:</strong> this fits the platform’s audience and its written rules.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>One soft CTA:</strong> at most one invitation, relevant to the content — not a sales block.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Disclosure:</strong> anything paid, sponsored or affiliate is labelled clearly.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>No guarantees:</strong> no promised grades, rankings, traffic or income anywhere in the piece.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Worked example checked:</strong> every number, answer and claim verified before posting.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Safeguarding:</strong> no student’s private details, marks or photos without proper consent.</span></label>
+      <label class="check"><input type="checkbox"><span><strong>Destination works:</strong> I opened the linked page on my phone and it loads and makes sense.</span></label>
+    </div>
+    <div class="check-actions">
+      <button type="button" class="btn-clear" id="resetChecklist">Reset checklist</button>
+      <span class="small" id="checklistMsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section id="measure">
+    <h2>Measure enquiries, not applause</h2>
+    <p class="lede">Views feel good and prove little. Once a week, write down five numbers. After a month, the pattern tells you where your students actually come from.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card" style="box-shadow:none">
+        <h3>Count these</h3>
+        <ul class="tight">
+          <li>Diagnostic starts and completions</li>
+          <li>Enquiries and booked calls, and which platform sent them</li>
+          <li>Thoughtful replies, saves and shares from parents/students</li>
+          <li>Questions people ask you — next month’s content</li>
+        </ul>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3>Don’t chase these</h3>
+        <ul class="tight">
+          <li>Raw impressions with no replies</li>
+          <li>Follower counts from unrelated audiences</li>
+          <li>“Domain authority” scores on sites offering placements</li>
+          <li>Any metric someone offers to sell you</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="scorecard">
+      <h3>Weekly scorecard — copy and keep</h3>
+      <ul>
+        <li>Week of: ____</li>
+        <li>Published: LinkedIn __ · YouTube __ · Medium __ · Quora __ · Own site __</li>
+        <li>Diagnostic starts: __ · Enquiries: __ · Bookings: __</li>
+        <li>Best response (topic + platform): ____</li>
+        <li>One thing to repeat next week: ____ · One thing to drop: ____</li>
+      </ul>
+      <button type="button" class="btn btn-primary" id="copyScorecard">Copy scorecard</button>
+      <p id="copyMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Honest answers</h2>
+
+    <details>
+      <summary>Will this get me to page one on Google?</summary>
+      <p>Nobody can promise that — not this guide, not an agency, not a video. Platform posts mainly build discovery, trust and referral visits. Your own site’s pages can earn search visibility over time by being genuinely the best answer to a real question, but rankings are never guaranteed and can change with any update.</p>
+    </details>
+    <details>
+      <summary>Is posting on Medium or Quora “parasite SEO”?</summary>
+      <p>Not when you publish original, useful work under your own identity for that platform’s readers. It crosses the line when content is planted mainly to borrow a host’s ranking signals — bought placements, spun duplicates, thin keyword pages. Intent and value are the difference, and Google’s policy is written exactly that way.</p>
+    </details>
+    <details>
+      <summary>Do the links even count for SEO?</summary>
+      <p>Often they are marked nofollow or ugc, so direct ranking value may be small or none. That is fine. The real returns are a parent who trusts you enough to start the diagnostic, and a student who returns to your lessons. Treat any search benefit as a bonus, never the plan.</p>
+    </details>
+    <details>
+      <summary>How long before it works?</summary>
+      <p>Expect weeks of quiet publishing before patterns appear, and judge at day 30 by enquiries and replies, not views. Teachers have an advantage here: one specific, well-taught idea outperforms a month of generic “tips” content.</p>
+    </details>
+    <details>
+      <summary>What if a platform removes my post?</summary>
+      <p>Read the rule it cites, adjust, and move on — do not repost the same thing or open a new account to evade it. Removal is usually about self-promotion limits, especially on Reddit. Your own website remains the place nobody can take away, which is why it stays at the centre.</p>
+    </details>
+    <details>
+      <summary>Can I pay someone to do this for me?</summary>
+      <p>You can pay for editing, design or filming help. Do not pay for placements, backlink packages or guaranteed rankings — those are precisely the practices Google and the platforms penalise, and the account that gets banned will be yours.</p>
+    </details>
+  </section>
+
+  <div class="cta">
+    <h2>Start with the diagnostic</h2>
+    <p class="lede" style="color:var(--ink)">If you are a student or parent reading this: begin with the free Maths–Physics Diagnostic from Dr. Saghir Ahmad — almost 30 years teaching Maths and Statistics, Matric to university. The diagnostic is free; paid classes follow only if they fit. No grade or result is guaranteed, and under-18s need a parent’s approval.</p>
+    <div class="hero-cta">
+      <a class="btn btn-brand" href="https://drsahmad.github.io/shaheen-academy/maths-physics-diagnostic.html">Start the free diagnostic</a>
+      <a class="btn btn-clear" href="#plan" style="text-decoration:none;display:inline-flex;align-items:center">Teachers: see the 30-day plan</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page">
+  <div class="wrap">
+    <p>Authority Platform SEO — an original guide for teachers and creators. Policy summary based on Google Search Central’s <a href="https://developers.google.com/search/blog/2024/11/site-reputation-abuse">site reputation abuse update</a>; always check the current policy and each platform’s rules before publishing. Nothing here guarantees rankings, traffic, enquiries or sales.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Platform search + filter */
+  var search = document.getElementById('platformSearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.platform'));
+  var count = document.getElementById('resultCount');
+  var noResults = document.getElementById('noResults');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var types = (card.getAttribute('data-type') || '').split(' ');
+      var hay = ((card.getAttribute('data-search') || '') + ' ' + card.textContent).toLowerCase();
+      var matchType = activeFilter === 'all' || types.indexOf(activeFilter) !== -1;
+      var matchText = !q || hay.indexOf(q) !== -1;
+      var show = matchType && matchText;
+      card.classList.toggle('hidden', !show);
+      if(show) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' platforms';
+    noResults.classList.toggle('hidden', shown !== 0);
+  }
+  search.addEventListener('input', applyFilter);
+  clearBtn.addEventListener('click', function(){
+    search.value = '';
+    activeFilter = 'all';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    applyFilter();
+    search.focus();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  /* 30-day plan tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-week-panel]'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var week = tab.getAttribute('data-week');
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panels.forEach(function(p){
+        p.classList.toggle('hidden', p.getAttribute('data-week-panel') !== week);
+      });
+    });
+  });
+
+  /* Checklist */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklistItems input[type="checkbox"]'));
+  var bar = document.getElementById('progressBar');
+  var text = document.getElementById('progressText');
+  var msg = document.getElementById('checklistMsg');
+  function updateChecklist(){
+    var done = 0;
+    boxes.forEach(function(box){
+      var label = box.closest('.check');
+      if(label) label.classList.toggle('done', box.checked);
+      if(box.checked) done++;
+    });
+    var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    bar.style.width = pct + '%';
+    text.textContent = done + ' of ' + boxes.length + ' checked';
+    msg.textContent = done === boxes.length ? 'All checked — this piece is ready to publish.' : '';
+  }
+  boxes.forEach(function(box){ box.addEventListener('change', updateChecklist); });
+  document.getElementById('resetChecklist').addEventListener('click', function(){
+    boxes.forEach(function(box){ box.checked = false; });
+    updateChecklist();
+  });
+  updateChecklist();
+
+  /* Copy scorecard */
+  var copyBtn = document.getElementById('copyScorecard');
+  var copyMsg = document.getElementById('copyMsg');
+  var scorecardText = [
+    'Weekly scorecard — Authority Platform SEO',
+    'Week of: ____',
+    'Published: LinkedIn __ · YouTube __ · Medium __ · Quora __ · Own site __',
+    'Diagnostic starts: __ · Enquiries: __ · Bookings: __',
+    'Best response (topic + platform): ____',
+    'One thing to repeat next week: ____ · One thing to drop: ____'
+  ].join('\n');
+  copyBtn.addEventListener('click', function(){
+    function done(){ copyMsg.textContent = 'Copied — paste it into your notes.'; }
+    function fail(){ copyMsg.textContent = 'Copy was blocked here — select the scorecard text above and copy it manually.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(scorecardText).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = scorecardText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy') ? done() : fail(); }
+      catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
